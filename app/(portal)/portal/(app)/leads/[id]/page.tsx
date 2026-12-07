@@ -2,6 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { StatusBadge, TypeBadge } from "@/components/portal/ui";
 import { addActivity, updateLead } from "@/lib/portal-actions";
+import { DocumentsCard, RefillCard, ReferrerCard, ScheduleCard } from "@/components/portal/LeadCrm";
+import { TemplatePicker } from "@/components/portal/TemplatePicker";
+import type { CalEvent, RefillPlan, Template } from "@/lib/crm";
 import { fmtDate, productName, requireStaff, statusMeta, STATUSES, timeAgo, type Lead } from "@/lib/portal";
 
 export const metadata = { title: "Request" };
@@ -18,10 +21,15 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const { supabase } = await requireStaff();
-  const [{ data: lead }, { data: acts }, { data: staffList }] = await Promise.all([
+  const [{ data: lead }, { data: acts }, { data: staffList }, { data: events }, { data: plans }, { data: docs }, { data: refs }, { data: tpls }] = await Promise.all([
     supabase.from("leads").select("*").eq("id", id).maybeSingle(),
     supabase.from("lead_activities").select("*").eq("lead_id", id).order("created_at", { ascending: false }),
     supabase.from("staff").select("email, full_name").eq("active", true).order("email"),
+    supabase.from("events").select("*").eq("lead_id", id).order("starts_at"),
+    supabase.from("refill_plans").select("*").eq("lead_id", id).order("created_at", { ascending: false }),
+    supabase.from("lead_documents").select("id, name, status, updated_by").eq("lead_id", id).order("id"),
+    supabase.from("referrers").select("id, name, kind").eq("active", true).order("name"),
+    supabase.from("message_templates").select("*").eq("active", true).order("sort"),
   ]);
   if (!lead) notFound();
   const l = lead as Lead;
@@ -89,6 +97,17 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
                 <p className="mt-1 whitespace-pre-wrap text-sm text-ink">{l.message}</p>
               </div>
             )}
+          </div>
+
+          <div className="card p-5">
+            <p className="font-semibold">Quick message</p>
+            <div className="mt-3">
+              <TemplatePicker
+                templates={(tpls ?? []) as Template[]}
+                lead={{ id: l.id, name: l.full_name, reference: l.reference, phoneIntl: intl, email: l.email, language: l.language }}
+                nextDate={((plans ?? []) as RefillPlan[])[0]?.next_date}
+              />
+            </div>
           </div>
 
           <div className="card p-5">
@@ -179,6 +198,11 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
             </label>
             <button className="btn-primary w-full">Save changes</button>
           </form>
+
+          <ScheduleCard leadId={l.id} events={(events ?? []) as CalEvent[]} staff={staffList ?? []} />
+          <DocumentsCard leadId={l.id} docs={docs ?? []} />
+          <RefillCard leadId={l.id} plans={(plans ?? []) as RefillPlan[]} products={l.products} />
+          <ReferrerCard leadId={l.id} current={(lead as { referrer_id?: string | null }).referrer_id ?? null} referrers={refs ?? []} />
 
           <div className="card p-5">
             <p className="font-semibold">Where they came from</p>

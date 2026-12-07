@@ -9,6 +9,11 @@ const NAV = [
   { href: "/portal", label: "Dashboard", icon: "M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z" },
   { href: "/portal/leads", label: "Inbox", icon: "M4 6h16v12H4zM4 13h5l1.5 2h3L15 13h5", badge: true },
   { href: "/portal/pipeline", label: "Pipeline", icon: "M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v5h-4z" },
+  { href: "/portal/calendar", label: "Calendar", icon: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" },
+  { href: "/portal/refills", label: "Refills", icon: "M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" },
+  { href: "/portal/referrers", label: "Referrers", icon: "M4 20V6l8-3 8 3v14M9 20v-5h6v5M9 9h.01M15 9h.01" },
+  { href: "/portal/templates", label: "Templates", icon: "M4 5h16v11H8l-4 4zM8 9h8M8 12h5" },
+  { href: "/portal/ask", label: "Ask the portal", icon: "M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z" },
   { href: "/portal/analytics", label: "Analytics", icon: "M4 19V5M4 19h16M8 15l3-4 3 2 5-6" },
   { href: "/portal/leads/new", label: "Log a call", icon: "M12 5v14M5 12h14" },
 ];
@@ -26,7 +31,7 @@ export function Sidebar({ email, name, isAdmin, newCount }: { email: string; nam
         <button onClick={() => setOpen(!open)} className="rounded-lg border border-line px-3 py-1.5 text-sm font-semibold">{open ? "Close" : "Menu"}</button>
       </div>
       <aside className={`${open ? "block" : "hidden"} border-r border-line bg-white lg:sticky lg:top-0 lg:block lg:h-screen`}>
-        <div className="flex h-full flex-col p-4">
+        <div className="flex h-full flex-col overflow-y-auto p-4">
           <Link href="/portal" className="hidden items-center gap-2.5 px-2 py-3 lg:flex">
             <HeartMark className="h-8 w-8" />
             <span className="leading-tight">

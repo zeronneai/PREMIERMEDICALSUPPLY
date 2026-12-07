@@ -34,6 +34,13 @@ Propuesta para **Premier Medical Supply, LLC** (El Paso, TX): un sitio bilingüe
 - **Pipeline:** tablero kanban con arrastrar y soltar (Nuevo → Contactado → Verificando → Pedido → Entregado / Perdido).
 - **Analíticas propias:** visitas, páginas vistas, páginas top, sitios de referencia, campañas UTM, clics en *llamar*, ciudades, dispositivos e idioma. No usa cookies ni guarda IP, y respeta Do Not Track / GPC.
 - **Registrar llamada:** para meter al sistema los pedidos que llegan por teléfono o en persona.
+- **Calendario:** vista mensual con entregas, recolecciones, citas, eventos/ferias, seguimientos y resurtidos; agenda de las próximas 2 semanas.
+- **Resurtidos:** planes recurrentes (cada X días) con "Entregado" que mueve la siguiente fecha; atrasados, esta semana y después.
+- **Documentos por lead:** checklist editable (orden del doctor, elegibilidad, autorización previa, notas/CMN, comprobante de entrega). *Es una suposición de cómo trabaja un DME; se ajusta en la tabla `document_templates`.* Solo guarda el estado, no los archivos.
+- **Directorio de referidores:** doctores, clínicas, hospitales, home health y case managers, con cuántos referidos y cuántos se entregaron.
+- **Plantillas de mensajes** (ES/EN) con `{{name}}`, `{{reference}}` y `{{date}}`; se mandan por WhatsApp, SMS o correo desde la ficha y quedan en la línea de tiempo.
+- **Pregúntale al portal:** asistente con Claude (opcional, `ANTHROPIC_API_KEY`) que responde con un resumen sin nombres, teléfonos ni mensajes.
+- **Resumen diario por correo** (cron de Vercel, 7–8 AM El Paso): leads nuevos, sin contactar, seguimientos, agenda del día y resurtidos próximos. Solo folios.
 - **Equipo** (solo admin): quién tiene acceso.
 - **Tiempo real:** aviso instantáneo cuando entra una solicitud nueva.
 - Correos por **Google Apps Script** (MailApp, sin Sheets ni proveedor de pago): confirmación al cliente con su folio y aviso al equipo, **sin datos de salud**. Código del script en `apps-script/Code.gs`.
@@ -44,7 +51,7 @@ Propuesta para **Premier Medical Supply, LLC** (El Paso, TX): un sitio bilingüe
 
 1. **Supabase**
    1. Crea un proyecto en https://supabase.com.
-   2. SQL Editor → pega y ejecuta `supabase/migrations/0001_init.sql`.
+   2. SQL Editor → pega y ejecuta `supabase/migrations/0001_init.sql` y después `supabase/migrations/0002_crm.sql`.
    3. Authentication → Providers → Email: deja Email activo y **desactiva "Allow new users to sign up"**.
    4. Authentication → URL Configuration: *Site URL* = tu dominio; agrega `https://TU-DOMINIO/portal/auth/callback` a *Redirect URLs*.
    5. Authentication → Users → **Invite user** con el correo de Savanna y de cada persona del equipo.
