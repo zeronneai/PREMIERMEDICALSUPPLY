@@ -33,7 +33,6 @@ Propuesta para **Premier Medical Supply, LLC** (El Paso, TX): un sitio bilingüe
 - **Ficha del lead:** botones de llamar, texto, WhatsApp y correo; estado, prioridad, responsable, fecha de seguimiento, valor estimado, etiquetas, cliente recurrente mensual; notas y línea de tiempo automática de cambios.
 - **Pipeline:** tablero kanban con arrastrar y soltar (Nuevo → Contactado → Verificando → Pedido → Entregado / Perdido).
 - **Analíticas propias:** visitas, páginas vistas, páginas top, sitios de referencia, campañas UTM, clics en *llamar*, ciudades, dispositivos e idioma. No usa cookies ni guarda IP, y respeta Do Not Track / GPC.
-- **Vercel Web Analytics + Speed Insights** activados en el sitio; el portal muestra visitantes, páginas, referidos, países y dispositivos de Vercel (API pública de Web Analytics, con `VERCEL_API_TOKEN` y `VERCEL_PROJECT_ID`) y el resumen diario incluye las visitas de ayer. La velocidad (Speed Insights) se ve en el dashboard de Vercel.
 - **Registrar llamada:** para meter al sistema los pedidos que llegan por teléfono o en persona.
 - **Calendario:** vista mensual con entregas, recolecciones, citas, eventos/ferias, seguimientos y resurtidos; agenda de las próximas 2 semanas.
 - **Resurtidos:** planes recurrentes (cada X días) con "Entregado" que mueve la siguiente fecha; atrasados, esta semana y después.
@@ -59,7 +58,7 @@ Propuesta para **Premier Medical Supply, LLC** (El Paso, TX): un sitio bilingüe
    6. Edita y ejecuta `supabase/add_staff.sql` para darles acceso al portal (la primera persona como `admin`).
 2. **Vercel**
    1. Importa el repo `zeronneai/PREMIERMEDICALSUPPLY`; el framework es Next.js y no hay que cambiar nada.
-   2. Agrega las variables de `.env.example`: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `APPS_SCRIPT_URL`, `APPS_SCRIPT_SECRET`, `LEAD_NOTIFY_TO`, `CRON_SECRET` y opcionalmente las `VERCEL_*`.
+   2. Agrega las variables de `.env.example`: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `APPS_SCRIPT_URL`, `APPS_SCRIPT_SECRET`, `LEAD_NOTIFY_TO`, `CRON_SECRET`.
    3. Deploy, y conecta el dominio.
 3. **Google:** verifica el dominio en Search Console (`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`), envía `/sitemap.xml` y enlaza el sitio desde el **Perfil de Negocio de Google** y desde Facebook.
 

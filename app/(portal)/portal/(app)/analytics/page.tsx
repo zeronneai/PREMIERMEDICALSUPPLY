@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { DailyBars, Kpi, PageHead, RankList } from "@/components/portal/ui";
 import { requireStaff } from "@/lib/portal";
-import { vercelConfigured, vercelDashboardUrl, vercelSummary } from "@/lib/server/vercel";
 
 export const metadata = { title: "Analytics" };
 
@@ -23,8 +22,7 @@ export default async function Analytics({ searchParams }: { searchParams: Promis
   const { supabase } = await requireStaff();
   const br = (dim: string, limit = 8) => supabase.rpc("portal_breakdown", { p_dimension: dim, p_days: days, p_limit: limit });
 
-  const [vercel, daily, pages, refs, utm, devices, cities, langs, events, leadSources] = await Promise.all([
-    vercelSummary(days),
+  const [daily, pages, refs, utm, devices, cities, langs, events, leadSources] = await Promise.all([
     supabase.rpc("portal_traffic_daily", { p_days: days }),
     br("path", 10),
     br("referrer_host"),
@@ -51,8 +49,7 @@ export default async function Analytics({ searchParams }: { searchParams: Promis
   return (
     <>
       <PageHead
-        title="Website analytics"
-        sub="First-party and anonymous: no cookies, no IP addresses stored."
+        title="Analytics"
         actions={
           <div className="flex rounded-full bg-white p-1 ring-1 ring-line">
             {RANGES.map((r) => (
@@ -61,39 +58,6 @@ export default async function Analytics({ searchParams }: { searchParams: Promis
           </div>
         }
       />
-      <section className="mb-8 rounded-2xl border border-line bg-white p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="font-semibold">Vercel Analytics</p>
-            <p className="text-sm text-ink-soft">Official numbers from Vercel (production only). Page speed (Speed Insights) is in the Vercel dashboard.</p>
-          </div>
-          <a href={vercelDashboardUrl()} target="_blank" rel="noopener" className="btn-ghost !py-2">Open in Vercel ↗</a>
-        </div>
-        {vercel ? (
-          <>
-            <div className="mt-4 grid gap-4 sm:grid-cols-3">
-              <Kpi label="Visitors" value={vercel.totals.visitors.toLocaleString()} delta={vercel.before?.visitors ? ((vercel.totals.visitors - vercel.before.visitors) / vercel.before.visitors) * 100 : null} hint={`vs previous ${days} days`} />
-              <Kpi label="Page views" value={vercel.totals.pageviews.toLocaleString()} delta={vercel.before?.pageviews ? ((vercel.totals.pageviews - vercel.before.pageviews) / vercel.before.pageviews) * 100 : null} hint={`vs previous ${days} days`} />
-              <Kpi label="Pages per visitor" value={vercel.totals.visitors ? (vercel.totals.pageviews / vercel.totals.visitors).toFixed(1) : "0"} />
-            </div>
-            {vercel.daily.length > 0 && <div className="mt-4"><DailyBars label="Visitors per day (Vercel)" unit="visitors" data={vercel.daily.map((x) => ({ day: x.day, value: x.visitors }))} /></div>}
-            <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-              <RankList title="Top pages" rows={vercel.pages} />
-              <RankList title="Referrers" rows={vercel.refs} />
-              <RankList title="Countries" rows={vercel.countries} />
-              <RankList title="Devices" rows={vercel.devices} />
-            </div>
-          </>
-        ) : (
-          <p className="mt-4 rounded-xl bg-cream p-4 text-sm text-ink-soft">
-            {vercelConfigured()
-              ? "Vercel didn't return data yet. It shows up a few minutes after Web Analytics is enabled and the site gets visits."
-              : "Not connected yet: add VERCEL_API_TOKEN and VERCEL_PROJECT_ID in Vercel to see these numbers here. The portal's own analytics below already work."}
-          </p>
-        )}
-      </section>
-
-      <p className="mb-3 text-sm font-bold uppercase tracking-wider text-muted">Portal analytics (calls, forms, conversions)</p>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <Kpi label="Visits" value={sessions.toLocaleString()} hint="unique sessions" />
         <Kpi label="Page views" value={pv.toLocaleString()} hint={sessions ? `${(pv / sessions).toFixed(1)} pages / visit` : undefined} />
@@ -111,7 +75,7 @@ export default async function Analytics({ searchParams }: { searchParams: Promis
         <RankList title="Campaigns (utm_source)" rows={rows(utm)} empty="Tag ads and social links with ?utm_source=… to see them here." />
         <RankList title="Actions taken" rows={ev} />
         <RankList title="Requests by type" rows={Object.entries(byType).map(([label, total]) => ({ label, total })).sort((a, b) => b.total - a.total)} />
-        <RankList title="Cities" rows={rows(cities)} empty="City data appears once the site is deployed on Vercel." />
+        <RankList title="Cities" rows={rows(cities)} empty="No data yet" />
         <RankList title="Devices" rows={rows(devices)} />
         <RankList title="Language" rows={langRows} />
       </div>

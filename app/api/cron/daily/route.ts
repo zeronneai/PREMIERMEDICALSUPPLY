@@ -4,7 +4,6 @@ import { addDays, eventKind, timeLabel } from "@/lib/crm";
 import { todayElPaso } from "@/lib/portal";
 import { layout, mailConfigured, sendMail, teamInbox } from "@/lib/server/mail";
 import { site } from "@/lib/site";
-import { vercelBreakdown, vercelConfigured, vercelTotals } from "@/lib/server/vercel";
 
 /**
  * Daily job (vercel.json → 14:00 UTC ≈ 7–8 AM El Paso).
@@ -30,19 +29,9 @@ export async function GET(req: Request) {
     db.from("refill_plans").select("id, next_date, reminder_days_before, last_reminded_at, leads(id, reference)").eq("active", true).lte("next_date", addDays(today, 30)).order("next_date"),
   ]);
 
-  // Website traffic: Vercel Analytics when connected, otherwise the portal's own page_events.
-  const dayStart = `${yesterday}T06:00:00Z`, dayEnd = `${today}T06:00:00Z`, weekStart = `${addDays(today, -7)}T06:00:00Z`;
+  // Website traffic from the site's own analytics (page_events).
+  const dayStart = `${yesterday}T06:00:00Z`, dayEnd = `${today}T06:00:00Z`;
   let traffic = "";
-  if (vercelConfigured()) {
-    const [yd, wk, top] = await Promise.all([vercelTotals(dayStart, dayEnd), vercelTotals(weekStart, dayEnd), vercelBreakdown("requestPath", 7, 5)]);
-    if (yd) {
-      traffic =
-        `<p style="margin:0;font-size:14px;line-height:1.7">Ayer: <b>${yd.visitors}</b> visitantes, ${yd.pageviews} páginas vistas.` +
-        (wk ? `<br>Últimos 7 días: <b>${wk.visitors}</b> visitantes, ${wk.pageviews} páginas vistas.` : "") +
-        `</p>` +
-        (top?.length ? `<p style="margin:8px 0 0;font-size:13px;color:#5d6e6c">Páginas más vistas (7 días): ${top.slice(0, 5).map((t) => `${t.label.replace(/[<>]/g, "")} (${t.total})`).join(", ")}</p>` : "");
-    }
-  }
   if (!traffic) {
     const [{ count: views }, { data: sess }, { data: calls }] = await Promise.all([
       db.from("page_events").select("id", { count: "exact", head: true }).eq("kind", "pageview").gte("created_at", dayStart).lt("created_at", dayEnd),
