@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CtaBand, FaqList } from "@/components/Blocks";
 import { HeartMark } from "@/components/Logo";
+import { PulseHeart } from "@/components/PulseHeart";
 import { categoryIcon, IconArrow, IconChat, IconCheck, IconPhone, IconShield, IconStethoscope, IconTruck } from "@/components/Icons";
 import { areas, categories, faqs, ui } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: P) {
   );
 }
 
-const ECG = "0,60 640,60 668,60 690,8 716,112 738,34 752,60 1600,60";
+const ECG = "0,60 1600,60";
 
 export default async function Home({ params }: P) {
   const { lang } = await params;
@@ -45,12 +46,11 @@ export default async function Home({ params }: P) {
           <div className="rise relative mb-8 flex h-16 w-16 items-center justify-center">
             {/* Heartbeat line running edge to edge, through the heart */}
             <svg className="pointer-events-none absolute left-1/2 top-1/2 h-[120px] w-[100vw] -translate-x-1/2 -translate-y-1/2" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden>
-              <polyline points={ECG} fill="none" stroke="rgba(42,185,187,.16)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
-              <polyline className="ecg-run" points={ECG} fill="none" stroke="#2ab9bb" strokeWidth="2.5" vectorEffect="non-scaling-stroke" style={{ filter: "drop-shadow(0 0 6px rgba(42,185,187,.9))" }} />
+              <polyline points={ECG} fill="none" stroke="rgba(42,185,187,.16)" strokeWidth="1.5" />
+              <polyline className="ecg-run" pathLength={1000} points={ECG} fill="none" stroke="#2ab9bb" strokeWidth="2.5" style={{ filter: "drop-shadow(0 0 6px rgba(42,185,187,.9))" }} />
             </svg>
-            <span className="absolute inset-0 rounded-full bg-[#060b0b]" />
-            <span className="absolute -inset-2 rounded-full bg-heart/25 blur-xl" />
-            <HeartMark className="beat-soft relative h-12 w-12" />
+            <span className="hero-heart-glow absolute -inset-3 rounded-full bg-heart/30 blur-xl" />
+            <PulseHeart mode="hero" className="relative h-14 w-14" />
           </div>
           <p className="eyebrow rise rise-2 !text-teal">{h.eyebrow[lang]}</p>
           <h1 className="h-display rise rise-2 mt-6 max-w-5xl text-[46px] leading-[.98] sm:text-7xl lg:text-[104px]">
