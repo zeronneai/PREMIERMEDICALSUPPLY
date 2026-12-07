@@ -13,7 +13,6 @@ const NAV = [
   { href: "/portal/refills", label: "Refills", icon: "M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" },
   { href: "/portal/referrers", label: "Referrers", icon: "M4 20V6l8-3 8 3v14M9 20v-5h6v5M9 9h.01M15 9h.01" },
   { href: "/portal/templates", label: "Templates", icon: "M4 5h16v11H8l-4 4zM8 9h8M8 12h5" },
-  { href: "/portal/ask", label: "Ask the portal", icon: "M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z" },
   { href: "/portal/analytics", label: "Analytics", icon: "M4 19V5M4 19h16M8 15l3-4 3 2 5-6" },
   { href: "/portal/leads/new", label: "Log a call", icon: "M12 5v14M5 12h14" },
 ];

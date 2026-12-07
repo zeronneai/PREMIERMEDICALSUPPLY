@@ -1,6 +1,9 @@
 import { Sidebar } from "@/components/portal/Sidebar";
 import { SetupNotice } from "@/components/portal/SetupNotice";
 import { LiveLeads } from "@/components/portal/LiveLeads";
+import { NavProgress } from "@/components/portal/NavProgress";
+import { HelpButton } from "@/components/portal/HelpButton";
+import { Suspense } from "react";
 import { Logo } from "@/components/Logo";
 import { requireStaff } from "@/lib/portal";
 import { signOut } from "@/lib/portal-actions";
@@ -37,6 +40,8 @@ export default async function PortalLayout({ children }: { children: React.React
 
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[248px_1fr]">
+      <Suspense><NavProgress /></Suspense>
+      <HelpButton />
       <Sidebar email={email} name={staff.full_name} isAdmin={staff.role === "admin"} newCount={newCount ?? 0} />
       <div className="min-w-0">
         <LiveLeads />

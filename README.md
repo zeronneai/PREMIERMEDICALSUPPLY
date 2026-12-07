@@ -40,7 +40,7 @@ Propuesta para **Premier Medical Supply, LLC** (El Paso, TX): un sitio bilingüe
 - **Documentos por lead:** checklist editable (orden del doctor, elegibilidad, autorización previa, notas/CMN, comprobante de entrega). *Es una suposición de cómo trabaja un DME; se ajusta en la tabla `document_templates`.* Solo guarda el estado, no los archivos.
 - **Directorio de referidores:** doctores, clínicas, hospitales, home health y case managers, con cuántos referidos y cuántos se entregaron.
 - **Plantillas de mensajes** (ES/EN) con `{{name}}`, `{{reference}}` y `{{date}}`; se mandan por WhatsApp, SMS o correo desde la ficha y quedan en la línea de tiempo.
-- **Pregúntale al portal:** asistente con Claude (opcional, `ANTHROPIC_API_KEY`) que responde con un resumen sin nombres, teléfonos ni mensajes.
+- **Ayuda “?”** en cada pantalla: explica para qué sirve cada sección y cada campo.
 - **Resumen diario por correo** (cron de Vercel, 7–8 AM El Paso): leads nuevos, sin contactar, seguimientos, agenda del día y resurtidos próximos. Solo folios.
 - **Equipo** (solo admin): quién tiene acceso.
 - **Tiempo real:** aviso instantáneo cuando entra una solicitud nueva.
@@ -59,7 +59,7 @@ Propuesta para **Premier Medical Supply, LLC** (El Paso, TX): un sitio bilingüe
    6. Edita y ejecuta `supabase/add_staff.sql` para darles acceso al portal (la primera persona como `admin`).
 2. **Vercel**
    1. Importa el repo `zeronneai/PREMIERMEDICALSUPPLY`; el framework es Next.js y no hay que cambiar nada.
-   2. Agrega las variables de `.env.example`: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `APPS_SCRIPT_URL`, `APPS_SCRIPT_SECRET`, `LEAD_NOTIFY_TO`, `CRON_SECRET` y opcionalmente `ANTHROPIC_API_KEY`.
+   2. Agrega las variables de `.env.example`: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `APPS_SCRIPT_URL`, `APPS_SCRIPT_SECRET`, `LEAD_NOTIFY_TO`, `CRON_SECRET` y opcionalmente las `VERCEL_*`.
    3. Deploy, y conecta el dominio.
 3. **Google:** verifica el dominio en Search Console (`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`), envía `/sitemap.xml` y enlaza el sitio desde el **Perfil de Negocio de Google** y desde Facebook.
 
