@@ -8,6 +8,8 @@ import { Footer } from "@/components/Footer";
 import { Analytics } from "@/components/Analytics";
 import { JsonLd } from "@/components/JsonLd";
 import { IconPhone } from "@/components/Icons";
+import { Intro, introScript } from "@/components/Intro";
+import { RevealObserver } from "@/components/Reveal";
 import { localBusinessSchema } from "@/lib/seo";
 import { ui } from "@/lib/content";
 import { href, langs, site, type Lang } from "@/lib/site";
@@ -18,7 +20,7 @@ export function generateStaticParams() {
   return langs.map((lang) => ({ lang }));
 }
 
-export const viewport: Viewport = { themeColor: "#0a5c60" };
+export const viewport: Viewport = { themeColor: "#060b0b", colorScheme: "dark" };
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = (await params) as { lang: Lang };
@@ -39,9 +41,13 @@ export default async function SiteLayout({ children, params }: { children: React
   if (!langs.includes(raw as Lang)) notFound();
   const lang = raw as Lang;
   return (
-    <html lang={lang} className={`${fraunces.variable} ${figtree.variable}`}>
+    <html lang={lang} className={`site-dark ${fraunces.variable} ${figtree.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+      </head>
       <body>
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
+        <Intro />
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2">
           {lang === "es" ? "Saltar al contenido" : "Skip to content"}
         </a>
         <JsonLd data={localBusinessSchema(lang)} />
@@ -54,6 +60,7 @@ export default async function SiteLayout({ children, params }: { children: React
           <Link href={href(lang, "/request")} className="btn-primary !py-3">{ui.nav.request[lang]}</Link>
         </div>
         <Analytics />
+        <RevealObserver />
       </body>
     </html>
   );

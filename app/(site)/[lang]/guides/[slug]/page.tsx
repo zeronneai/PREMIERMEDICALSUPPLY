@@ -65,7 +65,7 @@ export default async function GuidePage({ params }: P) {
             <div className="rounded-[var(--radius-xl2)] bg-teal-deep p-6 text-white">
               <p className="font-display text-xl">{lang === "es" ? "¿Tiene preguntas?" : "Have questions?"}</p>
               <p className="mt-2 text-sm text-white/75">{lang === "es" ? "Hable con nuestro equipo en español o inglés." : "Talk with our team in English or Spanish."}</p>
-              <a href={site.phoneHref} className="btn mt-4 w-full bg-white text-teal-ink">{site.phoneDisplay}</a>
+              <a href={site.phoneHref} className="btn mt-4 w-full bg-white text-[#073f42]">{site.phoneDisplay}</a>
             </div>
             {others.map((o) => (
               <Link key={o.slug} href={href(lang, `/guides/${o.slug}`)} className="card block p-5 hover:border-teal/40">

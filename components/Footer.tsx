@@ -6,7 +6,7 @@ import { href, site, type Lang } from "@/lib/site";
 export function Footer({ lang }: { lang: Lang }) {
   const es = lang === "es";
   return (
-    <footer className="bg-teal-ink text-white/80">
+    <footer className="border-t border-line bg-night text-white/80">
       <div className="container-x grid gap-10 py-16 md:grid-cols-12">
         <div className="md:col-span-4">
           <Logo tone="light" />

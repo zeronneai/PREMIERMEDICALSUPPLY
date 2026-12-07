@@ -65,7 +65,7 @@ export default async function AreaPage({ params }: P) {
         <div className="mt-10">
           <p className="text-sm font-semibold text-ink-soft">{ui.common.zips[lang]}</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            {a.zips.map((z) => <span key={z} className="rounded-full bg-white px-3 py-1 text-sm text-ink-soft ring-1 ring-line">{z}</span>)}
+            {a.zips.map((z) => <span key={z} className="rounded-full bg-surface px-3 py-1 text-sm text-ink-soft ring-1 ring-line">{z}</span>)}
           </div>
         </div>
       </section>

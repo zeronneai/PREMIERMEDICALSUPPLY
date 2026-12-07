@@ -62,7 +62,7 @@ export default async function About({ params }: P) {
             <div className="overflow-hidden rounded-[2rem] bg-sand">
               <Image src="/team/savanna-gutierrez.jpg" alt={site.owner.name} width={236} height={236} className="aspect-square w-full object-cover" />
             </div>
-            <div className="absolute -bottom-5 left-6 right-6 rounded-2xl bg-white p-5 shadow-xl">
+            <div className="absolute -bottom-5 left-6 right-6 rounded-2xl bg-surface p-5 shadow-xl">
               <p className="font-display text-xl">{site.owner.name}</p>
               <p className="text-sm text-ink-soft">{es ? "Dueña y fundadora" : "Owner & Founder"} · Premier Medical Supply</p>
             </div>
@@ -94,7 +94,7 @@ export default async function About({ params }: P) {
       <section className="bg-teal-deep text-white">
         <div className="container-x grid gap-6 py-16 md:grid-cols-3">
           {values.map(([h, p]) => (
-            <div key={h} className="rounded-[var(--radius-xl2)] bg-white/5 p-7 ring-1 ring-white/10">
+            <div key={h} className="rounded-[var(--radius-xl2)] bg-surface/5 p-7 ring-1 ring-white/10">
               <HeartMark className="h-8 w-8" />
               <h3 className="mt-4 font-display text-2xl">{h}</h3>
               <p className="mt-2 text-white/75">{p}</p>

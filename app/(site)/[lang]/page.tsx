@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CategoryCard, CtaBand, FaqList, SectionTitle } from "@/components/Blocks";
+import { CtaBand, FaqList } from "@/components/Blocks";
 import { HeartMark } from "@/components/Logo";
-import { IconArrow, IconChat, IconCheck, IconPhone, IconShield, IconStethoscope, IconTruck } from "@/components/Icons";
+import { categoryIcon, IconArrow, IconChat, IconCheck, IconPhone, IconShield, IconStethoscope, IconTruck } from "@/components/Icons";
 import { areas, categories, faqs, ui } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 import { href, site, type Lang } from "@/lib/site";
@@ -23,233 +23,238 @@ export async function generateMetadata({ params }: P) {
   );
 }
 
+const ECG = "0,60 640,60 668,60 690,8 716,112 738,34 752,60 1600,60";
+
 export default async function Home({ params }: P) {
   const { lang } = await params;
   const h = ui.home;
   const es = lang === "es";
+  const years = new Date().getFullYear() - site.foundingYear;
+  const [feature, ...rest] = categories;
+  const FeatureIcon = categoryIcon[feature.icon];
 
   return (
     <>
-      {/* HERO */}
-      <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute -left-40 top-20 h-[420px] w-[420px] rounded-full bg-teal/10 blur-3xl" />
-        <div className="pointer-events-none absolute -right-20 -top-10 h-[360px] w-[360px] rounded-full bg-heart/10 blur-3xl" />
-        <div className="container-x relative grid items-center gap-14 pb-16 pt-10 md:pt-16 lg:grid-cols-[1.1fr_.9fr] lg:pb-24">
-          <div>
-            <p className="eyebrow rise">
-              <span className="h-1.5 w-1.5 rounded-full bg-heart" /> {h.eyebrow[lang]}
-            </p>
-            <h1 className="h-display rise rise-2 mt-5 text-[44px] leading-[1.02] sm:text-6xl lg:text-[76px]">
-              {h.h1a[lang]}
-              <br />
-              <span className="italic text-teal-deep">{h.h1b[lang]}</span>
-            </h1>
-            <p className="rise rise-3 mt-6 max-w-xl text-lg leading-relaxed text-ink-soft md:text-xl">{h.lead[lang]}</p>
-            <div className="rise rise-4 mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link href={href(lang, "/request")} className="btn-primary !px-7 !py-4 text-base">
-                {h.ctaPrimary[lang]} <IconArrow />
-              </Link>
-              <Link href={href(lang, "/insurance")} className="btn-ghost !px-7 !py-4 text-base">
-                {h.ctaSecondary[lang]}
-              </Link>
-            </div>
-            <ul className="rise rise-4 mt-10 flex flex-wrap gap-x-7 gap-y-3 text-[15px] text-ink-soft">
-              {[h.trust1, h.trust2, h.trust3].map((x) => (
-                <li key={x.en} className="flex items-center gap-2">
-                  <IconCheck className="h-5 w-5 text-teal" /> {x[lang]}
-                </li>
-              ))}
-            </ul>
-          </div>
+      {/* ============================ HERO ============================ */}
+      <section className="relative flex min-h-[100svh] flex-col overflow-hidden">
+        <div className="grain pointer-events-none absolute inset-0" />
+        <div className="pointer-events-none absolute left-1/2 top-[38%] h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-heart/20 blur-[140px]" />
+        <div className="pointer-events-none absolute left-[10%] top-[60%] h-[420px] w-[620px] rounded-full bg-teal/15 blur-[140px]" />
 
-          {/* Visual composition — illustrative UI, no stock photos required */}
-          <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-            <div className="relative aspect-[4/4.4] rounded-[2.5rem] bg-teal-deep p-8 shadow-[0_40px_80px_-40px_rgba(7,63,66,.7)]">
-              <svg className="absolute inset-x-0 top-1/2 h-28 w-full -translate-y-1/2 opacity-30" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden>
-                <polyline className="pulse-line" points="0,50 150,50 170,50 184,12 200,72 216,30 228,50 400,50" fill="none" stroke="white" strokeWidth="2.5" />
-              </svg>
-              <div className="relative flex h-full flex-col justify-between">
-                <div className="flex items-center gap-3 text-white">
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white"><HeartMark className="h-7 w-7" /></span>
-                  <div>
-                    <p className="font-display text-lg leading-tight">Premier Medical Supply</p>
-                    <p className="text-xs uppercase tracking-[0.2em] text-white/60">El Paso · TX</p>
-                  </div>
-                </div>
-                <div className="space-y-3">
-                  <div className="rounded-2xl bg-white p-4 shadow-lg">
-                    <div className="flex items-center justify-between">
-                      <p className="text-xs font-bold uppercase tracking-wider text-teal-deep">{es ? "Próxima entrega" : "Next delivery"}</p>
-                      <span className="rounded-full bg-teal-wash px-2.5 py-0.5 text-xs font-semibold text-teal-ink">{es ? "Mensual" : "Monthly"}</span>
-                    </div>
-                    <p className="mt-2 font-semibold text-ink">{es ? "Ropa interior protectora · L" : "Protective underwear · L"}</p>
-                    <p className="text-sm text-muted">{es ? "4 paquetes · empaque discreto" : "4 packs · plain packaging"}</p>
-                  </div>
-                  <div className="ml-8 rounded-2xl bg-white/95 p-4 shadow-lg">
-                    <p className="flex items-center gap-2 text-sm font-semibold text-ink"><IconChat className="h-5 w-5 text-heart" /> {es ? "¿Me ayudan con la talla?" : "Can you help with sizing?"}</p>
-                    <p className="mt-1 text-sm text-ink-soft">{es ? "¡Claro! Le llamamos hoy." : "Of course — we'll call you today."}</p>
-                  </div>
-                </div>
+        <div className="container-x relative flex flex-1 flex-col items-center justify-center pb-16 pt-32 text-center">
+          <div className="rise relative mb-8 flex h-16 w-16 items-center justify-center">
+            {/* Heartbeat line running edge to edge, through the heart */}
+            <svg className="pointer-events-none absolute left-1/2 top-1/2 h-[120px] w-[100vw] -translate-x-1/2 -translate-y-1/2" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden>
+              <polyline points={ECG} fill="none" stroke="rgba(42,185,187,.16)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+              <polyline className="ecg-run" points={ECG} fill="none" stroke="#2ab9bb" strokeWidth="2.5" vectorEffect="non-scaling-stroke" style={{ filter: "drop-shadow(0 0 6px rgba(42,185,187,.9))" }} />
+            </svg>
+            <span className="absolute inset-0 rounded-full bg-[#060b0b]" />
+            <span className="absolute -inset-2 rounded-full bg-heart/25 blur-xl" />
+            <HeartMark className="beat-soft relative h-12 w-12" />
+          </div>
+          <p className="eyebrow rise rise-2 !text-teal">{h.eyebrow[lang]}</p>
+          <h1 className="h-display rise rise-2 mt-6 max-w-5xl text-[46px] leading-[.98] sm:text-7xl lg:text-[104px]">
+            {h.h1a[lang]}
+            <br />
+            <span className="text-gradient italic">{h.h1b[lang]}</span>
+          </h1>
+          <p className="rise rise-3 mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-ink-soft md:text-xl">{h.lead[lang]}</p>
+          <div className="rise rise-4 mt-10 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+            <Link href={href(lang, "/request")} className="btn-primary !px-8 !py-4 text-base">
+              {h.ctaPrimary[lang]} <IconArrow />
+            </Link>
+            <a href={site.phoneHref} className="btn-ghost !px-8 !py-4 text-base">
+              <IconPhone className="h-5 w-5" /> {site.phoneDisplay}
+            </a>
+          </div>
+          <ul className="rise rise-4 mt-12 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[15px] text-ink-soft">
+            {[h.trust1, h.trust2, h.trust3].map((x) => (
+              <li key={x.en} className="flex items-center gap-2"><IconCheck className="h-5 w-5 text-teal" /> {x[lang]}</li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Ticker */}
+        <div className="relative overflow-hidden border-y border-white/5 bg-white/[.02] py-4">
+          <div className="ticker flex w-max gap-12 whitespace-nowrap font-display text-lg text-white/50">
+            {[0, 1].map((k) => (
+              <div key={k} className="flex gap-12" aria-hidden={k === 1}>
+                {[...categories.map((c) => c.name[lang]), es ? "Entrega a domicilio" : "Home delivery", "Se habla español", "El Paso · TX"].map((t) => (
+                  <span key={t} className="flex items-center gap-12">{t}<span className="text-heart">✦</span></span>
+                ))}
               </div>
-            </div>
-            <div className="absolute -right-3 -top-6 rounded-2xl border border-line bg-cream px-5 py-4 shadow-xl sm:-right-6">
-              <p className="font-display text-3xl font-semibold text-teal-deep">{new Date().getFullYear() - site.foundingYear}+</p>
-              <p className="text-sm text-ink-soft">{es ? "años en El Paso" : "years in El Paso"}</p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* VALUE STRIP */}
-      <section className="border-y border-line bg-white">
-        <div className="container-x grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
+      {/* ========================= STATEMENT ========================= */}
+      <section className="container-x py-24 text-center md:py-36">
+        <p className="reveal mx-auto max-w-4xl font-display text-3xl leading-[1.25] text-ink-soft md:text-5xl">
+          {es ? (
+            <>Desde {site.foundingYear}, las familias de El Paso confían en nosotros para lo que <span className="text-ink">más importa en casa</span>: que su ser querido esté <span className="italic text-teal">cómodo, seguro y con dignidad.</span></>
+          ) : (
+            <>Since {site.foundingYear}, El Paso families have trusted us with what <span className="text-ink">matters most at home</span>: keeping the people they love <span className="italic text-teal">comfortable, safe and dignified.</span></>
+          )}
+        </p>
+        <div className="reveal mx-auto mt-16 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-4">
           {[
-            { I: IconTruck, t: es ? "Entrega a domicilio" : "Home delivery", d: es ? "Equipo entregado e instalado." : "Equipment delivered and set up." },
-            { I: IconChat, t: es ? "Hablamos español" : "Se habla español", d: es ? "Atención bilingüe de principio a fin." : "Bilingual help from start to finish." },
-            { I: IconShield, t: es ? "Ayuda con su seguro" : "Insurance help", d: es ? "Revisamos su plan antes de pedir." : "We check your plan before ordering." },
-            { I: IconStethoscope, t: es ? "Trabajamos con su médico" : "We work with your doctor", d: es ? "Coordinamos recetas y documentos." : "We coordinate orders and paperwork." },
-          ].map(({ I, t, d }) => (
-            <div key={t} className="flex gap-4">
-              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-wash text-teal-deep"><I className="h-6 w-6" /></span>
-              <div>
-                <p className="font-semibold text-ink">{t}</p>
-                <p className="text-[15px] text-ink-soft">{d}</p>
-              </div>
+            [`${years}+`, es ? "años en El Paso" : "years in El Paso"],
+            ["2", es ? "idiomas" : "languages"],
+            ["5", es ? "categorías de producto" : "product categories"],
+            ["1", es ? "llamada para resolverlo" : "call to sort it out"],
+          ].map(([n, l]) => (
+            <div key={l} className="bg-cream p-7">
+              <p className="font-display text-5xl font-semibold text-ink">{n}</p>
+              <p className="mt-2 text-sm text-muted">{l}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* CATEGORIES */}
-      <section className="container-x py-20 md:py-28">
-        <SectionTitle eyebrow={ui.nav.products[lang]} title={h.catsTitle[lang]} lead={h.catsLead[lang]} />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((c) => <CategoryCard key={c.slug} c={c} lang={lang} />)}
-          <Link href={href(lang, "/request")} className="flex flex-col justify-between rounded-[var(--radius-xl2)] bg-heart p-6 text-white transition hover:-translate-y-1 hover:bg-heart-deep">
-            <p className="font-display text-2xl leading-snug">{es ? "¿No ve lo que necesita? Pregúntenos." : "Don't see what you need? Just ask."}</p>
-            <span className="mt-6 inline-flex items-center gap-2 font-semibold">{ui.nav.request[lang]} <IconArrow /></span>
-          </Link>
+      {/* =========================== BENTO =========================== */}
+      <section className="container-x pb-24 md:pb-32">
+        <div className="reveal mx-auto max-w-2xl text-center">
+          <p className="eyebrow justify-center !text-teal">{ui.nav.products[lang]}</p>
+          <h2 className="h-display mt-4 text-4xl leading-tight md:text-6xl">{h.catsTitle[lang]}</h2>
         </div>
-      </section>
-
-      {/* INCONTINENCE FEATURE */}
-      <section className="bg-sand/70">
-        <div className="container-x grid items-center gap-14 py-20 md:py-28 lg:grid-cols-2">
-          <div className="order-2 lg:order-1">
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { k: es ? "Pañales" : "Briefs", v: es ? "Con cintas" : "Tab-style" },
-                { k: es ? "Ropa interior" : "Underwear", v: es ? "Tipo calzón" : "Pull-on" },
-                { k: es ? "Toallas" : "Pads", v: es ? "Protección ligera" : "Light protection" },
-                { k: es ? "Protectores" : "Underpads", v: es ? "Cama y silla" : "Bed & chair" },
-              ].map((x, i) => (
-                <div key={x.k} className={`rounded-3xl p-6 ${i === 1 ? "bg-teal-deep text-white" : i === 2 ? "bg-heart-wash" : "bg-white"} ${i % 2 ? "translate-y-6" : ""}`}>
-                  <p className={`text-xs font-bold uppercase tracking-wider ${i === 1 ? "text-white/60" : "text-muted"}`}>{x.v}</p>
-                  <p className="mt-8 font-display text-2xl">{x.k}</p>
-                </div>
-              ))}
+        <div className="mt-14 grid gap-4 md:grid-cols-3 md:grid-rows-2">
+          <Link
+            href={href(lang, `/products/${feature.slug}`)}
+            className="reveal glow-card group relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-[2rem] border border-heart/30 bg-gradient-to-br from-[#3a0f15] via-[#1a0b0e] to-cream p-8 md:row-span-2"
+          >
+            <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-heart/30 blur-3xl" />
+            <div className="relative">
+              <span className="inline-flex items-center gap-2 rounded-full bg-heart/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#ff8a95]">
+                <FeatureIcon className="h-4 w-4" /> {es ? "Nuestra especialidad" : "Our specialty"}
+              </span>
+              <h3 className="mt-6 font-display text-4xl leading-tight text-white md:text-5xl">{feature.name[lang]}</h3>
+              <p className="mt-4 max-w-sm text-white/70">{h.incLead[lang]}</p>
             </div>
-          </div>
-          <div className="order-1 lg:order-2">
-            <SectionTitle eyebrow={es ? "Nuestra especialidad" : "Our specialty"} title={h.incTitle[lang]} lead={h.incLead[lang]} />
-            <ul className="mt-8 space-y-3">
+            <ul className="relative mt-8 space-y-2.5">
               {h.incBullets.map((b) => (
-                <li key={b.en} className="flex items-start gap-3 text-[17px] text-ink-soft">
-                  <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal text-white"><IconCheck className="h-4 w-4" /></span>
-                  {b[lang]}
-                </li>
+                <li key={b.en} className="flex items-start gap-3 text-[15px] text-white/80"><IconCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#ff8a95]" />{b[lang]}</li>
               ))}
             </ul>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href={href(lang, "/products/incontinence-supplies")} className="btn-teal">{ui.common.learnMore[lang]} <IconArrow /></Link>
-              <Link href={href(lang, "/guides/choosing-adult-incontinence-products")} className="btn-ghost">{es ? "Guía para elegir" : "How to choose"}</Link>
-            </div>
+            <span className="relative mt-8 inline-flex items-center gap-2 font-semibold text-white">{ui.common.learnMore[lang]} <IconArrow className="h-4 w-4 transition group-hover:translate-x-1" /></span>
+          </Link>
+          {rest.map((c, i) => {
+            const Icon = categoryIcon[c.icon];
+            return (
+              <Link
+                key={c.slug}
+                href={href(lang, `/products/${c.slug}`)}
+                className="reveal glow-card group flex flex-col justify-between rounded-[2rem] border border-line bg-surface p-7 transition hover:border-teal/40"
+                style={{ transitionDelay: `${(i + 1) * 60}ms` }}
+              >
+                <div className="flex items-start justify-between">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-wash text-teal"><Icon className="h-6 w-6" /></span>
+                  <IconArrow className="h-5 w-5 -rotate-45 text-muted transition group-hover:rotate-0 group-hover:text-teal" />
+                </div>
+                <div className="mt-10">
+                  <h3 className="font-display text-2xl text-ink">{c.name[lang]}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{c.short[lang]}</p>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ========================= HOW IT WORKS ========================= */}
+      <section className="relative overflow-hidden border-y border-line bg-sand py-24 md:py-32">
+        <div className="container-x">
+          <div className="reveal mx-auto max-w-2xl text-center">
+            <p className="eyebrow justify-center !text-teal">{es ? "Sencillo" : "Simple"}</p>
+            <h2 className="h-display mt-4 text-4xl md:text-6xl">{h.howTitle[lang]}</h2>
+          </div>
+          <div className="relative mt-16">
+            <svg className="pointer-events-none absolute inset-x-0 top-0 hidden h-16 w-full md:block" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden>
+              <polyline points="0,30 1200,30" fill="none" stroke="rgba(42,185,187,.3)" strokeWidth="1.5" strokeDasharray="4 6" />
+            </svg>
+            <ol className="relative grid gap-10 md:grid-cols-3">
+              {h.steps.map((s, i) => (
+                <li key={s.h.en} className="reveal text-center" style={{ transitionDelay: `${i * 120}ms` }}>
+                  <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-teal/40 bg-cream font-display text-2xl text-teal shadow-[0_0_40px_-8px_rgba(42,185,187,.6)]">{i + 1}</span>
+                  <h3 className="mt-6 font-display text-2xl">{s.h[lang]}</h3>
+                  <p className="mx-auto mt-2 max-w-xs text-ink-soft">{s.p[lang]}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="reveal mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { I: IconTruck, t: es ? "Entrega e instalación" : "Delivery & setup" },
+              { I: IconChat, t: es ? "Atención bilingüe" : "Bilingual help" },
+              { I: IconShield, t: es ? "Revisamos su seguro" : "We check your plan" },
+              { I: IconStethoscope, t: es ? "Coordinamos con su médico" : "We work with your doctor" },
+            ].map(({ I, t }) => (
+              <div key={t} className="flex items-center gap-3 rounded-2xl border border-line bg-cream/60 px-5 py-4">
+                <I className="h-6 w-6 text-teal" /><span className="font-medium">{t}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* HOW IT WORKS */}
-      <section className="container-x py-20 md:py-28">
-        <SectionTitle eyebrow={es ? "Sencillo" : "Simple"} title={h.howTitle[lang]} center />
-        <ol className="mt-14 grid gap-6 md:grid-cols-3">
-          {h.steps.map((s, i) => (
-            <li key={s.h.en} className="card relative p-8">
-              <span className="font-display text-6xl font-semibold text-teal/20">0{i + 1}</span>
-              <h3 className="mt-2 font-display text-2xl">{s.h[lang]}</h3>
-              <p className="mt-2 text-ink-soft">{s.p[lang]}</p>
-            </li>
-          ))}
-        </ol>
+      {/* ============================ OWNER ============================ */}
+      <section className="container-x py-24 text-center md:py-32">
+        <div className="reveal relative mx-auto h-44 w-44">
+          <div className="absolute -inset-4 rounded-full bg-teal/20 blur-2xl" />
+          <div className="absolute -inset-2 rounded-full border border-teal/30" />
+          <Image src="/team/savanna-gutierrez.jpg" alt={site.owner.name} width={236} height={236} className="relative h-44 w-44 rounded-full object-cover" />
+          <span className="absolute -bottom-1 right-0 inline-flex h-12 w-12 items-center justify-center rounded-full border border-line bg-cream"><HeartMark className="h-7 w-7" /></span>
+        </div>
+        <p className="eyebrow reveal mt-10 justify-center !text-teal">{es ? "Conozca a la dueña" : "Meet the owner"}</p>
+        {/* Sample quote — confirm wording with Savanna */}
+        <blockquote className="reveal mx-auto mt-5 max-w-3xl font-display text-3xl leading-snug md:text-[44px]">
+          {es ? "“Cuidar a alguien en casa ya es suficientemente difícil. Nuestro trabajo es que conseguir lo que necesita sea fácil.”" : "“Caring for someone at home is hard enough. Our job is to make getting what you need easy.”"}
+        </blockquote>
+        <p className="reveal mt-6 text-ink-soft"><strong className="text-ink">{site.owner.name}</strong> · {es ? "Dueña, Premier Medical Supply" : "Owner, Premier Medical Supply"}</p>
+        <Link href={href(lang, "/about")} className="reveal mt-6 inline-flex items-center gap-2 font-semibold text-teal hover:underline">{es ? "Nuestra historia" : "Our story"} <IconArrow /></Link>
       </section>
 
-      {/* PROVIDERS */}
+      {/* ========================== PROVIDERS ========================== */}
       <section className="container-x">
-        <div className="grid gap-10 rounded-[2rem] border border-line bg-white p-8 md:grid-cols-[1.2fr_1fr] md:p-14">
+        <div className="reveal grid gap-10 overflow-hidden rounded-[2rem] border border-line bg-surface p-8 md:grid-cols-[1.2fr_1fr] md:p-14">
           <div>
-            <p className="eyebrow">{ui.nav.referrals[lang]}</p>
-            <h2 className="h-display mt-3 text-3xl md:text-4xl">{h.providersTitle[lang]}</h2>
+            <p className="eyebrow !text-teal">{ui.nav.referrals[lang]}</p>
+            <h2 className="h-display mt-3 text-3xl md:text-5xl">{h.providersTitle[lang]}</h2>
             <p className="mt-4 text-lg text-ink-soft">{h.providersLead[lang]}</p>
-            <Link href={href(lang, "/referrals")} className="btn-teal mt-8">{h.providersCta[lang]} <IconArrow /></Link>
+            <Link href={href(lang, "/referrals")} className="btn-ghost mt-8">{h.providersCta[lang]} <IconArrow /></Link>
           </div>
           <ul className="grid content-center gap-3">
             {(es
               ? ["Referencias en línea en menos de un minuto", "Seguimiento del estado de cada pedido", "Comunicación con el paciente en español o inglés", "Coordinación de órdenes y documentos"]
               : ["Online referrals in under a minute", "Status follow-up on every order", "Patient communication in English or Spanish", "Order and paperwork coordination"]
             ).map((x) => (
-              <li key={x} className="flex items-center gap-3 rounded-2xl bg-cream px-5 py-4 font-medium text-ink">
-                <IconCheck className="h-5 w-5 text-teal" /> {x}
-              </li>
+              <li key={x} className="flex items-center gap-3 rounded-2xl border border-line bg-cream px-5 py-4 font-medium"><IconCheck className="h-5 w-5 text-teal" /> {x}</li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* OWNER */}
-      <section className="container-x py-20 md:py-28">
-        <div className="grid items-center gap-12 md:grid-cols-[auto_1fr]">
-          <div className="relative mx-auto">
-            <div className="absolute -inset-3 rounded-full border-2 border-dashed border-teal/30" />
-            <Image src="/team/savanna-gutierrez.jpg" alt={site.owner.name} width={236} height={236} className="relative h-52 w-52 rounded-full object-cover md:h-60 md:w-60" />
-            <span className="absolute -bottom-1 right-2 inline-flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-lg"><HeartMark className="h-8 w-8" /></span>
-          </div>
-          <div>
-            <p className="eyebrow">{es ? "Conozca a la dueña" : "Meet the owner"}</p>
-            <h2 className="h-display mt-3 text-3xl md:text-[44px]">{h.ownerTitle[lang]}</h2>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
-              {es
-                ? `${site.owner.name} es una empresaria de El Paso con experiencia en la industria de dispositivos médicos, egresada de la Universidad de Carolina del Norte. Dirige Premier Medical Supply con una idea sencilla: que cada familia de la región reciba el equipo correcto, a tiempo y con un trato humano.`
-                : `${site.owner.name} is an El Paso entrepreneur with a background in the medical device industry and a graduate of the University of North Carolina. She leads Premier Medical Supply with a simple idea: every family in our region should get the right equipment, on time, with a human touch.`}
-            </p>
-            <Link href={href(lang, "/about")} className="mt-7 inline-flex items-center gap-2 font-semibold text-teal-deep hover:underline">
-              {es ? "Nuestra historia" : "Our story"} <IconArrow />
-            </Link>
-          </div>
+      {/* ============================= FAQ ============================= */}
+      <section className="container-x py-24 md:py-32">
+        <div className="reveal mx-auto max-w-2xl text-center">
+          <p className="eyebrow justify-center !text-teal">{ui.nav.faq[lang]}</p>
+          <h2 className="h-display mt-4 text-4xl md:text-6xl">{h.faqTitle[lang]}</h2>
         </div>
-      </section>
-
-      {/* FAQ PREVIEW */}
-      <section className="bg-sand/60">
-        <div className="container-x grid gap-12 py-20 md:py-28 lg:grid-cols-[.8fr_1.2fr]">
-          <div>
-            <SectionTitle eyebrow={ui.nav.faq[lang]} title={h.faqTitle[lang]} />
-            <Link href={href(lang, "/faq")} className="btn-ghost mt-8">{h.faqAll[lang]} <IconArrow /></Link>
-          </div>
+        <div className="reveal mx-auto mt-12 max-w-3xl">
           <FaqList lang={lang} items={[faqs[0], faqs[3], faqs[4], faqs[6], faqs[1]]} />
+          <div className="mt-8 text-center"><Link href={href(lang, "/faq")} className="btn-ghost">{h.faqAll[lang]} <IconArrow /></Link></div>
         </div>
       </section>
 
-      {/* AREAS */}
-      <section className="container-x py-20">
-        <SectionTitle eyebrow={ui.nav.areas[lang]} title={h.areasTitle[lang]} />
-        <div className="mt-8 flex flex-wrap gap-3">
+      {/* ============================ AREAS ============================ */}
+      <section className="container-x pb-8 text-center">
+        <h2 className="h-display reveal text-3xl md:text-4xl">{h.areasTitle[lang]}</h2>
+        <div className="reveal mt-8 flex flex-wrap justify-center gap-3">
           {areas.map((a) => (
-            <Link key={a.slug} href={href(lang, `/service-areas/${a.slug}`)} className="rounded-full border border-line bg-white px-5 py-2.5 font-medium text-ink-soft transition hover:border-teal hover:text-teal-deep">
+            <Link key={a.slug} href={href(lang, `/service-areas/${a.slug}`)} className="rounded-full border border-line bg-surface px-5 py-2.5 font-medium text-ink-soft transition hover:border-teal hover:text-ink">
               {a.name}, {a.state}
             </Link>
           ))}
-          <a href={site.phoneHref} className="inline-flex items-center gap-2 rounded-full bg-teal-wash px-5 py-2.5 font-semibold text-teal-ink">
-            <IconPhone className="h-4 w-4" /> {es ? "¿Otra zona? Llámenos" : "Somewhere else? Call us"}
-          </a>
         </div>
       </section>
 

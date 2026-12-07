@@ -31,7 +31,7 @@ export function Logo({ tone = "dark", sub = true }: { tone?: "dark" | "light"; s
     <span className="inline-flex items-center gap-2.5">
       <HeartMark className="h-9 w-9 shrink-0" />
       <span className="leading-none">
-        <span className={`block font-display text-[19px] font-semibold tracking-tight ${tone === "dark" ? "text-teal-deep" : "text-white"}`}>
+        <span className={`block font-display text-[19px] font-semibold tracking-tight ${tone === "dark" ? "text-teal" : "text-white"}`}>
           Premier Medical Supply
         </span>
         {sub && (

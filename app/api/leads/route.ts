@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { after } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { parseLead } from "@/lib/server/validate";
-import { notifyNewLead } from "@/lib/server/notify";
+import { leadEmails, sendMail } from "@/lib/server/mail";
 
 export const runtime = "nodejs";
 
@@ -50,6 +50,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: "db_error" }, { status: 500 });
   }
 
-  after(() => notifyNewLead({ reference: data.reference, type: row.type, language: row.language, zip: row.zip }));
+  after(() => sendMail(leadEmails({ reference: data.reference, type: row.type, language: row.language, zip: row.zip, full_name: row.full_name, email: row.email, phone: row.phone, organization: row.organization })));
   return NextResponse.json({ ok: true, reference: data.reference });
 }

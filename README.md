@@ -36,7 +36,7 @@ Propuesta para **Premier Medical Supply, LLC** (El Paso, TX): un sitio bilingüe
 - **Registrar llamada:** para meter al sistema los pedidos que llegan por teléfono o en persona.
 - **Equipo** (solo admin): quién tiene acceso.
 - **Tiempo real:** aviso instantáneo cuando entra una solicitud nueva.
-- Alerta opcional por correo (Resend) **sin datos del paciente**, solo número de referencia y tipo.
+- Correos por **Google Apps Script** (MailApp, sin Sheets ni proveedor de pago): confirmación al cliente con su folio y aviso al equipo, **sin datos de salud**. Código del script en `apps-script/Code.gs`.
 
 ---
 
@@ -51,7 +51,7 @@ Propuesta para **Premier Medical Supply, LLC** (El Paso, TX): un sitio bilingüe
    6. Edita y ejecuta `supabase/add_staff.sql` para darles acceso al portal (la primera persona como `admin`).
 2. **Vercel**
    1. Importa el repo `zeronneai/PREMIERMEDICALSUPPLY`; el framework es Next.js y no hay que cambiar nada.
-   2. Agrega las variables de `.env.example`: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, y opcionalmente `RESEND_*` y `LEAD_NOTIFY_*`.
+   2. Agrega las variables de `.env.example`: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `APPS_SCRIPT_URL`, `APPS_SCRIPT_SECRET`, `LEAD_NOTIFY_TO`, `CRON_SECRET` y opcionalmente `ANTHROPIC_API_KEY`.
    3. Deploy, y conecta el dominio.
 3. **Google:** verifica el dominio en Search Console (`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`), envía `/sitemap.xml` y enlaza el sitio desde el **Perfil de Negocio de Google** y desde Facebook.
 
