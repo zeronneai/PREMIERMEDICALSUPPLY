@@ -1,3 +1,4 @@
+import { vercelTotals } from "@/lib/server/vercel";
 import Link from "next/link";
 import { DailyBars, Kpi, PageHead, StatusBadge, TypeBadge } from "@/components/portal/ui";
 import { requireStaff, STATUSES, timeAgo, todayElPaso, type Lead } from "@/lib/portal";
@@ -13,13 +14,14 @@ export default async function Dashboard() {
   const d60 = new Date(now - 60 * 864e5).toISOString();
   const today = todayElPaso();
 
-  const [recent, statusRows, cur, prev, followUps, daily] = await Promise.all([
+  const [recent, statusRows, cur, prev, followUps, daily, vTotals] = await Promise.all([
     supabase.from("leads").select("id, reference, created_at, type, status, full_name, products, language").order("created_at", { ascending: false }).limit(8),
     supabase.from("leads").select("status"),
     supabase.from("leads").select("id", { count: "exact", head: true }).gte("created_at", d30),
     supabase.from("leads").select("id", { count: "exact", head: true }).gte("created_at", d60).lt("created_at", d30),
     supabase.from("leads").select("id", { count: "exact", head: true }).lte("next_follow_up", today).not("status", "in", "(delivered,lost)"),
     supabase.rpc("portal_traffic_daily", { p_days: 30 }),
+    vercelTotals(d30, new Date().toISOString()),
   ]);
 
   const counts: Record<string, number> = {};
@@ -49,7 +51,7 @@ export default async function Dashboard() {
         <Kpi label="Needs first contact" value={counts.new ?? 0} hint="status: New" href="/portal/leads?status=new" />
         <Kpi label="Follow-ups due" value={followUps.count ?? 0} hint="today or overdue" href="/portal/leads?due=1" />
         <Kpi label="Requests · 30 days" value={leads30} delta={delta} hint="vs. previous 30 days" />
-        <Kpi label="Website visits · 30 days" value={sessions30.toLocaleString()} hint="unique sessions" href="/portal/analytics" />
+        <Kpi label="Website visitors · 30 days" value={(vTotals?.visitors ?? sessions30).toLocaleString()} hint={vTotals ? `${vTotals.pageviews.toLocaleString()} page views · Vercel` : "unique sessions"} href="/portal/analytics" />
         <Kpi label="Visit → request" value={`${conv.toFixed(1)}%`} hint={`win rate ${closed ? Math.round((won / closed) * 100) : 0}% of closed`} />
       </div>
 

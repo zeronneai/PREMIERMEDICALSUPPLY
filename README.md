@@ -33,6 +33,7 @@ Propuesta para **Premier Medical Supply, LLC** (El Paso, TX): un sitio bilingüe
 - **Ficha del lead:** botones de llamar, texto, WhatsApp y correo; estado, prioridad, responsable, fecha de seguimiento, valor estimado, etiquetas, cliente recurrente mensual; notas y línea de tiempo automática de cambios.
 - **Pipeline:** tablero kanban con arrastrar y soltar (Nuevo → Contactado → Verificando → Pedido → Entregado / Perdido).
 - **Analíticas propias:** visitas, páginas vistas, páginas top, sitios de referencia, campañas UTM, clics en *llamar*, ciudades, dispositivos e idioma. No usa cookies ni guarda IP, y respeta Do Not Track / GPC.
+- **Vercel Web Analytics + Speed Insights** activados en el sitio; el portal muestra visitantes, páginas, referidos, países y dispositivos de Vercel (API pública de Web Analytics, con `VERCEL_API_TOKEN` y `VERCEL_PROJECT_ID`) y el resumen diario incluye las visitas de ayer. La velocidad (Speed Insights) se ve en el dashboard de Vercel.
 - **Registrar llamada:** para meter al sistema los pedidos que llegan por teléfono o en persona.
 - **Calendario:** vista mensual con entregas, recolecciones, citas, eventos/ferias, seguimientos y resurtidos; agenda de las próximas 2 semanas.
 - **Resurtidos:** planes recurrentes (cada X días) con "Entregado" que mueve la siguiente fecha; atrasados, esta semana y después.

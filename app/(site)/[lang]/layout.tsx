@@ -6,6 +6,8 @@ import "../../globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Analytics } from "@/components/Analytics";
+import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { JsonLd } from "@/components/JsonLd";
 import { IconPhone } from "@/components/Icons";
 import { Intro, introScript } from "@/components/Intro";
@@ -61,6 +63,8 @@ export default async function SiteLayout({ children, params }: { children: React
         </div>
         <Analytics />
         <RevealObserver />
+        <VercelAnalytics />
+        <SpeedInsights />
       </body>
     </html>
   );
