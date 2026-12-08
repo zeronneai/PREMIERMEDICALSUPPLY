@@ -1,3 +1,4 @@
-import { Cormorant_Garamond, Figtree } from "next/font/google";
-export const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-display-face", display: "swap" });
+import { Figtree, Montserrat } from "next/font/google";
+// Display: bold geometric sans, close to the "MEDSOURCE" lettering in the logo.
+export const display = Montserrat({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-display-face", display: "swap" });
 export const sans = Figtree({ subsets: ["latin"], variable: "--font-sans-face", display: "swap" });

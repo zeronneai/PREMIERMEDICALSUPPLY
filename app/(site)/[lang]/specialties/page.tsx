@@ -26,7 +26,7 @@ export default async function Specialties({ params }: P) {
           <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
             {Object.values(portfolio).map((c) => (
               <div key={c.name.en} className="reveal rounded-2xl border border-line bg-cream p-6">
-                <h3 className="h-display text-2xl leading-tight">{c.name[lang]}</h3>
+                <h3 className="h-display text-xl leading-tight">{c.name[lang]}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">{c.desc[lang]}</p>
               </div>
             ))}

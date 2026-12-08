@@ -5,6 +5,7 @@ import { audiences, careers, pillars, portfolio, process, specialties } from "@/
 import { href, type Lang } from "@/lib/site";
 import { IconArrow, IconBox, IconChart, IconCheck, IconFactory, IconHandshake, IconHospital, IconPeople, IconScalpel } from "./Icons";
 import { openInquiry, type InquiryPreset } from "./Triggers";
+import { Tilt } from "./Tilt";
 
 /* ------------------------------------------------------------------ */
 /* "I am a…" path picker                                                */
@@ -91,7 +92,7 @@ export function PathPicker({ lang }: { lang: Lang }) {
       <div role="tabpanel" className="mt-10">
         <div key={k} className="step-in grid overflow-hidden rounded-[2rem] border border-line bg-surface shadow-[0_40px_80px_-50px_rgba(42,36,32,.35)] lg:grid-cols-[1.25fr_1fr]">
           <div className="p-8 md:p-12">
-            <h3 className="h-display text-[34px] leading-[1.05] md:text-[46px]">{p.title}</h3>
+            <h3 className="h-display text-[27px] leading-[1.05] md:text-[36px]">{p.title}</h3>
             <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-ink-soft">{p.body}</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <button className="btn-primary" onClick={() => openInquiry(p.primary[1])}>{p.primary[0]} <IconArrow className="h-4 w-4" /></button>
@@ -143,7 +144,7 @@ export function StickyPillars({ lang }: { lang: Lang }) {
               return (
                 <div key={p.key} className={`absolute inset-0 flex flex-col items-center justify-center transition-all duration-700 ease-[cubic-bezier(.16,1,.3,1)] ${active === n ? "scale-100 opacity-100" : n < active ? "-translate-y-8 scale-95 opacity-0" : "translate-y-8 scale-95 opacity-0"}`}>
                   <Icon className="h-16 w-16 text-gold-soft" />
-                  <p className="mt-6 font-display text-7xl text-cream">{p.name[lang]}</p>
+                  <p className="mt-6 font-display text-5xl text-cream">{p.name[lang]}</p>
                 </div>
               );
             })}
@@ -158,9 +159,9 @@ export function StickyPillars({ lang }: { lang: Lang }) {
           const Icon = pillarIcons[n];
           return (
             <div key={p.key} ref={(r) => { refs.current[n] = r; }} data-i={n} className="flex min-h-[46vh] flex-col justify-center py-10 lg:min-h-[62vh]">
-              <span className={`font-display text-lg italic transition-colors duration-500 ${active === n ? "text-gold" : "text-muted"}`}>0{n + 1}</span>
+              <span className={`font-display text-lg transition-colors duration-500 ${active === n ? "text-gold" : "text-muted"}`}>0{n + 1}</span>
               <div className="mt-3 flex items-center gap-4 lg:hidden"><Icon className="h-8 w-8 text-gold" /></div>
-              <h3 className={`h-display mt-2 text-5xl transition-opacity duration-500 md:text-6xl ${active === n ? "opacity-100" : "lg:opacity-30"}`}>{p.name[lang]}</h3>
+              <h3 className={`h-display mt-2 text-4xl transition-opacity duration-500 md:text-5xl ${active === n ? "opacity-100" : "lg:opacity-30"}`}>{p.name[lang]}</h3>
               <p className={`mt-5 max-w-md text-lg leading-relaxed transition-colors duration-500 ${active === n ? "text-ink-soft" : "text-ink-soft lg:text-muted/70"}`}>{p.body[lang]}</p>
             </div>
           );
@@ -199,11 +200,11 @@ export function SpecialtyCarousel({ lang }: { lang: Lang }) {
     <div>
       <div ref={track} onScroll={onScroll} className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 pb-4 sm:-mx-8 sm:scroll-px-8 sm:px-8 xl:mx-[calc((72rem-100vw)/2-2rem)] xl:scroll-px-[calc((100vw-72rem)/2+2rem)] xl:px-[calc((100vw-72rem)/2+2rem)]">
         {specialties.map((s, n) => (
-          <Link key={s.slug} data-card href={href(lang, `/specialties/${s.slug}`)} className={`group relative flex h-[440px] w-[82vw] max-w-[340px] shrink-0 snap-start flex-col overflow-hidden rounded-[1.75rem] bg-gradient-to-b ${tints[n % tints.length]} p-7 ring-1 ring-line transition duration-500 hover:-translate-y-1 hover:shadow-[0_40px_60px_-35px_rgba(95,71,37,.45)]`}>
+          <Tilt key={s.slug} className="w-[82vw] max-w-[340px] shrink-0 snap-start rounded-[1.75rem] py-3" max={10}><Link data-card href={href(lang, `/specialties/${s.slug}`)} className={`group relative flex h-[440px] flex-col overflow-hidden rounded-[1.75rem] bg-gradient-to-b ${tints[n % tints.length]} p-7 ring-1 ring-line transition duration-500 hover:shadow-[0_40px_60px_-30px_rgba(95,71,37,.55)]`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/medsource-mark.png" alt="" aria-hidden className="pointer-events-none absolute -bottom-16 -right-16 h-60 w-60 opacity-[.13] transition duration-700 group-hover:rotate-[30deg] group-hover:opacity-25" />
-            <span className="font-display text-base italic text-gold">{String(n + 1).padStart(2, "0")}</span>
-            <h3 className="h-display mt-3 text-[32px] leading-[1.05]">{s.name[lang]}</h3>
+            <span className="font-display text-base text-gold">{String(n + 1).padStart(2, "0")}</span>
+            <h3 className="h-display mt-3 text-[25px] leading-[1.05]">{s.name[lang]}</h3>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{s.short[lang]}</p>
             <ul className="mt-auto flex flex-col gap-1.5">
               {s.categories.map((c) => <li key={c} className="flex items-center gap-2 text-[13px] text-ink-soft"><span className="h-1 w-1 rounded-full bg-gold" />{portfolio[c].name[lang]}</li>)}
@@ -212,13 +213,13 @@ export function SpecialtyCarousel({ lang }: { lang: Lang }) {
               {es ? "Explorar" : "Explore"}
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-surface/80 transition group-hover:bg-ink group-hover:text-cream"><IconArrow className="h-4 w-4" /></span>
             </span>
-          </Link>
+          </Link></Tilt>
         ))}
-        <button data-card type="button" onClick={() => openInquiry({ need: "product_inquiry" })} className="group relative flex h-[440px] w-[82vw] max-w-[340px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[1.75rem] bg-ink p-7 text-left text-cream transition duration-500 hover:-translate-y-1">
+        <button data-card type="button" onClick={() => openInquiry({ need: "product_inquiry" })} className="group relative my-3 flex h-[440px] w-[82vw] max-w-[340px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[1.75rem] bg-ink p-7 text-left text-cream transition duration-500 hover:-translate-y-1">
           <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_80%_100%,rgba(217,194,154,.3),transparent)]" />
-          <span className="relative font-display text-base italic text-gold-soft">{es ? "¿Otra especialidad?" : "Something else?"}</span>
+          <span className="relative font-display text-base text-gold-soft">{es ? "¿Otra especialidad?" : "Something else?"}</span>
           <div className="relative">
-            <p className="font-display text-[32px] leading-[1.05]">{es ? "¿Busca algo que no ve aquí?" : "Looking for something you don't see here?"}</p>
+            <p className="font-display text-[25px] leading-[1.05]">{es ? "¿Busca algo que no ve aquí?" : "Looking for something you don't see here?"}</p>
             <p className="mt-3 text-[14px] text-cream/70">{es ? "Nuestro acceso directo a fabricantes va más allá de esta vitrina." : "Our direct manufacturer access goes beyond this showcase."}</p>
             <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-gold-soft">{es ? "Pregúntenos" : "Ask us"} <IconArrow className="h-4 w-4 transition group-hover:translate-x-1" /></span>
           </div>
@@ -271,7 +272,7 @@ export function ProcessLine({ lang }: { lang: Lang }) {
           <li key={i} className="relative flex gap-6 pb-10 last:pb-0">
             <span className={`relative z-10 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border font-display text-lg transition-all duration-500 ${on ? "border-teal-deep bg-teal-deep text-white shadow-[0_0_0_6px_rgba(176,141,87,.15)]" : "border-line bg-surface text-muted"}`}>{i + 1}</span>
             <div className={`pt-1.5 transition-all duration-500 ${on ? "translate-x-0 opacity-100" : "translate-x-1 opacity-50"}`}>
-              <h3 className="font-display text-[26px] font-medium leading-tight text-ink">{s.title[lang]}</h3>
+              <h3 className="font-display text-[20px] font-bold leading-tight text-ink">{s.title[lang]}</h3>
               <p className="mt-1.5 max-w-md text-[15px] leading-relaxed text-ink-soft">{s.body[lang]}</p>
             </div>
           </li>

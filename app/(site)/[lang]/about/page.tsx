@@ -22,21 +22,20 @@ export default async function About({ params }: P) {
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Person", name: site.owner.name, jobTitle: site.owner.title.en, alumniOf: { "@type": "CollegeOrUniversity", name: "University of North Carolina" }, homeLocation: { "@type": "Place", name: "El Paso, Texas" }, knowsAbout: ["Biologics", "Spine technologies", "Surgical distribution"], worksFor: { "@type": "Organization", name: site.name, url: site.url }, image: absolute(site.owner.portrait) }} />
 
       {/* Portrait-led hero */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-surface to-cream">
-        <div className="ivory-glow pointer-events-none absolute inset-0" />
-        <div className="container-x relative grid items-end gap-12 pb-16 pt-36 md:pt-44 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-          <div className="rise relative mx-auto w-full max-w-md">
-            <div className="absolute -inset-5 rounded-full border border-gold/30" aria-hidden />
+      <section className="dark-hero grain relative overflow-hidden text-cream">
+        <div className="container-x relative grid items-end gap-12 pb-20 pt-32 md:pt-40 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+          <div className="hero-anim relative mx-auto w-full max-w-md">
+            <div className="absolute -inset-5 rounded-full border border-gold/40 shadow-[0_0_80px_-10px_rgba(226,196,138,.35)]" aria-hidden />
             <div className="relative aspect-square overflow-hidden rounded-full bg-sand">
               <Image src={site.owner.portrait} alt={site.owner.name} fill priority sizes="(min-width: 1024px) 440px, 90vw" className="scale-[1.04] object-cover" />
             </div>
           </div>
           <div className="pb-6">
-            <div className="rise"><Eyebrow>{about.eyebrow[lang]}</Eyebrow></div>
-            <h1 className="h-display rise rise-2 mt-5 text-[56px] leading-[0.98] md:text-[88px]">{about.title[lang]}</h1>
-            <p className="rise rise-2 mt-3 text-[15px] font-medium tracking-wide text-teal-deep">{about.headline[lang]}</p>
-            <p className="rise rise-3 mt-6 max-w-xl text-xl leading-relaxed text-ink-soft">{about.lead[lang]}</p>
-            <div className="rise rise-4 mt-9 flex flex-wrap gap-3">
+            <p className="hero-anim text-[12px] font-semibold uppercase tracking-[0.3em] text-gold-bright/85">{about.eyebrow[lang]}</p>
+            <h1 className="hero-anim mt-5 font-display text-[44px] font-extrabold leading-[1] tracking-[-0.04em] text-cream md:text-[64px]" style={{ ["--d" as string]: ".08s" }}>{about.title[lang]}</h1>
+            <p className="hero-anim mt-3 text-[15px] font-medium tracking-wide text-gold-bright" style={{ ["--d" as string]: ".12s" }}>{about.headline[lang]}</p>
+            <p className="hero-anim mt-6 max-w-xl text-lg leading-relaxed text-cream/65" style={{ ["--d" as string]: ".18s" }}>{about.lead[lang]}</p>
+            <div className="hero-anim on-dark mt-9 flex flex-wrap gap-3" style={{ ["--d" as string]: ".26s" }}>
               <a href="#discover" className="btn-primary">{ui.nav.discover[lang]}</a>
               <LinkedInButton lang={lang} />
             </div>
@@ -51,7 +50,7 @@ export default async function About({ params }: P) {
       <section className="container-x grid gap-12 py-16 lg:grid-cols-[1fr_1.4fr]">
         <div>
           <Eyebrow>{es ? "Su historia" : "Her story"}</Eyebrow>
-          <h2 className="h-display mt-4 text-4xl leading-tight md:text-5xl">{es ? "De la manufactura al quirófano." : "From manufacturing to the OR."}</h2>
+          <h2 className="h-display mt-4 text-3xl leading-tight md:text-4xl">{es ? "De la manufactura al quirófano." : "From manufacturing to the OR."}</h2>
           <ul className="mt-8 space-y-3 text-[15px]">
             {[es ? "Formación en manufactura" : "Background in manufacturing", es ? "Conocimiento de instrumental quirúrgico" : "Knowledge of surgical hardware", es ? "Experiencia como master distributor" : "Experience as a master distributor"].map((x) => (
               <li key={x} className="flex items-center gap-3"><span className="h-px w-6 bg-gold" />{x}</li>
@@ -70,7 +69,7 @@ export default async function About({ params }: P) {
         </div>
         <div className="prose-pms">
           {about.story.map((p) => <p key={p.en}>{p[lang]}</p>)}
-          <blockquote className="mt-8 border-l-2 border-gold pl-6 font-display text-3xl italic leading-snug text-ink">“{about.quote[lang]}”</blockquote>
+          <blockquote className="mt-8 border-l-2 border-gold pl-6 font-display text-2xl leading-snug text-ink">“{about.quote[lang]}”</blockquote>
           <p className="mt-8 text-xs italic text-muted">{about.pending[lang]}</p>
         </div>
       </section>

@@ -36,11 +36,11 @@ export function Header({ lang }: { lang: Lang }) {
   const bare = pathname.startsWith("/es") ? pathname.slice(3) || "/" : pathname;
   const other: Lang = lang === "en" ? "es" : "en";
   const isActive = (p: string) => { const t = href(lang, p); return pathname === t || pathname.startsWith(t + "/"); };
-  const link = (active: boolean) => `rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors ${active ? "text-ink" : "text-ink-soft hover:text-ink"}`;
+  const link = (active: boolean) => `rounded-full px-3.5 py-1.5 text-[13.5px] font-medium transition-colors ${active ? "text-gold-bright" : "text-cream/75 hover:text-cream"}`;
   const solid = scrolled || open || menu;
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-[background,box-shadow] duration-500 ${solid ? "glass shadow-[0_1px_0_rgba(42,36,32,.08)]" : "bg-transparent"}`} onMouseLeave={() => setMenu(null)}>
+    <header className={`fixed inset-x-0 top-0 z-50 transition-[background,box-shadow] duration-500 ${solid ? "bg-[#13110f]/85 shadow-[0_1px_0_rgba(255,255,255,.06)] backdrop-blur-xl backdrop-saturate-150" : "bg-transparent"}`} onMouseLeave={() => setMenu(null)}>
       <div className="container-x flex h-16 items-center justify-between gap-4">
         <Link href={href(lang, "/")} aria-label={site.name} className="shrink-0"><Logo size="sm" /></Link>
 
@@ -52,21 +52,16 @@ export function Header({ lang }: { lang: Lang }) {
             {ui.nav.specialties[lang]}
           </button>
           <Link href={href(lang, "/about")} className={link(isActive("/about"))} onMouseEnter={() => setMenu(null)}>{ui.nav.about[lang]}</Link>
-          <Link href={href(lang, "/faq")} className={link(isActive("/faq"))} onMouseEnter={() => setMenu(null)}>{ui.nav.faq[lang]}</Link>
           <Link href={href(lang, "/careers")} className={link(isActive("/careers"))} onMouseEnter={() => setMenu(null)}>{ui.nav.careers[lang]}</Link>
         </nav>
 
         <div className="flex items-center gap-1.5">
-          <button onClick={openFinder} className="group hidden items-center gap-2 rounded-full px-3 py-1.5 text-[13px] text-ink-soft transition hover:bg-ink/[.05] hover:text-ink md:inline-flex" aria-label={es ? "Buscar" : "Search"}>
-            <SearchIcon /> <span className="hidden xl:inline">{es ? "Buscar" : "Search"}</span>
-            <span className="kbd">{mac ? "⌘" : "Ctrl"}</span><span className="kbd -ml-1">K</span>
-          </button>
-          <button onClick={openFinder} className="inline-flex h-9 w-9 items-center justify-center rounded-full text-ink-soft hover:bg-ink/[.05] md:hidden" aria-label={es ? "Buscar" : "Search"}><SearchIcon /></button>
-          <Link href={href(other, bare)} hrefLang={other} className="rounded-full px-2.5 py-1.5 text-[12px] font-bold tracking-wider text-ink-soft transition hover:bg-ink/[.05] hover:text-ink" aria-label={other === "es" ? "Ver en español" : "View in English"}>
+          <button onClick={openFinder} className="inline-flex h-9 w-9 items-center justify-center rounded-full text-cream/75 transition hover:bg-white/10 hover:text-cream" aria-label={es ? "Buscar" : "Search"} title={`${es ? "Buscar" : "Search"} (${mac ? "⌘" : "Ctrl"}K)`}><SearchIcon /></button>
+          <Link href={href(other, bare)} hrefLang={other} className="rounded-full px-2.5 py-1.5 text-[12px] font-bold tracking-wider text-cream/75 transition hover:bg-white/10 hover:text-cream" aria-label={other === "es" ? "Ver en español" : "View in English"}>
             {other === "es" ? "ES" : "EN"}
           </Link>
-          <button onClick={() => openInquiry()} className="hidden rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-cream transition hover:bg-teal-deep md:inline-flex">{ui.nav.contact[lang]}</button>
-          <button className="inline-flex h-9 w-9 items-center justify-center rounded-full text-ink hover:bg-ink/[.05] lg:hidden" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label="Menu">
+          <button onClick={() => openInquiry()} className="btn-gold ml-1 hidden !px-5 !py-2 !text-[13px] md:inline-flex">{ui.nav.contact[lang]}</button>
+          <button className="inline-flex h-9 w-9 items-center justify-center rounded-full text-cream hover:bg-white/10 lg:hidden" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label="Menu">
             <span className="relative block h-3 w-[18px]">
               <span className={`absolute left-0 h-[1.5px] w-full rounded bg-current transition-all duration-300 ${open ? "top-1/2 rotate-45" : "top-0"}`} />
               <span className={`absolute left-0 h-[1.5px] w-full rounded bg-current transition-all duration-300 ${open ? "top-1/2 -rotate-45" : "top-full"}`} />
@@ -77,15 +72,15 @@ export function Header({ lang }: { lang: Lang }) {
 
       {/* Desktop mega menu */}
       <div className={`absolute inset-x-0 top-full hidden overflow-hidden transition-[max-height,opacity] duration-500 ease-[cubic-bezier(.16,1,.3,1)] lg:block ${menu ? "max-h-[420px] opacity-100" : "pointer-events-none max-h-0 opacity-0"}`}>
-        <div className="glass border-b border-line/70">
+        <div className="border-b border-white/[.06] bg-[#13110f]/92 backdrop-blur-xl">
           <div className="container-x py-8">
             {menu === "who" && (
               <div key="who" className="step-in grid grid-cols-3 gap-8">
                 {audiences.map((a) => (
                   <Link key={a.key} href={href(lang, a.path)} className="group">
-                    <p className="font-display text-[26px] leading-tight text-ink transition group-hover:text-teal-deep">{a.name[lang]}</p>
-                    <p className="mt-1.5 text-[13px] leading-relaxed text-ink-soft">{a.short[lang]}</p>
-                    <span className="mt-3 inline-flex items-center gap-1 text-[12px] font-semibold text-teal-deep opacity-0 transition group-hover:opacity-100">{es ? "Ver" : "Explore"} <IconArrow className="h-3.5 w-3.5" /></span>
+                    <p className="font-display text-[18px] font-bold leading-tight text-cream transition group-hover:text-gold-bright">{a.name[lang]}</p>
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-cream/60">{a.short[lang]}</p>
+                    <span className="mt-3 inline-flex items-center gap-1 text-[12px] font-semibold text-gold-bright opacity-0 transition group-hover:opacity-100">{es ? "Ver" : "Explore"} <IconArrow className="h-3.5 w-3.5" /></span>
                   </Link>
                 ))}
               </div>
@@ -93,9 +88,9 @@ export function Header({ lang }: { lang: Lang }) {
             {menu === "spec" && (
               <div key="spec" className="step-in grid grid-cols-[1fr_1fr_1fr_.9fr] gap-x-8 gap-y-1">
                 {specialties.map((s) => (
-                  <Link key={s.slug} href={href(lang, `/specialties/${s.slug}`)} className="rounded-lg py-2 font-display text-[21px] text-ink transition hover:text-teal-deep">{s.name[lang]}</Link>
+                  <Link key={s.slug} href={href(lang, `/specialties/${s.slug}`)} className="rounded-lg py-2 font-display text-[15px] font-semibold text-cream/85 transition hover:text-gold-bright">{s.name[lang]}</Link>
                 ))}
-                <Link href={href(lang, "/specialties")} className="inline-flex items-center gap-1.5 py-2 text-[13px] font-semibold text-teal-deep">{es ? "Todas las especialidades" : "All specialties"} <IconArrow className="h-3.5 w-3.5" /></Link>
+                <Link href={href(lang, "/specialties")} className="inline-flex items-center gap-1.5 py-2 text-[13px] font-semibold text-gold-bright">{es ? "Todas las especialidades" : "All specialties"} <IconArrow className="h-3.5 w-3.5" /></Link>
               </div>
             )}
           </div>
@@ -103,17 +98,17 @@ export function Header({ lang }: { lang: Lang }) {
       </div>
 
       {/* Mobile full-screen menu */}
-      <div className={`fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-cream transition-[opacity,transform] duration-500 ease-[cubic-bezier(.16,1,.3,1)] lg:hidden ${open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0"}`}>
+      <div className={`fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-[#13110f] transition-[opacity,transform] duration-500 ease-[cubic-bezier(.16,1,.3,1)] lg:hidden ${open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0"}`}>
         <nav className="container-x flex flex-col pb-10 pt-4" aria-label="Mobile">
-          <button onClick={() => { setOpen(false); openFinder(); }} className="mb-6 flex items-center gap-3 rounded-2xl bg-ink/[.05] px-4 py-3.5 text-left text-[15px] text-muted">
+          <button onClick={() => { setOpen(false); openFinder(); }} className="mb-6 flex items-center gap-3 rounded-2xl bg-white/[.06] px-4 py-3.5 text-left text-[15px] text-cream/50">
             <SearchIcon /> {es ? "Buscar especialidad, producto o pregunta" : "Search specialty, product or question"}
           </button>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-muted">{ui.nav.whoFor[lang]}</p>
-          {audiences.map((a, n) => <Link key={a.key} href={href(lang, a.path)} className={`border-b border-line py-3.5 font-display text-[28px] text-ink ${open ? "step-in" : ""}`} style={{ animationDelay: `${n * 40}ms` }}>{a.name[lang]}</Link>)}
-          {[["/specialties", ui.nav.specialties[lang]], ["/about", ui.nav.about[lang]], ["/faq", ui.nav.faq[lang]], ["/careers", ui.nav.careers[lang]]].map(([p, l], n) => (
-            <Link key={p} href={href(lang, p)} className={`border-b border-line py-3.5 font-display text-[28px] text-ink ${open ? "step-in" : ""}`} style={{ animationDelay: `${(n + 3) * 40}ms` }}>{l}</Link>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-cream/40">{ui.nav.whoFor[lang]}</p>
+          {audiences.map((a, n) => <Link key={a.key} href={href(lang, a.path)} className={`border-b border-white/[.08] py-3.5 font-display text-[22px] font-bold text-cream ${open ? "step-in" : ""}`} style={{ animationDelay: `${n * 40}ms` }}>{a.name[lang]}</Link>)}
+          {[["/specialties", ui.nav.specialties[lang]], ["/about", ui.nav.about[lang]], ["/careers", ui.nav.careers[lang]], ["/faq", ui.nav.faq[lang]]].map(([p, l], n) => (
+            <Link key={p} href={href(lang, p)} className={`border-b border-white/[.08] py-3.5 font-display text-[22px] font-bold text-cream ${open ? "step-in" : ""}`} style={{ animationDelay: `${(n + 3) * 40}ms` }}>{l}</Link>
           ))}
-          <button onClick={() => { setOpen(false); openInquiry(); }} className="btn-primary mt-8 !py-4">{ui.nav.contact[lang]}</button>
+          <button onClick={() => { setOpen(false); openInquiry(); }} className="btn-gold mt-8 !py-4">{ui.nav.contact[lang]}</button>
         </nav>
       </div>
     </header>

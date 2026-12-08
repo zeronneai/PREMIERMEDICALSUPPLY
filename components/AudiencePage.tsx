@@ -29,7 +29,7 @@ export function AudiencePage({ lang, k }: { lang: Lang; k: AudienceKey }) {
             <div key={n.title.en} className="reveal glow-card flex gap-5 rounded-[1.5rem] border border-line bg-surface p-7 transition duration-500 hover:-translate-y-0.5">
               <span className="mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-wash text-teal-deep"><IconCheck className="h-4 w-4" /></span>
               <div>
-                <h3 className="h-display text-2xl">{n.title[lang]}</h3>
+                <h3 className="h-display text-xl">{n.title[lang]}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{n.body[lang]}</p>
               </div>
             </div>
@@ -41,12 +41,12 @@ export function AudiencePage({ lang, k }: { lang: Lang; k: AudienceKey }) {
         <div className="container-x grid gap-12 md:grid-cols-[1fr_1.2fr]">
           <div>
             <Eyebrow>{es ? "El proceso" : "The process"}</Eyebrow>
-            <h2 className="h-display mt-4 text-4xl leading-tight md:text-5xl">{es ? "Paso a paso, con usted." : "Step by step, alongside you."}</h2>
+            <h2 className="h-display mt-4 text-3xl leading-tight md:text-4xl">{es ? "Paso a paso, con usted." : "Step by step, alongside you."}</h2>
           </div>
           <ol className="space-y-4">
             {a.steps.map((s, i) => (
               <li key={i} className="reveal flex items-start gap-5 rounded-2xl bg-surface/70 p-5">
-                <span className="font-display text-3xl italic text-gold">{i + 1}</span>
+                <span className="font-display text-2xl text-gold">{i + 1}</span>
                 <p className="pt-1.5 text-[16px] text-ink">{s[lang]}</p>
               </li>
             ))}

@@ -40,8 +40,8 @@ export default async function SpecialtyPage({ params }: P) {
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {s.categories.map((c, i) => (
             <div key={c} className="reveal glow-card rounded-[1.75rem] border border-line bg-surface p-8 transition duration-500 hover:-translate-y-1">
-              <span className="font-display text-sm italic text-gold">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="h-display mt-2 text-[28px] leading-tight">{portfolio[c].name[lang]}</h3>
+              <span className="font-display text-sm text-gold">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="h-display mt-2 text-[22px] leading-tight">{portfolio[c].name[lang]}</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{portfolio[c].desc[lang]}</p>
             </div>
           ))}

@@ -35,7 +35,7 @@ export default async function Contact({ params }: P) {
           </div>
           {site.owner.linkedin && (
             <div className="card p-7">
-              <p className="font-display text-2xl">{es ? "Siga el trabajo de Savanna" : "Follow Savanna's work"}</p>
+              <p className="font-display text-xl">{es ? "Siga el trabajo de Savanna" : "Follow Savanna's work"}</p>
               <p className="mt-2 text-sm text-ink-soft">{es ? "Novedades, productos y lo que viene para Premier." : "News, products and what's next for Premier."}</p>
               <div className="mt-4"><LinkedInButton lang={lang} /></div>
             </div>
@@ -44,7 +44,7 @@ export default async function Contact({ params }: P) {
         <InquiryFlow lang={lang} inline preset={{ need: "contact" }} />
       </section>
       <section className="container-x pb-20">
-        <p className="mb-8 text-center font-display text-3xl">{es ? "¿Prefiere empezar por su perfil?" : "Prefer to start with your profile?"}</p>
+        <p className="mb-8 text-center font-display text-2xl">{es ? "¿Prefiere empezar por su perfil?" : "Prefer to start with your profile?"}</p>
         <AudienceDoors lang={lang} />
       </section>
     </>

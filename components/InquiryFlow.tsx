@@ -214,7 +214,7 @@ export function InquiryFlow({
             <circle cx="32" cy="32" r="29" fill="none" stroke="#d9c29a" strokeWidth="2" className="draw-circle" />
             <path d="M20 33l8 8 16-17" fill="none" stroke="#8c6a3a" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="draw-check" />
           </svg>
-          <h3 className="h-display relative mt-6 text-[34px] leading-tight step-in">{c.done[variant]}</h3>
+          <h3 className="h-display relative mt-6 text-[27px] leading-tight step-in">{c.done[variant]}</h3>
           <p className="relative mx-auto mt-3 max-w-sm text-ink-soft step-in">{c.doneBody[variant]}</p>
           {reference && <p className="relative mt-6 text-sm text-muted">{c.ref}: <strong className="font-mono text-base text-ink">{reference}</strong></p>}
           <div className="relative mt-9 flex justify-center gap-3">
@@ -255,7 +255,7 @@ export function InquiryFlow({
 
       <div className="px-6 pb-6 pt-6 sm:px-9 sm:pb-8">
         <div key={step} className={dir === 1 ? "step-in" : "step-in-back"}>
-          <h2 className="h-display text-[30px] leading-[1.08] sm:text-[36px]">{title}</h2>
+          <h2 className="h-display text-[23px] leading-[1.08] sm:text-[28px]">{title}</h2>
           <p className="mt-1.5 text-[15px] text-ink-soft">{sub}</p>
 
           {step === "who" && (

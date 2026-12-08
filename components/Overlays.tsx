@@ -216,7 +216,7 @@ function DiscoverPlayer({ lang, onClose }: { lang: Lang; onClose: () => void }) 
                 <span className="absolute inset-0 animate-ping rounded-full border border-gold-soft/30 [animation-duration:2.4s]" />
                 <IconPlay className="ml-1 h-8 w-8" />
               </span>
-              <p className="mt-6 font-display text-4xl text-cream md:text-5xl">{es ? "Descubra Premier" : "Discover Premier"}</p>
+              <p className="mt-6 font-display text-3xl text-cream md:text-4xl">{es ? "Descubra Premier" : "Discover Premier"}</p>
               <p className="mt-3 max-w-md text-sm text-cream/70">{es ? "Savanna Gutierrez cuenta por qué fundó Premier y cómo piensa en productos, alianzas y resultados." : "Savanna Gutierrez on why she built Premier and how she thinks about products, partnerships and performance."}</p>
               <p className="mt-5 rounded-full border border-cream/20 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-cream/60">{es ? "Video próximamente" : "Video coming soon"}</p>
             </div>
