@@ -90,8 +90,11 @@ export function HubHero({ lang }: { lang: Lang }) {
             </defs>
             {nodes.map((n, i) => {
               const p = pos(n.angle);
-              const mx = (50 + p.x) / 2 + (p.y - 50) * 0.18, my = (50 + p.y) / 2 - (p.x - 50) * 0.18;
-              const d = `M50 50 Q ${mx.toFixed(2)} ${my.toFixed(2)} ${p.x.toFixed(2)} ${p.y.toFixed(2)}`;
+              // Branches start at the coin's edge, so no light crosses the medallion.
+              const ang = Math.atan2(p.y - 50, p.x - 50);
+              const sx = 50 + 15 * Math.cos(ang), sy = 50 + 15 * Math.sin(ang);
+              const mx = (sx + p.x) / 2 + (p.y - sy) * 0.18, my = (sy + p.y) / 2 - (p.x - sx) * 0.18;
+              const d = `M${sx.toFixed(2)} ${sy.toFixed(2)} Q ${mx.toFixed(2)} ${my.toFixed(2)} ${p.x.toFixed(2)} ${p.y.toFixed(2)}`;
               const on = active === n.key;
               return (
                 <g key={n.key}>
@@ -113,7 +116,7 @@ export function HubHero({ lang }: { lang: Lang }) {
             <span aria-hidden className="hub-ring pointer-events-none absolute inset-0 rounded-full border border-gold/50" />
             <span aria-hidden className="hub-ring pointer-events-none absolute inset-0 rounded-full border border-gold/30 [animation-delay:1.8s]" />
             <span aria-hidden className="pointer-events-none absolute -inset-[18%] rounded-full bg-[radial-gradient(closest-side,rgba(226,196,138,.35),transparent)] blur-md transition group-hover:scale-110" />
-            <span className="mark-shine absolute inset-0 rounded-full shadow-[0_20px_60px_-10px_rgba(226,196,138,.55)] transition duration-500 [transform:translate3d(var(--px,0),var(--py,0),40px)] group-hover:scale-[1.06]">
+            <span className="absolute inset-0 rounded-full shadow-[0_20px_60px_-10px_rgba(226,196,138,.55)] transition duration-500 [transform:translate3d(var(--px,0),var(--py,0),40px)] group-hover:scale-[1.06]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/medsource-mark.png" alt="" className="h-full w-full" draggable={false} />
             </span>
