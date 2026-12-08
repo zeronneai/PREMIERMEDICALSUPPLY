@@ -56,31 +56,32 @@ export function Sidebar({ email, name, isAdmin, newCount, areaCounts }: { email:
 
   const row = (n: Item) => (
     <Link key={n.href} href={n.href} onClick={() => setOpen(false)}
-      className={`flex items-center gap-3 rounded-xl px-3 py-2 text-[14.5px] font-medium transition ${isActive(n.href) ? "bg-teal-wash text-teal-ink" : "text-ink-soft hover:bg-cream"}`}>
+      className={`group relative flex items-center gap-3 rounded-xl px-3 py-2 text-[14px] font-medium transition duration-200 ${isActive(n.href) ? "bg-gradient-to-r from-[#e2c48a]/20 to-transparent text-gold-bright" : "text-cream/65 hover:translate-x-0.5 hover:bg-white/[.05] hover:text-cream"}`}>
+      {isActive(n.href) && <span className="absolute inset-y-1.5 left-0 w-[3px] rounded-full bg-gradient-to-b from-[#e2c48a] to-[#b48c4f] shadow-[0_0_12px_rgba(226,196,138,.8)]" />}
       {n.icon ? (
         <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={n.icon} /></svg>
       ) : (
         <span className="flex h-[18px] w-[18px] items-center justify-center"><span className={`h-2.5 w-2.5 rounded-full ${n.dot}`} /></span>
       )}
       <span className="flex-1">{n.label}</span>
-      {!!n.badge && n.badge > 0 && <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${n.href === "/portal/leads" ? "bg-heart text-white" : "bg-cream text-ink-soft ring-1 ring-line"}`}>{n.badge}</span>}
+      {!!n.badge && n.badge > 0 && <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${n.href === "/portal/leads" ? "bg-gradient-to-b from-[#e2c48a] to-[#b48c4f] text-[#1b1610] shadow-[0_0_14px_rgba(226,196,138,.5)]" : "bg-white/[.08] text-cream/80"}`}>{n.badge}</span>}
     </Link>
   );
-  const head = (t: string) => <p className="mb-1 mt-5 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-muted">{t}</p>;
+  const head = (t: string) => <p className="mb-1 mt-5 px-3 text-[10px] font-bold uppercase tracking-[0.24em] text-cream/35">{t}</p>;
 
   return (
     <>
-      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-white px-4 py-3 lg:hidden">
-        <Link href="/portal" className="flex items-center gap-2 font-display text-lg font-semibold text-teal-deep"><Mark className="h-7 w-7" /> Premier Portal</Link>
-        <button onClick={() => setOpen(!open)} className="rounded-lg border border-line px-3 py-1.5 text-sm font-semibold">{open ? "Close" : "Menu"}</button>
+      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-white/10 bg-[#13110f] px-4 py-3 lg:hidden">
+        <Link href="/portal" className="flex items-center gap-2 font-display text-[16px] font-extrabold tracking-tight text-cream"><Mark className="h-7 w-7" /> Premier <span className="text-gold-bright">Portal</span></Link>
+        <button onClick={() => setOpen(!open)} className="rounded-lg border border-white/15 px-3 py-1.5 text-sm font-semibold text-cream">{open ? "Close" : "Menu"}</button>
       </div>
-      <aside className={`${open ? "block" : "hidden"} border-r border-line bg-white lg:sticky lg:top-0 lg:block lg:h-screen`}>
+      <aside className={`${open ? "block" : "hidden"} border-r border-white/5 bg-[#13110f] bg-[radial-gradient(80%_40%_at_0%_0%,rgba(201,162,94,.14),transparent)] lg:sticky lg:top-0 lg:block lg:h-screen`}>
         <div className="flex h-full flex-col overflow-y-auto p-4">
           <Link href="/portal" className="hidden items-center gap-2.5 px-2 py-3 lg:flex">
-            <Mark className="h-9 w-9" />
+            <Mark className="h-9 w-9 drop-shadow-[0_0_14px_rgba(226,196,138,.45)]" shine />
             <span className="leading-tight">
-              <span className="block font-display text-[19px] font-semibold tracking-wide text-teal-ink">PREMIER</span>
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.3em] text-muted">Team portal</span>
+              <span className="block font-display text-[17px] font-extrabold tracking-[0.08em] text-cream">PREMIER</span>
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-bright/80">Team portal</span>
             </span>
           </Link>
           <nav className="mt-3">
@@ -90,12 +91,12 @@ export function Sidebar({ email, name, isAdmin, newCount, areaCounts }: { email:
             {head("Work")}
             <div className="space-y-0.5">{work.map(row)}</div>
           </nav>
-          <div className="mt-auto space-y-3 border-t border-line pt-4">
-            <Link href="/" target="_blank" className="block px-3 text-sm text-ink-soft hover:text-ink">View website ↗</Link>
-            <div className="rounded-xl bg-cream px-3 py-3">
-              <p className="truncate text-sm font-semibold">{name || email}</p>
-              <p className="truncate text-xs text-muted">{email}</p>
-              <form action={signOut}><button className="mt-2 text-xs font-semibold text-heart hover:underline">Sign out</button></form>
+          <div className="mt-auto space-y-3 border-t border-white/10 pt-4">
+            <Link href="/" target="_blank" className="block px-3 text-sm text-cream/55 hover:text-cream">View website ↗</Link>
+            <div className="rounded-xl bg-white/[.05] px-3 py-3 ring-1 ring-white/10">
+              <p className="truncate text-sm font-semibold text-cream">{name || email}</p>
+              <p className="truncate text-xs text-cream/45">{email}</p>
+              <form action={signOut}><button className="mt-2 text-xs font-semibold text-gold-bright hover:underline">Sign out</button></form>
             </div>
           </div>
         </div>

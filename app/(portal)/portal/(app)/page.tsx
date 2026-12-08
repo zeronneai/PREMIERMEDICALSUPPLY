@@ -59,18 +59,18 @@ export default async function Dashboard() {
       <PageHead
         title={`${greet}${staff?.full_name ? `, ${staff.full_name.split(" ")[0]}` : ""}`}
         sub="Here's what's happening with requests and the website."
-        actions={<><Link href="/portal/leads/new" className="btn-ghost !py-2">Log a request</Link><Link href="/portal/leads?status=new" className="btn-primary !py-2">Open new requests</Link></>}
+        actions={<><Link href="/portal/leads/new" className="btn-ghost !py-2">Log a request</Link><Link href="/portal/leads?status=new" className="btn-gold !py-2">Open new requests</Link></>}
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-        <Kpi label="Needs first contact" value={counts.new ?? 0} hint="status: New" href="/portal/leads?status=new" />
+      <div className="stagger grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-5">
+        <Kpi dark label="Needs first contact" value={counts.new ?? 0} hint="status: New" href="/portal/leads?status=new" />
         <Kpi label="Follow-ups due" value={followUps.count ?? 0} hint="today or overdue" href="/portal/leads?due=1" />
         <Kpi label="Requests · 30 days" value={leads30} delta={delta} hint="vs. previous 30 days" />
         <Kpi label="Website visits · 30 days" value={sessions30.toLocaleString()} hint="unique sessions" href="/portal/analytics" />
         <Kpi label="Visit → request" value={`${conv.toFixed(1)}%`} hint={`win rate ${closed ? Math.round((won / closed) * 100) : 0}% of closed`} />
       </div>
 
-      <div className="mt-6 grid gap-4 xl:grid-cols-3">
+      <div className="stagger mt-6 grid gap-4 xl:grid-cols-3">
         <AreaCard title="By area" link="/portal/leads" rows={AUDIENCE_LIST.filter((a) => a.key !== "other").map((a) => ({ key: a.key, label: a.label, dot: a.dot, href: `/portal/leads?audience=${a.key}`, ...(byArea.get(a.key) ?? { total: 0, open: 0, fresh: 0 }) }))} />
         <AreaCard title="By request type" link="/portal/leads" rows={REQUEST_TYPES.filter((t) => byType.get(t.key) || ["product_inquiry", "availability", "case_support", "evaluation", "partnership", "job_application"].includes(t.key)).map((t) => ({ key: t.key, label: t.label, href: `/portal/leads?type=${t.key}`, ...(byType.get(t.key) ?? { total: 0, open: 0, fresh: 0 }) }))} />
         <AreaCard title="By specialty" link="/portal/specialties" rows={specialties.map((sp) => ({ key: sp.slug, label: sp.name.en, href: `/portal/leads?specialty=${sp.slug}`, ...(bySpec.get(sp.slug) ?? { total: 0, open: 0, fresh: 0 }) }))} />

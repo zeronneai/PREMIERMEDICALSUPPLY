@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function PortalRoot({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`}>
-      <body className="bg-[#f7f2ea]">{children}</body>
+      <body className="portal bg-[#f7f2ea]">{children}</body>
     </html>
   );
 }

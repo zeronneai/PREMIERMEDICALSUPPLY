@@ -42,7 +42,8 @@ export function PageHead({ title, sub, actions }: { title: string; sub?: string;
   return (
     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="h-display text-3xl">{title}</h1>
+        <p className="text-[10.5px] font-bold uppercase tracking-[0.28em] text-teal-deep">Premier MedSource</p>
+        <h1 className="mt-1.5 font-display text-[30px] font-extrabold leading-tight tracking-[-0.035em] text-ink md:text-[34px]">{title}</h1>
         {sub && <p className="mt-1 text-ink-soft">{sub}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
@@ -51,12 +52,14 @@ export function PageHead({ title, sub, actions }: { title: string; sub?: string;
 }
 
 /** Stat tile: one headline number with an optional comparison. */
-export function Kpi({ label, value, delta, hint, href }: { label: string; value: string | number; delta?: number | null; hint?: string; href?: string }) {
+export function Kpi({ label, value, delta, hint, href, dark }: { label: string; value: string | number; delta?: number | null; hint?: string; href?: string; dark?: boolean }) {
   const body = (
-    <div className="card h-full p-5 transition hover:border-teal/50">
-      <p className="text-sm font-medium text-ink-soft">{label}</p>
-      <p className="mt-2 font-display text-4xl font-semibold tracking-tight text-ink">{value}</p>
-      <p className="mt-2 flex items-center gap-2 text-xs text-muted">
+    <div className={`kpi group relative h-full overflow-hidden rounded-[var(--radius-xl2)] p-5 transition duration-300 hover:-translate-y-0.5 ${dark ? "bg-[#13110f] text-cream shadow-[0_20px_40px_-24px_rgba(19,17,15,.8)] ring-1 ring-gold/25" : "border border-line bg-surface hover:border-gold/50 hover:shadow-[0_20px_40px_-28px_rgba(140,106,58,.55)]"}`}>
+      <span aria-hidden className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#e2c48a] to-[#b48c4f] transition duration-500 group-hover:scale-x-100" />
+      {dark && <span aria-hidden className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[radial-gradient(closest-side,rgba(226,196,138,.35),transparent)]" />}
+      <p className={`relative text-sm font-medium ${dark ? "text-cream/70" : "text-ink-soft"}`}>{label}</p>
+      <p className={`relative mt-2 font-display text-[30px] sm:text-[38px] font-extrabold leading-none tracking-[-0.04em] tabular-nums ${dark ? "text-gold-bright" : "text-ink"}`}>{value}</p>
+      <p className={`relative mt-3 flex items-center gap-2 text-xs ${dark ? "text-cream/50" : "text-muted"}`}>
         {typeof delta === "number" && Number.isFinite(delta) && (
           <span className={`font-semibold ${delta >= 0 ? "text-emerald-700" : "text-heart-deep"}`}>
             {delta >= 0 ? "▲" : "▼"} {Math.abs(Math.round(delta))}%

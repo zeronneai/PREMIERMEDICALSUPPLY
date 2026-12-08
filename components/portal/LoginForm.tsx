@@ -53,7 +53,7 @@ export function LoginForm() {
           <input className="field" id="password" name="password" type="password" required autoComplete="current-password" />
         </div>
       )}
-      <button className="btn-teal w-full disabled:cursor-wait disabled:opacity-80" disabled={!!busy}>
+      <button className="btn-gold w-full disabled:cursor-wait disabled:opacity-80" disabled={!!busy}>
         {busy && <Spinner />}
         {busy === "signing" ? "Checking…" : busy === "opening" ? "Opening your portal…" : busy === "sending" ? "Sending…" : mode === "password" ? "Sign in" : "Send magic link"}
       </button>
