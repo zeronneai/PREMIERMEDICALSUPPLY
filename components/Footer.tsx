@@ -18,7 +18,7 @@ export function Footer({ lang }: { lang: Lang }) {
             {site.phone && site.phoneDisplay && <li><a href={phoneHref(site.phone)} className="flex items-center gap-2 hover:text-ink"><IconPhone className="h-4 w-4 text-gold" /> {site.phoneDisplay}</a></li>}
             {site.email && <li><a href={`mailto:${site.email}`} className="flex items-center gap-2 hover:text-ink"><IconMail className="h-4 w-4 text-gold" /> {site.email}</a></li>}
             {!site.phone && !site.email && <li className="text-[13px] italic text-muted">{ui.footer.pending[lang]}</li>}
-            <li><a href={site.owner.linkedin} target="_blank" rel="noopener" className="flex items-center gap-2 hover:text-ink"><IconLinkedIn className="h-4 w-4 text-[#0a66c2]" /> {ui.cta.linkedin[lang]}</a></li>
+            {site.owner.linkedin && <li><a href={site.owner.linkedin} target="_blank" rel="noopener" className="flex items-center gap-2 hover:text-ink"><IconLinkedIn className="h-4 w-4 text-[#0a66c2]" /> {ui.cta.linkedin[lang]}</a></li>}
           </ul>
         </div>
         <div className="md:col-span-3">

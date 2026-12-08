@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { display, sans } from "@/lib/fonts";
 import "../../globals.css";
@@ -10,9 +9,11 @@ import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { JsonLd } from "@/components/JsonLd";
 import { RevealObserver } from "@/components/Reveal";
+import { Overlays } from "@/components/Overlays";
+import { OpenDiscover, OpenInquiry } from "@/components/Triggers";
 import { organizationSchema } from "@/lib/seo";
 import { ui } from "@/lib/content";
-import { href, langs, site, type Lang } from "@/lib/site";
+import { langs, site, type Lang } from "@/lib/site";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -53,10 +54,11 @@ export default async function SiteLayout({ children, params }: { children: React
         <main id="main" className="pb-20 md:pb-0">{children}</main>
         <Footer lang={lang} />
         {/* Mobile action bar */}
-        <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-line bg-cream/95 p-2.5 backdrop-blur md:hidden">
-          <Link href={href(lang, "/about#discover")} className="btn-ghost !py-3">{ui.nav.discover[lang]}</Link>
-          <Link href={href(lang, "/contact")} className="btn-primary !py-3">{ui.nav.contact[lang]}</Link>
+        <div className="glass fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-line/70 p-2.5 pb-[max(.625rem,env(safe-area-inset-bottom))] md:hidden">
+          <OpenDiscover className="btn-ghost !py-3">{ui.nav.discover[lang]}</OpenDiscover>
+          <OpenInquiry className="btn-primary !py-3">{ui.nav.contact[lang]}</OpenInquiry>
         </div>
+        <Overlays lang={lang} />
         <Analytics />
         <RevealObserver />
         <VercelAnalytics />

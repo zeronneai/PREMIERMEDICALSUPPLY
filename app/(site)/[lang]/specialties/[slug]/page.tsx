@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { CtaBand, Eyebrow, FaqList, PageHero, SectionTitle, SpecialtyGrid } from "@/components/Blocks";
-import { InquiryForm } from "@/components/InquiryForm";
+import { CtaBand, FaqList, InquiryCta, PageHero, SectionTitle, SpecialtyGrid } from "@/components/Blocks";
+import { OpenInquiry } from "@/components/Triggers";
 import { faqs, portfolio, specialties, specialtyBySlug, ui } from "@/lib/content";
 import { faqSchema, pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
@@ -31,15 +31,15 @@ export default async function SpecialtyPage({ params }: P) {
       <JsonLd data={faqSchema(lang, qs)} />
       <PageHero lang={lang} eyebrow={ui.nav.specialties[lang]} title={s.name[lang]} lead={s.intro[lang]}
         crumbs={[{ name: ui.nav.specialties[lang], path: "/specialties" }, { name: s.name[lang], path: `/specialties/${s.slug}` }]}>
-        <a href="#inquiry" className="btn-primary">{es ? "Preguntar por un producto" : "Ask about a product"}</a>
-        <a href="#inquiry-case" className="btn-ghost">{es ? "Apoyo para un caso" : "Support for a case"}</a>
+        <OpenInquiry preset={{ specialty: s.slug, need: "product_inquiry" }} className="btn-primary !px-7 !py-4">{es ? "Preguntar por un producto" : "Ask about a product"}</OpenInquiry>
+        <OpenInquiry preset={{ specialty: s.slug, need: "case_support" }} className="btn-ghost !px-7 !py-4">{es ? "Apoyo para un caso" : "Support for a case"}</OpenInquiry>
       </PageHero>
 
       <section className="container-x py-20">
         <SectionTitle eyebrow={es ? "Categorías de producto" : "Product categories"} title={es ? "Lo que ofrecemos en esta especialidad" : "What we bring to this specialty"} lead={es ? "Pregunte por tamaños, configuraciones, literatura o si ya está aprobado en su hospital." : "Ask about sizes, configurations, literature, or whether it's already approved at your facility."} />
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {s.categories.map((c, i) => (
-            <div key={c} className="reveal rounded-[1.5rem] border border-line bg-surface p-8">
+            <div key={c} className="reveal glow-card rounded-[1.75rem] border border-line bg-surface p-8 transition duration-500 hover:-translate-y-1">
               <span className="font-display text-sm italic text-gold">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="h-display mt-2 text-[28px] leading-tight">{portfolio[c].name[lang]}</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{portfolio[c].desc[lang]}</p>
@@ -54,17 +54,16 @@ export default async function SpecialtyPage({ params }: P) {
         </div>
       </section>
 
-      <section id="inquiry" className="relative scroll-mt-24 border-y border-line bg-surface py-20">
-        <span id="inquiry-case" className="absolute top-0 scroll-mt-24" aria-hidden />
-        <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.5fr]">
-          <div>
-            <Eyebrow>{s.name[lang]}</Eyebrow>
-            <h2 className="h-display mt-4 text-4xl leading-tight md:text-5xl">{es ? "Pregunte por un producto, disponibilidad o un caso." : "Ask about a product, availability or an upcoming case."}</h2>
-            <p className="mt-4 text-ink-soft">{es ? "Su consulta llega directamente al equipo de Premier con la especialidad ya marcada." : "Your inquiry goes straight to the Premier team with the specialty already noted."}</p>
-          </div>
-          <InquiryForm lang={lang} specialty={s.slug} />
-        </div>
-      </section>
+      <InquiryCta
+        lang={lang}
+        eyebrow={s.name[lang]}
+        title={es ? "Pregunte por un producto, disponibilidad o un caso." : "Ask about a product, availability or an upcoming case."}
+        body={es ? "Su consulta llega directamente al equipo de Premier con la especialidad ya marcada." : "Your inquiry goes straight to the Premier team with the specialty already noted."}
+        actions={[
+          { label: es ? "Preguntar por un producto" : "Ask about a product", preset: { specialty: s.slug, need: "product_inquiry" } },
+          { label: es ? "Apoyo para un caso próximo" : "Support for an upcoming case", preset: { specialty: s.slug, need: "case_support" }, ghost: true },
+        ]}
+      />
 
       <section className="container-x py-20">
         <SectionTitle eyebrow={ui.nav.faq[lang]} title={es ? "Lo que nos preguntan" : "What buyers ask us"} />

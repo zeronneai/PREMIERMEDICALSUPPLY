@@ -1,7 +1,7 @@
 import { AudienceDoors, LinkedInButton, PageHero } from "@/components/Blocks";
-import { InquiryForm } from "@/components/InquiryForm";
+import { InquiryFlow } from "@/components/InquiryFlow";
 import { IconMail, IconPhone, IconPin } from "@/components/Icons";
-import { careers, ui } from "@/lib/content";
+import { ui } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 import { phoneHref, site, type Lang } from "@/lib/site";
 
@@ -33,13 +33,15 @@ export default async function Contact({ params }: P) {
             {!site.phone && !site.email && <p className="mt-4 text-sm italic text-muted">{ui.footer.pending[lang]}</p>}
             <p className="mt-5 text-sm text-ink-soft">{es ? "¿Ya es cliente? Contacte directamente a su representante de Premier para pedidos y cobertura de casos." : "Already a customer? Contact your Premier rep directly for orders and case support."}</p>
           </div>
-          <div className="card p-7">
-            <p className="font-display text-2xl">{es ? "Siga el trabajo de Savanna" : "Follow Savanna's work"}</p>
-            <p className="mt-2 text-sm text-ink-soft">{es ? "Novedades, productos y lo que viene para Premier." : "News, products and what's next for Premier."}</p>
-            <div className="mt-4"><LinkedInButton lang={lang} /></div>
-          </div>
+          {site.owner.linkedin && (
+            <div className="card p-7">
+              <p className="font-display text-2xl">{es ? "Siga el trabajo de Savanna" : "Follow Savanna's work"}</p>
+              <p className="mt-2 text-sm text-ink-soft">{es ? "Novedades, productos y lo que viene para Premier." : "News, products and what's next for Premier."}</p>
+              <div className="mt-4"><LinkedInButton lang={lang} /></div>
+            </div>
+          )}
         </aside>
-        <InquiryForm lang={lang} need="contact" roles={careers.roles.map((r) => r[lang])} />
+        <InquiryFlow lang={lang} inline preset={{ need: "contact" }} />
       </section>
       <section className="container-x pb-20">
         <p className="mb-8 text-center font-display text-3xl">{es ? "¿Prefiere empezar por su perfil?" : "Prefer to start with your profile?"}</p>

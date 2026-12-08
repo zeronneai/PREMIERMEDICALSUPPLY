@@ -20,7 +20,14 @@ export function RevealObserver() {
       card.style.setProperty("--my", `${ev.clientY - r.top}px`);
     };
     document.addEventListener("pointermove", move, { passive: true });
-    return () => { io.disconnect(); document.removeEventListener("pointermove", move); };
+    // Open an FAQ answer when its #id is in the URL.
+    const openHash = () => {
+      const el = window.location.hash ? document.getElementById(decodeURIComponent(window.location.hash.slice(1))) : null;
+      if (el instanceof HTMLDetailsElement) { el.open = true; setTimeout(() => el.scrollIntoView({ block: "center", behavior: "smooth" }), 80); }
+    };
+    openHash();
+    window.addEventListener("hashchange", openHash);
+    return () => { io.disconnect(); document.removeEventListener("pointermove", move); window.removeEventListener("hashchange", openHash); };
   }, [pathname]);
   return null;
 }

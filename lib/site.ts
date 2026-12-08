@@ -20,12 +20,14 @@ export const site = {
   owner: {
     name: "Savanna Gutierrez",
     title: { en: "Founder & CEO", es: "Fundadora y CEO" },
-    // PENDING: paste Savanna's real LinkedIn profile URL.
-    linkedin: "https://www.linkedin.com/search/results/all/?keywords=Savanna%20Gutierrez%20Premier%20MedSource",
+    // PENDING: Savanna's real LinkedIn profile (https://www.linkedin.com/in/...). While empty, no LinkedIn button is shown.
+    linkedin: process.env.NEXT_PUBLIC_SAVANNA_LINKEDIN || "",
     portrait: "/team/savanna-gutierrez.jpg",
   },
   // PENDING: company LinkedIn page.
-  linkedinCompany: "https://www.linkedin.com/search/results/companies/?keywords=Premier%20MedSource",
+  linkedinCompany: process.env.NEXT_PUBLIC_COMPANY_LINKEDIN || "",
+  // Savanna's other venture, linked from her LinkedIn profile.
+  ventures: [{ name: "Alliance Spine", url: "https://alliance-spine.com" }],
   // PENDING: the "Discover Premier" video (MP4 URL or YouTube/Vimeo embed URL). Empty = placeholder.
   discoverVideo: process.env.NEXT_PUBLIC_DISCOVER_VIDEO_URL || "",
 } as const;

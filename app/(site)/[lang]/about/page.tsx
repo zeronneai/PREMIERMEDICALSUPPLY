@@ -60,7 +60,10 @@ export default async function About({ params }: P) {
           <dl className="mt-8 divide-y divide-line rounded-2xl border border-line bg-surface">
             {about.facts.map((f) => (
               <div key={f.k.en} className="flex justify-between gap-4 px-5 py-3 text-sm">
-                <dt className="text-muted">{f.k[lang]}</dt><dd className="text-right font-medium text-ink">{f.v[lang]}</dd>
+                <dt className="text-muted">{f.k[lang]}</dt>
+                <dd className="text-right font-medium text-ink">
+                  {f.url ? <a href={f.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1 text-teal-deep underline decoration-gold/40 underline-offset-4 hover:decoration-teal-deep">{f.label ?? f.v[lang]} <span aria-hidden>↗</span></a> : f.v[lang]}
+                </dd>
               </div>
             ))}
           </dl>
