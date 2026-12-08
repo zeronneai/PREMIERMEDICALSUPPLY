@@ -19,7 +19,7 @@ export default async function About({ params }: P) {
   return (
     <>
       <JsonLd data={breadcrumbSchema(lang, [{ name: es ? "Inicio" : "Home", path: "/" }, { name: ui.nav.about[lang], path: "/about" }])} />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Person", name: site.owner.name, jobTitle: site.owner.title.en, worksFor: { "@type": "Organization", name: site.name, url: site.url }, image: absolute(site.owner.portrait) }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Person", name: site.owner.name, jobTitle: site.owner.title.en, alumniOf: { "@type": "CollegeOrUniversity", name: "University of North Carolina" }, homeLocation: { "@type": "Place", name: "El Paso, Texas" }, knowsAbout: ["Biologics", "Spine technologies", "Surgical distribution"], worksFor: { "@type": "Organization", name: site.name, url: site.url }, image: absolute(site.owner.portrait) }} />
 
       {/* Portrait-led hero */}
       <section className="relative overflow-hidden bg-gradient-to-b from-surface to-cream">
@@ -34,6 +34,7 @@ export default async function About({ params }: P) {
           <div className="pb-6">
             <div className="rise"><Eyebrow>{about.eyebrow[lang]}</Eyebrow></div>
             <h1 className="h-display rise rise-2 mt-5 text-[56px] leading-[0.98] md:text-[88px]">{about.title[lang]}</h1>
+            <p className="rise rise-2 mt-3 text-[15px] font-medium tracking-wide text-teal-deep">{about.headline[lang]}</p>
             <p className="rise rise-3 mt-6 max-w-xl text-xl leading-relaxed text-ink-soft">{about.lead[lang]}</p>
             <div className="rise rise-4 mt-9 flex flex-wrap gap-3">
               <a href="#discover" className="btn-primary">{ui.nav.discover[lang]}</a>
@@ -56,6 +57,13 @@ export default async function About({ params }: P) {
               <li key={x} className="flex items-center gap-3"><span className="h-px w-6 bg-gold" />{x}</li>
             ))}
           </ul>
+          <dl className="mt-8 divide-y divide-line rounded-2xl border border-line bg-surface">
+            {about.facts.map((f) => (
+              <div key={f.k.en} className="flex justify-between gap-4 px-5 py-3 text-sm">
+                <dt className="text-muted">{f.k[lang]}</dt><dd className="text-right font-medium text-ink">{f.v[lang]}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
         <div className="prose-pms">
           {about.story.map((p) => <p key={p.en}>{p[lang]}</p>)}

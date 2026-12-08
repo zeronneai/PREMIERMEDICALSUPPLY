@@ -225,9 +225,15 @@ export const faqs: { q: L; a: L }[] = [
 export const about = {
   eyebrow: t("Founder & CEO", "Fundadora y CEO"),
   title: t("Savanna Gutierrez", "Savanna Gutierrez"),
+  headline: t("CEO, Premier MedSource · Entrepreneur in Biologics & Spine Technologies", "CEO de Premier MedSource · Emprendedora en biológicos y tecnologías de columna"),
+  facts: [
+    { k: t("Focus", "Enfoque"), v: t("Biologics & spine technologies", "Biológicos y tecnologías de columna") },
+    { k: t("Education", "Formación"), v: t("University of North Carolina", "University of North Carolina") },
+    { k: t("Based in", "Con base en"), v: t("El Paso, Texas", "El Paso, Texas") },
+  ],
   lead: t(
-    "Savanna built Premier MedSource on a simple idea: surgeons and facilities deserve a distributor who knows the hardware, knows the manufacturers and stays with the work until it's done.",
-    "Savanna fundó Premier MedSource con una idea simple: cirujanos y hospitales merecen un distribuidor que conozca el producto, conozca a los fabricantes y se quede con el trabajo hasta terminarlo."
+    "An entrepreneur in biologics and spine technologies, Savanna built Premier MedSource on a simple idea: surgeons and facilities deserve a distributor who knows the hardware, knows the manufacturers and stays with the work until it's done.",
+    "Emprendedora en biológicos y tecnologías de columna, Savanna fundó Premier MedSource con una idea simple: cirujanos y hospitales merecen un distribuidor que conozca el producto, conozca a los fabricantes y se quede con el trabajo hasta terminarlo."
   ),
   story: [
     t("Her career began in manufacturing, where she learned how surgical products are designed, made and brought to market. That background gave her a working knowledge of surgical hardware that most distributors never get.", "Su carrera empezó en manufactura, donde aprendió cómo se diseñan, fabrican y lanzan los productos quirúrgicos. Esa experiencia le dio un conocimiento práctico del instrumental quirúrgico que pocos distribuidores tienen."),
