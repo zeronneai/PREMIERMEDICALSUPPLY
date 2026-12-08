@@ -1,4 +1,4 @@
-// Premier Medical Supply — mail relay. Paste in script.google.com, set Script property SECRET,
+// Premier MedSource — mail relay. Paste in script.google.com, set Script property SECRET,
 // run `probar` once to authorize, then Deploy → Web app (Execute as: Me, Access: Anyone).
 function doPost(e) {
   var body = JSON.parse((e.postData && e.postData.contents) || '{}');
@@ -7,7 +7,7 @@ function doPost(e) {
   var sent = 0;
   (body.messages || []).slice(0, 20).forEach(function (m) {
     if (!m.to || !m.subject) return;
-    var opts = { to: m.to, subject: m.subject, htmlBody: m.html || '', body: m.text || '', name: body.fromName || 'Premier Medical Supply' };
+    var opts = { to: m.to, subject: m.subject, htmlBody: m.html || '', body: m.text || '', name: body.fromName || 'Premier MedSource' };
     if (m.replyTo) opts.replyTo = m.replyTo;
     MailApp.sendEmail(opts);
     sent++;

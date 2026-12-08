@@ -18,7 +18,8 @@ export function Analytics() {
       if (h.startsWith("tel:")) track("event", "call_click");
       else if (h.startsWith("sms:")) track("event", "text_click");
       else if (h.startsWith("mailto:")) track("event", "email_click");
-      else if (h.includes("google.com/maps")) track("event", "directions_click");
+      else if (h.includes("linkedin.com")) track("event", "linkedin_click");
+      else if (h.includes("#discover")) track("event", "discover_click");
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);

@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { addDocument, createEvent, deleteEvent, refillDelivered, saveRefill, seedDocuments, setDocumentStatus, setEventStatus, setLeadReferrer, toggleRefill } from "@/lib/crm-actions";
-import { DOC_STATUSES, EVENT_KINDS, eventKind, REFERRER_KINDS, timeLabel, type CalEvent, type RefillPlan, type Referrer } from "@/lib/crm";
-import { categories } from "@/lib/content";
+import { addDocument, createEvent, deleteEvent, seedDocuments, setDocumentStatus, setEventStatus, setLeadReferrer } from "@/lib/crm-actions";
+import { DOC_STATUSES, EVENT_KINDS, eventKind, REFERRER_KINDS, timeLabel, type CalEvent, type Referrer } from "@/lib/crm";
 import { todayElPaso } from "@/lib/portal";
 
 type Doc = { id: number; name: string; status: string; updated_by: string | null };
@@ -11,12 +10,12 @@ export function DocumentsCard({ leadId, docs }: { leadId: string; docs: Doc[] })
   return (
     <div className="card p-5">
       <div className="flex items-center justify-between">
-        <p className="font-semibold">Documents</p>
+        <p className="font-semibold">Checklist</p>
         {docs.length > 0 && <span className="text-xs font-semibold text-muted">{done}/{docs.length} ready</span>}
       </div>
       {docs.length === 0 ? (
         <form action={seedDocuments.bind(null, leadId)} className="mt-3">
-          <p className="text-sm text-ink-soft">Track what&apos;s needed before ordering (Rx, eligibility, prior auth…). Only the status is stored here, not the files.</p>
+          <p className="text-sm text-ink-soft">Track the steps from “I want to use this” to a PO: literature, pricing, value analysis, approval, case date. Only the status is stored here, not files.</p>
           <button className="btn-ghost mt-3 !py-2">Start checklist</button>
         </form>
       ) : (
@@ -101,8 +100,8 @@ export function EventForm({ leadId, staff, compact, defaultDate }: { leadId?: st
       <summary className="cursor-pointer text-sm font-semibold text-teal-deep">+ Schedule something</summary>
       <form action={createEvent} className="mt-3 grid gap-3 sm:grid-cols-2">
         {leadId && <input type="hidden" name="lead_id" value={leadId} />}
-        <input name="title" required placeholder={leadId ? "Delivery of first order" : "Health fair at …"} className="field !py-2 sm:col-span-2" />
-        <select name="kind" defaultValue={leadId ? "delivery" : "event"} className="field !py-2">
+        <input name="title" required placeholder={leadId ? "Case coverage · first case" : "Resident education event at …"} className="field !py-2 sm:col-span-2" />
+        <select name="kind" defaultValue={leadId ? "case_coverage" : "event"} className="field !py-2">
           {EVENT_KINDS.map((k) => <option key={k.key} value={k.key}>{k.label}</option>)}
         </select>
         <select name="assigned_to" defaultValue="" className="field !py-2">
@@ -122,52 +121,12 @@ export function EventForm({ leadId, staff, compact, defaultDate }: { leadId?: st
   );
 }
 
-export function RefillCard({ leadId, plans, products }: { leadId: string; plans: RefillPlan[]; products: string[] }) {
-  const plan = plans[0];
-  const today = todayElPaso();
-  return (
-    <div className="card p-5">
-      <p className="font-semibold">Refills</p>
-      {plan && (
-        <div className={`mt-3 rounded-xl p-3 ${plan.active ? "bg-teal-wash" : "bg-cream"}`}>
-          <p className="text-sm text-ink">
-            {plan.active ? <>Next delivery <strong>{plan.next_date}</strong>{plan.next_date < today && <span className="ml-1 font-semibold text-heart-deep">(overdue)</span>}</> : "Paused"} · every {plan.interval_days} days
-          </p>
-          {plan.quantity && <p className="mt-0.5 text-xs text-ink-soft">{plan.quantity}</p>}
-          <div className="mt-2 flex gap-2">
-            {plan.active && <form action={refillDelivered.bind(null, plan.id)}><button className="btn-teal !px-3 !py-1.5 text-xs">Mark delivered</button></form>}
-            <form action={toggleRefill.bind(null, plan.id, !plan.active)}><button className="btn-ghost !px-3 !py-1.5 text-xs">{plan.active ? "Pause" : "Resume"}</button></form>
-          </div>
-        </div>
-      )}
-      <details className="mt-3" open={!plan}>
-        <summary className="cursor-pointer text-sm font-semibold text-teal-deep">{plan ? "Edit plan" : "+ Set up a refill plan"}</summary>
-        <form action={saveRefill.bind(null, leadId)} className="mt-3 grid gap-3 sm:grid-cols-2">
-          {plan && <input type="hidden" name="id" value={plan.id} />}
-          <div><label className="label">Next delivery</label><input type="date" name="next_date" required defaultValue={plan?.next_date ?? today} className="field !py-2" /></div>
-          <div><label className="label">Every (days)</label><input type="number" name="interval_days" min={1} max={365} defaultValue={plan?.interval_days ?? 30} className="field !py-2" /></div>
-          <div className="sm:col-span-2"><label className="label">What &amp; how much</label><input name="quantity" defaultValue={plan?.quantity ?? ""} placeholder="2 cases briefs size L + wipes" className="field !py-2" /></div>
-          <div className="sm:col-span-2 flex flex-wrap gap-2">
-            {categories.map((c) => (
-              <label key={c.slug} className="flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-xs">
-                <input type="checkbox" name="products" value={c.slug} defaultChecked={(plan?.products ?? products).includes(c.slug)} className="accent-teal-deep" />{c.name.en}
-              </label>
-            ))}
-          </div>
-          <div><label className="label">Remind (days before)</label><input type="number" name="reminder_days_before" min={0} max={30} defaultValue={plan?.reminder_days_before ?? 3} className="field !py-2" /></div>
-          <div className="flex items-end"><button className="btn-teal w-full !py-2">Save plan</button></div>
-        </form>
-      </details>
-    </div>
-  );
-}
-
 export function ReferrerCard({ leadId, current, referrers }: { leadId: string; current: string | null; referrers: Pick<Referrer, "id" | "name" | "kind">[] }) {
   const r = referrers.find((x) => x.id === current);
   return (
     <div className="card p-5">
       <div className="flex items-center justify-between">
-        <p className="font-semibold">Referred by</p>
+        <p className="font-semibold">Account</p>
         <Link href="/portal/referrers" className="text-xs font-semibold text-teal-deep hover:underline">Directory →</Link>
       </div>
       {r && <Link href={`/portal/referrers/${r.id}`} className="mt-2 block text-sm font-semibold text-ink hover:underline">{r.name} <span className="font-normal text-muted">· {REFERRER_KINDS[r.kind]}</span></Link>}

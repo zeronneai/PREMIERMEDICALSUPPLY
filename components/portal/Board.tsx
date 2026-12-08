@@ -3,17 +3,17 @@ import Link from "next/link";
 import { useOptimistic, useTransition, useState } from "react";
 import { setStatus } from "@/lib/portal-actions";
 import type { Lead } from "@/lib/portal";
+import { audienceMeta, specialtyName, typeMeta } from "@/lib/labels";
 
 const COLS = [
   { key: "new", label: "New", dot: "bg-heart" },
   { key: "contacted", label: "Contacted", dot: "bg-amber-500" },
-  { key: "verifying", label: "Verifying", dot: "bg-violet-500" },
-  { key: "ordered", label: "Ordered", dot: "bg-teal" },
-  { key: "delivered", label: "Delivered", dot: "bg-emerald-600" },
-  { key: "lost", label: "Lost", dot: "bg-stone-400" },
+  { key: "verifying", label: "In review", dot: "bg-violet-500" },
+  { key: "ordered", label: "Approved", dot: "bg-teal" },
+  { key: "delivered", label: "Won", dot: "bg-emerald-600" },
+  { key: "lost", label: "Closed", dot: "bg-stone-400" },
 ] as const;
 
-const TYPE: Record<string, string> = { supplies: "Supplies", equipment: "Equipment", coverage: "Coverage", referral: "Referral", contact: "Question", phone: "Phone", walk_in: "Walk-in" };
 
 export function Board({ leads }: { leads: Lead[] }) {
   const [, start] = useTransition();
@@ -43,7 +43,7 @@ export function Board({ leads }: { leads: Lead[] }) {
               onDragOver={(e) => { e.preventDefault(); setOver(c.key); }}
               onDragLeave={() => setOver(null)}
               onDrop={(e) => { e.preventDefault(); setOver(null); drop(c.key, e.dataTransfer.getData("text/plain")); }}
-              className={`flex min-h-[60vh] flex-col rounded-2xl p-2.5 transition ${over === c.key ? "bg-teal-wash ring-2 ring-teal/40" : "bg-[#eeebe5]"}`}
+              className={`flex min-h-[60vh] flex-col rounded-2xl p-2.5 transition ${over === c.key ? "bg-teal-wash ring-2 ring-teal/40" : "bg-[#efe7db]"}`}
             >
               <header className="flex items-center justify-between px-1.5 pb-2.5 pt-1">
                 <span className="flex items-center gap-2 text-sm font-semibold"><span className={`h-2 w-2 rounded-full ${c.dot}`} />{c.label}</span>
@@ -60,7 +60,13 @@ export function Board({ leads }: { leads: Lead[] }) {
                     <Link href={`/portal/leads/${l.id}`} className="block font-semibold leading-snug hover:text-teal-deep">
                       {l.priority === "high" && <span className="mr-1 text-heart">●</span>}{l.full_name}
                     </Link>
-                    <p className="mt-1 text-xs text-muted">{l.reference} · {TYPE[l.type] ?? l.type}{l.language === "es" ? " · ES" : ""}</p>
+                    <p className="mt-1 text-xs text-muted">{l.reference} · {typeMeta(l.type).label}{l.language === "es" ? " · ES" : ""}</p>
+                    {(l.organization || l.audience) && (
+                      <p className="mt-1 flex items-center gap-1.5 truncate text-[11px] text-ink-soft">
+                        {audienceMeta(l.audience) && <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${audienceMeta(l.audience)!.dot}`} />}
+                        {l.organization || audienceMeta(l.audience)?.short}{l.specialties?.[0] ? ` · ${specialtyName(l.specialties[0])}` : ""}
+                      </p>
+                    )}
                     {(l.assigned_to || l.next_follow_up) && (
                       <p className="mt-2 flex justify-between text-[11px] text-ink-soft">
                         <span>{l.assigned_to?.split("@")[0]}</span>

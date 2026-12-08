@@ -1,45 +1,33 @@
 /**
  * Business facts used across the site, SEO and schema.org.
- * Items marked PLACEHOLDER must be confirmed with the client before launch.
+ * PENDING items are waiting on Lucy Mendoza (client approver) before launch.
  */
 export const site = {
-  name: "Premier Medical Supply",
-  legalName: "Premier Medical Supply, LLC",
+  name: "Premier MedSource",
+  legalName: "Premier MedSource LLC",
   tagline: {
-    en: "Home medical equipment & premium incontinence supplies in El Paso",
-    es: "Equipo médico para el hogar y productos premium para incontinencia en El Paso",
+    en: "Regional surgical distribution: products, partnerships and performance",
+    es: "Distribución quirúrgica regional: productos, alianzas y resultados",
   },
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.premiermedicalsupplyep.com").replace(/\/$/, ""), // PLACEHOLDER domain
-  phone: "+1-915-594-3333",
-  phoneDisplay: "(915) 594-3333",
-  phoneHref: "tel:+19155943333",
-  smsHref: "sms:+19155943333",
-  email: "info@premiermedicalsupplyep.com", // PLACEHOLDER
-  // Public NPPES record (NPI 1467730366), DME & Medical Supplies supplier, enumerated 2011.
-  npi: "1467730366",
-  foundingYear: 2011,
-  address: {
-    street: "1545 Goodyear Dr, Ste D",
-    city: "El Paso",
-    region: "TX",
-    postalCode: "79936",
-    country: "US",
-  },
-  geo: { lat: 31.7739, lng: -106.3412 }, // approximate, PLACEHOLDER — confirm with Google Business Profile
-  // PLACEHOLDER hours — confirm with client
-  hours: [
-    { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "17:00" },
-  ],
-  hoursLabel: { en: "Mon–Fri · 9:00 AM – 5:00 PM", es: "Lun–Vie · 9:00 AM – 5:00 PM" },
-  social: {
-    facebook: "https://www.facebook.com/", // PLACEHOLDER — paste the real page URL
-  },
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.premier-medsource.com").replace(/\/$/, ""),
+  locations: ["El Paso, TX", "San Antonio, TX"],
+  // PENDING: the client will send the approved public phone, e-mail and address.
+  // While these are null the site shows "Connect With Us" (the form) instead.
+  phone: null as string | null, // e.g. "+1-915-000-0000"
+  phoneDisplay: null as string | null,
+  email: null as string | null, // e.g. "info@premier-medsource.com"
+  address: null as null | { street: string; city: string; region: string; postalCode: string },
   owner: {
     name: "Savanna Gutierrez",
-    linkedin: "https://www.linkedin.com/", // PLACEHOLDER — paste the real profile URL
+    title: { en: "Founder & CEO", es: "Fundadora y CEO" },
+    // PENDING: paste Savanna's real LinkedIn profile URL.
+    linkedin: "https://www.linkedin.com/search/results/all/?keywords=Savanna%20Gutierrez%20Premier%20MedSource",
+    portrait: "/team/savanna-gutierrez.jpg",
   },
-  mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=1545+Goodyear+Dr+Ste+D+El+Paso+TX+79936",
+  // PENDING: company LinkedIn page.
+  linkedinCompany: "https://www.linkedin.com/search/results/companies/?keywords=Premier%20MedSource",
+  // PENDING: the "Discover Premier" video (MP4 URL or YouTube/Vimeo embed URL). Empty = placeholder.
+  discoverVideo: process.env.NEXT_PUBLIC_DISCOVER_VIDEO_URL || "",
 } as const;
 
 export type Lang = "en" | "es";
@@ -54,3 +42,5 @@ export function href(lang: Lang, path = "/") {
 export function absolute(path: string) {
   return `${site.url}${path === "/" ? "" : path}`;
 }
+
+export const phoneHref = (p: string) => `tel:+${p.replace(/\D/g, "")}`;

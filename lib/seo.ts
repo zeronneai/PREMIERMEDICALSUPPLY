@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { absolute, href, site, type Lang } from "./site";
-import { areas, categories, type L } from "./content";
+import { specialties, type L } from "./content";
 
 export function pageMeta(lang: Lang, path: string, title: string, description: string, opts: { noindex?: boolean } = {}): Metadata {
   const url = absolute(href(lang, path));
@@ -29,52 +29,25 @@ export function pageMeta(lang: Lang, path: string, title: string, description: s
   };
 }
 
-const businessId = `${site.url}/#business`;
+const orgId = `${site.url}/#organization`;
 
-export function localBusinessSchema(lang: Lang) {
+export function organizationSchema(lang: Lang) {
   return {
     "@context": "https://schema.org",
-    "@type": ["MedicalBusiness", "Store"],
-    "@id": businessId,
+    "@type": "Organization",
+    "@id": orgId,
     name: site.name,
     legalName: site.legalName,
     description: site.tagline[lang],
     url: absolute(href(lang, "/")),
-    logo: `${site.url}/brand/premier-logo-black.png`,
-    image: `${site.url}/brand/premier-logo-black.png`,
-    telephone: site.phone,
-    email: site.email,
-    foundingDate: String(site.foundingYear),
-    priceRange: "$$",
+    logo: `${site.url}/brand/medsource-logo.png`,
+    ...(site.phone ? { telephone: site.phone } : {}),
+    ...(site.email ? { email: site.email } : {}),
+    areaServed: [{ "@type": "State", name: "Texas" }],
+    location: site.locations.map((l) => ({ "@type": "Place", name: l })),
+    knowsAbout: specialties.map((s) => s.name.en),
+    founder: { "@type": "Person", name: site.owner.name, jobTitle: site.owner.title.en },
     knowsLanguage: ["en", "es"],
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: site.address.street,
-      addressLocality: site.address.city,
-      addressRegion: site.address.region,
-      postalCode: site.address.postalCode,
-      addressCountry: site.address.country,
-    },
-    geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
-    openingHoursSpecification: site.hours.map((h) => ({
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: h.days,
-      opens: h.opens,
-      closes: h.closes,
-    })),
-    areaServed: areas.map((a) => ({ "@type": "City", name: `${a.name}, ${a.state}` })),
-    founder: { "@type": "Person", name: site.owner.name, jobTitle: "Owner" },
-    identifier: { "@type": "PropertyValue", propertyID: "NPI", value: site.npi },
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: lang === "es" ? "Productos" : "Products",
-      itemListElement: categories.map((c) => ({
-        "@type": "OfferCatalog",
-        name: c.name[lang],
-        url: absolute(href(lang, `/products/${c.slug}`)),
-      })),
-    },
-    sameAs: [site.social.facebook].filter((u) => !u.endsWith(".com/")),
   };
 }
 

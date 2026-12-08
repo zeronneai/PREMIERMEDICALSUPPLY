@@ -1,45 +1,34 @@
 @import "tailwindcss";
 
+/*
+ * Premier MedSource palette: warm ivory, white, soft nude and restrained gold.
+ * Token names are shared with the portal (teal = gold family, heart = attention).
+ */
 @theme {
-  --color-ink: #0f1d1f;
-  --color-ink-soft: #3c4b4d;
-  --color-muted: #6b7a7c;
-  --color-line: #e4ddd2;
-  --color-cream: #fbf8f3;
-  --color-sand: #f3ebdf;
-  --color-teal: #12959a;
-  --color-teal-deep: #0a5c60;
-  --color-teal-ink: #073f42;
-  --color-teal-wash: #e3f3f2;
-  --color-heart: #b81c2b;
-  --color-heart-deep: #8f1220;
-  --color-heart-wash: #fbe9e9;
+  --color-ink: #2a2420;
+  --color-ink-soft: #564b43;
+  --color-muted: #8b7e72;
+  --color-line: #e9dfd2;
+  --color-cream: #faf6ef;
+  --color-sand: #f3eadf;
+  --color-nude: #e8d8c6;
+  --color-nude-deep: #c9ad91;
+  --color-teal: #b08d57;
+  --color-teal-deep: #8c6a3a;
+  --color-teal-ink: #5f4725;
+  --color-teal-wash: #f6eddf;
+  --color-gold: #b08d57;
+  --color-gold-soft: #d9c29a;
+  --color-heart: #a4523d;
+  --color-heart-deep: #84402f;
+  --color-heart-wash: #f8e9e3;
   --color-surface: #ffffff;
-  --color-night: #050909;
+  --color-night: #2a2420;
 
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
-  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
 
   --radius-xl2: 1.25rem;
-}
-
-/* Public site runs on a dark palette: the same tokens, re-pointed. The portal keeps the light one. */
-.site-dark {
-  --color-cream: #060b0b;
-  --color-sand: #0a1313;
-  --color-surface: #0d1716;
-  --color-ink: #eef4f3;
-  --color-ink-soft: #b4c3c1;
-  --color-muted: #7f918f;
-  --color-line: #1b2928;
-  --color-teal: #2ab9bb;
-  --color-teal-deep: #11878a;
-  --color-teal-ink: #a3ebe7;
-  --color-teal-wash: #0f2727;
-  --color-heart: #d92235;
-  --color-heart-deep: #b81c2b;
-  --color-heart-wash: #2a1013;
-  color-scheme: dark;
 }
 
 @layer base {
@@ -51,11 +40,11 @@
     @apply bg-cream text-ink font-sans;
   }
   ::selection {
-    background: var(--color-teal);
-    color: white;
+    background: var(--color-gold-soft);
+    color: var(--color-ink);
   }
   :focus-visible {
-    outline: 3px solid var(--color-teal);
+    outline: 2px solid var(--color-teal-deep);
     outline-offset: 2px;
   }
 }
@@ -65,27 +54,29 @@
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-[15px] font-semibold transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed;
+  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-[14px] font-semibold tracking-[0.02em] transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed;
 }
 
+/* Primary: warm charcoal with ivory text; gold on hover. */
 @utility btn-primary {
-  @apply btn bg-heart text-white shadow-[0_10px_30px_-8px_rgba(217,34,53,.6)] hover:bg-heart-deep hover:-translate-y-0.5;
+  @apply btn bg-ink text-cream hover:bg-teal-deep hover:-translate-y-0.5;
 }
 
+/* Gold */
 @utility btn-teal {
   @apply btn bg-teal-deep text-white hover:bg-teal-ink hover:-translate-y-0.5;
 }
 
 @utility btn-ghost {
-  @apply btn border border-ink/15 bg-surface/70 text-ink hover:border-ink/40 hover:bg-surface;
+  @apply btn border border-ink/15 bg-surface/80 text-ink hover:border-teal-deep/60 hover:bg-surface;
 }
 
 @utility eyebrow {
-  @apply inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.16em] text-teal-deep;
+  @apply inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-teal-deep;
 }
 
 @utility h-display {
-  @apply font-display font-medium tracking-[-0.02em] text-ink;
+  @apply font-display font-medium tracking-[-0.01em] text-ink;
 }
 
 @utility card {
@@ -105,101 +96,41 @@
     @apply mb-4 leading-relaxed text-ink-soft text-[17px];
   }
   .prose-pms h2 {
-    @apply mt-10 mb-3 font-display text-2xl font-medium text-ink;
+    @apply mt-10 mb-3 font-display text-3xl font-medium text-ink;
   }
 }
+
+/* Thin gold rule used before eyebrows and between sections */
+.rule-gold { display: inline-block; width: 2.25rem; height: 1px; background: linear-gradient(90deg, transparent, var(--color-gold)); }
+.gold-text {
+  background: linear-gradient(100deg, #8c6a3a 0%, #c8a56c 45%, #8c6a3a 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ivory-glow { background: radial-gradient(60% 60% at 50% 0%, rgba(217,194,154,.35), transparent 70%); }
+.paper { background-image: radial-gradient(rgba(140,106,58,.06) 1px, transparent 1px); background-size: 22px 22px; }
 
 /* Gentle reveal for hero elements; disabled for users who prefer less motion. */
 @keyframes rise {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
-.rise { animation: rise 0.7s cubic-bezier(.2,.7,.2,1) both; }
-.rise-2 { --d: .08s; animation-delay: .08s; }
-.rise-3 { --d: .16s; animation-delay: .16s; }
-.rise-4 { --d: .24s; animation-delay: .24s; }
-
-@keyframes pulse-line {
-  0% { stroke-dashoffset: 600; }
-  60%, 100% { stroke-dashoffset: 0; }
-}
-.pulse-line { stroke-dasharray: 600; animation: pulse-line 3.2s ease-out infinite; }
-
-@media (prefers-reduced-motion: reduce) {
-  .rise, .pulse-line { animation: none; }
-  html { scroll-behavior: auto; }
-}
-
-/* ------------------------------------------------------------------ */
-/* Intro: heart + heartbeat line, once per browser session.           */
-/* Hidden by default; the inline head script adds html.intro.         */
-/* It hides itself with CSS, so a JS failure can never trap the page. */
-/* ------------------------------------------------------------------ */
-.intro-overlay { display: none; }
-html.intro .intro-overlay {
-  display: flex;
-  position: fixed; inset: 0; z-index: 100;
-  align-items: center; justify-content: center; flex-direction: column;
-  background: #040808;
-  animation: intro-out .55s cubic-bezier(.7,0,.3,1) 1.75s forwards;
-}
-@keyframes intro-out { to { opacity: 0; visibility: hidden; transform: scale(1.04); } }
-@keyframes beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.14); } 30% { transform: scale(.97); } 45% { transform: scale(1.08); } }
-/* The line draws at constant speed: its head reaches the heart at ~0.81s, the centre at ~0.88s. */
-.intro-line { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 1.3s linear .1s forwards; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-.intro-word { opacity: 0; animation: rise .6s ease .9s forwards; }
-/* Hero waits for the intro to finish */
-html.intro .rise { animation-delay: calc(1.9s + var(--d, 0s)); }
-
-/* Heart that flashes when the heartbeat line passes through it */
-.pulse-heart { transform-origin: 50% 55%; overflow: visible; filter: drop-shadow(0 0 24px rgba(217,34,53,.5)); }
-.pulse-ecg { opacity: 0; filter: drop-shadow(0 0 1.2px #7ff3ee) drop-shadow(0 0 3px #2ab9bb); }
-@keyframes heart-hit { 0% { transform: scale(1); filter: drop-shadow(0 0 24px rgba(217,34,53,.5)) brightness(1); } 25% { transform: scale(1.2); filter: drop-shadow(0 0 46px rgba(255,70,90,.95)) brightness(1.45); } 50% { transform: scale(.97); } 72% { transform: scale(1.07); } 100% { transform: scale(1); filter: drop-shadow(0 0 24px rgba(217,34,53,.5)) brightness(1); } }
-@keyframes ecg-hit { 0% { opacity: 0; } 20% { opacity: 1; } 60% { opacity: 1; } 100% { opacity: 0; } }
-.pulse-intro { animation: heart-hit .7s ease-out .78s both; }
-.pulse-intro .pulse-ecg { animation: ecg-hit .8s ease-out .76s both; }
-
-/* Hero: a pulse runs along the line every 2.8s. pathLength = 1000, dash 180:
-   its head reaches the heart (50%) at ~42% of the cycle and clears it at ~58%. */
-.ecg-run { stroke-dasharray: 180 1400; animation: ecg 2.8s linear infinite; }
-@keyframes ecg { from { stroke-dashoffset: 180; } to { stroke-dashoffset: -1000; } }
-.pulse-hero { animation: hero-hit 2.8s ease-out infinite; }
-.pulse-hero .pulse-ecg { animation: hero-ecg 2.8s linear infinite; }
-.hero-heart-glow { animation: hero-glow 2.8s ease-out infinite; }
-@keyframes hero-hit {
-  0%, 41% { transform: scale(1); filter: drop-shadow(0 0 20px rgba(217,34,53,.45)) brightness(1); }
-  47% { transform: scale(1.22); filter: drop-shadow(0 0 44px rgba(255,70,90,.95)) brightness(1.5); }
-  54% { transform: scale(.96); }
-  61% { transform: scale(1.08); filter: drop-shadow(0 0 30px rgba(217,34,53,.7)) brightness(1.15); }
-  72%, 100% { transform: scale(1); filter: drop-shadow(0 0 20px rgba(217,34,53,.45)) brightness(1); }
-}
-@keyframes hero-ecg { 0%, 41% { opacity: 0; } 46%, 58% { opacity: 1; } 68%, 100% { opacity: 0; } }
-@keyframes hero-glow { 0%, 41% { opacity: .5; transform: scale(1); } 48% { opacity: 1; transform: scale(1.5); } 75%, 100% { opacity: .5; transform: scale(1); } }
+.rise { animation: rise 0.8s cubic-bezier(.2,.7,.2,1) both; }
+.rise-2 { animation-delay: .08s; }
+.rise-3 { animation-delay: .16s; }
+.rise-4 { animation-delay: .24s; }
 
 /* Scroll reveal (only when JS is on) */
-html.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+html.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
 html.js .reveal.in { opacity: 1; transform: none; }
 
-/* Infinite ticker */
-.ticker { animation: ticker 38s linear infinite; }
-@keyframes ticker { to { transform: translateX(-50%); } }
-
-.text-gradient {
-  background: linear-gradient(100deg, #a3ebe7 0%, #2ab9bb 45%, #eef4f3 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.glow-card { position: relative; isolation: isolate; }
-.glow-card::before {
-  content: ""; position: absolute; inset: -1px; border-radius: inherit; z-index: -1; opacity: 0; transition: opacity .4s;
-  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(42,185,187,.35), transparent 60%);
-}
-.glow-card:hover::before { opacity: 1; }
-.grain { background-image: radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px); background-size: 22px 22px; }
+/* Logo mark: slow shimmer across the gold */
+.mark-shine { position: relative; overflow: hidden; border-radius: 999px; }
+.mark-shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); transform: translateX(-120%); animation: shine 6s ease-in-out 1.2s infinite; }
+@keyframes shine { 0%, 70% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
 
 @media (prefers-reduced-motion: reduce) {
-  html.intro .intro-overlay { display: none; }
-  .ecg-run, .ticker, .pulse-heart, .pulse-ecg, .hero-heart-glow { animation: none; }
+  .rise, .mark-shine::after { animation: none; }
+  html { scroll-behavior: auto; }
   html.js .reveal { opacity: 1; transform: none; }
 }
 
@@ -212,10 +143,10 @@ html.js .reveal.in { opacity: 1; transform: none; }
 button[data-pending] { position: relative; color: transparent !important; pointer-events: none; }
 button[data-pending]::after {
   content: ""; position: absolute; inset: 0; margin: auto; width: 1rem; height: 1rem;
-  border-radius: 999px; border: 2px solid rgba(127,145,143,.35); border-top-color: #11878a;
+  border-radius: 999px; border: 2px solid rgba(127,145,143,.35); border-top-color: #8c6a3a;
   animation: spin .7s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
-.skeleton { background: linear-gradient(90deg, #edf2f1 0%, #f7faf9 50%, #edf2f1 100%); background-size: 200% 100%; animation: shimmer 1.2s ease-in-out infinite; border-radius: .75rem; }
+.skeleton { background: linear-gradient(90deg, #f1e9dd 0%, #faf6ef 50%, #f1e9dd 100%); background-size: 200% 100%; animation: shimmer 1.2s ease-in-out infinite; border-radius: .75rem; }
 @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }

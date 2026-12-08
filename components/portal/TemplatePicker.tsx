@@ -10,7 +10,7 @@ type Props = {
 };
 
 export function TemplatePicker({ templates, lead, nextDate }: Props) {
-  const [lang, setLang] = useState(lead.language === "en" ? "en" : "es");
+  const [lang, setLang] = useState(lead.language === "es" ? "es" : "en");
   const list = useMemo(() => templates.filter((t) => t.active && t.language === lang), [templates, lang]);
   const [tid, setTid] = useState<number | null>(null);
   const current = list.find((t) => t.id === tid) ?? list[0];
@@ -23,7 +23,7 @@ export function TemplatePicker({ templates, lead, nextDate }: Props) {
     const url =
       channel === "whatsapp" ? `https://wa.me/${lead.phoneIntl}?text=${enc}` :
       channel === "text" ? `sms:+${lead.phoneIntl}?&body=${enc}` :
-      `mailto:${lead.email}?subject=${encodeURIComponent(`Premier Medical Supply · ${lead.reference}`)}&body=${enc}`;
+      `mailto:${lead.email}?subject=${encodeURIComponent(`Premier MedSource · ${lead.reference}`)}&body=${enc}`;
     window.open(url, channel === "whatsapp" ? "_blank" : "_self");
     if (current) start(() => logMessage(lead.id, channel, current.name));
   };
@@ -42,11 +42,11 @@ export function TemplatePicker({ templates, lead, nextDate }: Props) {
       </div>
       <textarea value={body} onChange={(e) => setText(e.target.value)} rows={4} className="field text-sm" />
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => send("whatsapp")} className="btn-teal !py-2">Send by WhatsApp</button>
-        <button type="button" onClick={() => send("text")} className="btn-ghost !py-2">Text</button>
-        {lead.email && <button type="button" onClick={() => send("email")} className="btn-ghost !py-2">E-mail</button>}
+        {lead.email && <button type="button" onClick={() => send("email")} className="btn-teal !py-2">Send by e-mail</button>}
+        {lead.phoneIntl && <button type="button" onClick={() => send("whatsapp")} className={lead.email ? "btn-ghost !py-2" : "btn-teal !py-2"}>WhatsApp</button>}
+        {lead.phoneIntl && <button type="button" onClick={() => send("text")} className="btn-ghost !py-2">Text</button>}
       </div>
-      <p className="text-xs text-muted">Opens your own WhatsApp / Messages / mail app and logs it on the timeline. Don&apos;t include diagnoses.</p>
+      <p className="text-xs text-muted">Opens your own mail / WhatsApp / Messages app and logs it on the timeline. No patient information.</p>
     </div>
   );
 }

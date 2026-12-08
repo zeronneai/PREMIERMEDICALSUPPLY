@@ -36,13 +36,20 @@ export default async function PortalLayout({ children }: { children: React.React
     );
   }
 
-  const { count: newCount } = await supabase.from("leads").select("id", { count: "exact", head: true }).eq("status", "new");
+  const [{ count: newCount }, { data: openRows }] = await Promise.all([
+    supabase.from("leads").select("id", { count: "exact", head: true }).eq("status", "new"),
+    supabase.from("leads").select("audience").in("status", ["new", "contacted", "verifying", "ordered"]).limit(5000),
+  ]);
+  const areaCounts: Record<string, number> = {};
+  for (const r of (openRows ?? []) as { audience: string | null }[]) if (r.audience) areaCounts[r.audience] = (areaCounts[r.audience] ?? 0) + 1;
 
   return (
-    <div className="min-h-screen lg:grid lg:grid-cols-[248px_1fr]">
+    <div className="min-h-screen lg:grid lg:grid-cols-[256px_1fr]">
       <Suspense><NavProgress /></Suspense>
       <HelpButton />
-      <Sidebar email={email} name={staff.full_name} isAdmin={staff.role === "admin"} newCount={newCount ?? 0} />
+      <Suspense fallback={<aside className="hidden border-r border-line bg-white lg:block" />}>
+        <Sidebar email={email} name={staff.full_name} isAdmin={staff.role === "admin"} newCount={newCount ?? 0} areaCounts={areaCounts} />
+      </Suspense>
       <div className="min-w-0">
         <LiveLeads />
         <main className="mx-auto max-w-[1400px] px-4 py-6 sm:px-8 sm:py-8">{children}</main>

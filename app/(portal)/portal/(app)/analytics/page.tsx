@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { DailyBars, Kpi, PageHead, RankList } from "@/components/portal/ui";
-import { requireStaff } from "@/lib/portal";
+import { requireStaff, typeMeta } from "@/lib/portal";
 
 export const metadata = { title: "Analytics" };
 
 const RANGES = [7, 30, 90] as const;
 const EVENT_LABELS: Record<string, string> = {
   call_click: "Tapped “Call”",
+  linkedin_click: "Opened LinkedIn",
+  discover_click: "Clicked “Discover Premier”",
   text_click: "Tapped “Text”",
   email_click: "Tapped e-mail",
   directions_click: "Opened directions",
@@ -39,7 +41,7 @@ export default async function Analytics({ searchParams }: { searchParams: Promis
   const sessions = d.reduce((a, x) => a + Number(x.sessions), 0);
   const leads = d.reduce((a, x) => a + Number(x.leads), 0);
   const ev = ((events.data ?? []) as { name: string; total: number }[]).map((e) => ({ label: EVENT_LABELS[e.name] ?? e.name, total: Number(e.total) }));
-  const calls = ev.find((e) => e.label === EVENT_LABELS.call_click)?.total ?? 0;
+  const linkedin = ev.find((e) => e.label === EVENT_LABELS.linkedin_click)?.total ?? 0;
 
   const byType: Record<string, number> = {};
   (leadSources.data ?? []).forEach((l: { type: string }) => (byType[l.type] = (byType[l.type] ?? 0) + 1));
@@ -62,8 +64,8 @@ export default async function Analytics({ searchParams }: { searchParams: Promis
         <Kpi label="Visits" value={sessions.toLocaleString()} hint="unique sessions" />
         <Kpi label="Page views" value={pv.toLocaleString()} hint={sessions ? `${(pv / sessions).toFixed(1)} pages / visit` : undefined} />
         <Kpi label="Form requests" value={leads} hint="all sources" />
-        <Kpi label="Call taps" value={calls} hint="tapped the phone number" />
-        <Kpi label="Conversion" value={`${sessions ? (((leads + calls) / sessions) * 100).toFixed(1) : "0.0"}%`} hint="(requests + calls) / visits" />
+        <Kpi label="LinkedIn clicks" value={linkedin} hint="opened Savanna's LinkedIn" />
+        <Kpi label="Conversion" value={`${sessions ? ((leads / sessions) * 100).toFixed(1) : "0.0"}%`} hint="requests / visits" />
       </div>
       <div className="mt-6 grid gap-4 xl:grid-cols-2">
         <DailyBars label="Visits per day" unit="visits" data={d.map((x) => ({ day: x.day, value: Number(x.sessions) }))} />
@@ -74,7 +76,7 @@ export default async function Analytics({ searchParams }: { searchParams: Promis
         <RankList title="Referring sites" rows={rows(refs)} />
         <RankList title="Campaigns (utm_source)" rows={rows(utm)} empty="Tag ads and social links with ?utm_source=… to see them here." />
         <RankList title="Actions taken" rows={ev} />
-        <RankList title="Requests by type" rows={Object.entries(byType).map(([label, total]) => ({ label, total })).sort((a, b) => b.total - a.total)} />
+        <RankList title="Requests by type" rows={Object.entries(byType).map(([k, total]) => ({ label: typeMeta(k).label, total })).sort((a, b) => b.total - a.total)} />
         <RankList title="Cities" rows={rows(cities)} empty="No data yet" />
         <RankList title="Devices" rows={rows(devices)} />
         <RankList title="Language" rows={langRows} />

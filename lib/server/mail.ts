@@ -1,4 +1,5 @@
 import { site } from "@/lib/site";
+import { audienceMeta, specialtyNameEs, typeMeta } from "@/lib/labels";
 
 /**
  * E-mail goes out through a Google Apps Script web app (MailApp) — no paid provider.
@@ -35,61 +36,63 @@ export async function sendMail(messages: Mail[]): Promise<boolean> {
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 export function layout(title: string, body: string) {
-  return `<!doctype html><html><body style="margin:0;background:#f4f7f7;font-family:Arial,Helvetica,sans-serif;color:#10201f">
+  return `<!doctype html><html><body style="margin:0;background:#f7f2ea;font-family:Arial,Helvetica,sans-serif;color:#2a2420">
 <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:28px 12px">
-<table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden">
-<tr><td style="background:#060b0b;padding:22px 28px;color:#ffffff;font-size:18px;font-weight:bold"><span style="color:#d92235">&#10084;</span> ${esc(site.name)}</td></tr>
-<tr><td style="padding:28px"><h1 style="margin:0 0 14px;font-size:22px;color:#073f42">${esc(title)}</h1>${body}</td></tr>
-<tr><td style="padding:18px 28px;background:#f4f7f7;font-size:12px;color:#5d6e6c">${esc(site.address.street)}, ${esc(site.address.city)}, ${esc(site.address.region)} ${esc(site.address.postalCode)} · ${esc(site.phoneDisplay)}</td></tr>
+<table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e9dfd2">
+<tr><td style="background:#faf6ef;padding:22px 28px;border-bottom:1px solid #e9dfd2;font-family:Georgia,serif;font-size:18px;letter-spacing:3px;color:#8c6a3a"><span style="font-size:20px">&#10010;</span>&nbsp; PREMIER <span style="font-size:12px;letter-spacing:4px">MEDSOURCE</span></td></tr>
+<tr><td style="padding:28px"><h1 style="margin:0 0 14px;font-family:Georgia,serif;font-weight:normal;font-size:24px;color:#2a2420">${esc(title)}</h1>${body}</td></tr>
+<tr><td style="padding:18px 28px;background:#faf6ef;font-size:12px;color:#8b7e72">${esc(site.legalName)} · ${esc(site.locations.join(" · "))}</td></tr>
 </table></td></tr></table></body></html>`;
 }
 const p = (s: string) => `<p style="margin:0 0 12px;font-size:15px;line-height:1.55">${s}</p>`;
 const btn = (href: string, label: string) =>
-  `<p style="margin:20px 0 4px"><a href="${href}" style="display:inline-block;background:#11878a;color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:bold">${esc(label)}</a></p>`;
+  `<p style="margin:20px 0 4px"><a href="${href}" style="display:inline-block;background:#2a2420;color:#faf6ef;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold">${esc(label)}</a></p>`;
 
-const TYPE_LABEL: Record<string, { en: string; es: string }> = {
-  supplies: { en: "supplies request", es: "solicitud de insumos" },
-  equipment: { en: "equipment request", es: "solicitud de equipo" },
-  coverage: { en: "coverage check", es: "revisión de cobertura" },
-  referral: { en: "referral", es: "referido" },
-  contact: { en: "message", es: "mensaje" },
+export type LeadMailInfo = {
+  reference: string; type: string; audience: string | null; specialties: string[]; language: string | null;
+  full_name: string; email: string | null; organization?: string | null; case_date?: string | null;
 };
-
-export type LeadMailInfo = { reference: string; type: string; language: string | null; zip: string | null; full_name: string; email: string | null; phone: string; organization?: string | null };
 
 export function leadEmails(lead: LeadMailInfo): Mail[] {
   const out: Mail[] = [];
   const es = lead.language === "es";
   const first = esc(lead.full_name.split(" ")[0] || lead.full_name);
-  const label = TYPE_LABEL[lead.type] ?? TYPE_LABEL.contact;
+  const tm = typeMeta(lead.type);
+  const career = lead.type === "job_application";
+  const partner = lead.type === "partnership";
 
   if (lead.email) {
-    const title = es ? `Recibimos tu ${label.es}` : `We received your ${label.en}`;
-    const body = es
-      ? p(`Hola ${first}, gracias por escribir a ${esc(site.name)}.`) +
-        p(`Tu número de folio es <b>${esc(lead.reference)}</b>. Una persona de nuestro equipo te va a contactar en horario de oficina (lunes a viernes, 9 a 5).`) +
-        p(`Si es urgente, llámanos al <a href="tel:${site.phone}" style="color:#11878a">${esc(site.phoneDisplay)}</a>.`) +
-        p(`<span style="font-size:13px;color:#5d6e6c">Por tu privacidad, no respondas este correo con información médica. Lo vemos por teléfono.</span>`)
-      : p(`Hi ${first}, thank you for contacting ${esc(site.name)}.`) +
-        p(`Your reference number is <b>${esc(lead.reference)}</b>. A member of our team will reach out during business hours (Mon–Fri, 9–5).`) +
-        p(`If it's urgent, call us at <a href="tel:${site.phone}" style="color:#11878a">${esc(site.phoneDisplay)}</a>.`) +
-        p(`<span style="font-size:13px;color:#5d6e6c">For your privacy, please don't reply with medical details. We'll cover those by phone.</span>`);
-    const text = es
-      ? `Hola ${lead.full_name}, recibimos tu ${label.es}. Folio: ${lead.reference}. Te contactamos pronto. Urgente: ${site.phoneDisplay}.`
-      : `Hi ${lead.full_name}, we received your ${label.en}. Reference: ${lead.reference}. We'll contact you soon. Urgent: ${site.phoneDisplay}.`;
-    out.push({ to: lead.email, subject: `${title} · ${lead.reference}`, html: layout(title, body), text, replyTo: teamInbox().split(",")[0] || undefined });
+    const title = es
+      ? career ? "Gracias por su interés en Premier" : partner ? "Gracias por contactar a Premier" : "Recibimos su consulta"
+      : career ? "Thank you for your interest in Premier" : partner ? "Thank you for reaching out" : "We received your inquiry";
+    const next = es
+      ? career ? "Revisamos cada solicitud y le contactaremos si hay coincidencia con lo que buscamos." : "La persona indicada de nuestro equipo le dará seguimiento pronto."
+      : career ? "We review every application and will reach out if there's a fit." : "The right person on our team will follow up soon.";
+    const body =
+      p(es ? `Hola ${first}, gracias por escribir a ${esc(site.name)}.` : `Hi ${first}, thank you for contacting ${esc(site.name)}.`) +
+      p(`${es ? "Su referencia es" : "Your reference is"} <b>${esc(lead.reference)}</b>. ${next}`) +
+      (career ? "" : p(`<span style="font-size:13px;color:#8b7e72">${es ? "Por favor no responda con información de pacientes." : "Please don't reply with patient information."}</span>`));
+    out.push({ to: lead.email, subject: `${title} · ${lead.reference}`, html: layout(title, body), text: `${title}. ${es ? "Referencia" : "Reference"}: ${lead.reference}. ${next}`, replyTo: teamInbox().split(",")[0] || undefined });
   }
 
   const team = teamInbox();
   if (team) {
     const url = `${site.url}/portal/leads?q=${encodeURIComponent(lead.reference)}`;
-    const title = `Nuevo lead ${lead.reference}`;
+    const area = audienceMeta(lead.audience);
+    const title = `Nueva solicitud ${lead.reference}`;
+    const rows = [
+      ["Área", area?.es ?? "—"],
+      ["Tipo", tm.es],
+      ["Especialidad", lead.specialties.map(specialtyNameEs).join(", ") || "—"],
+      ...(lead.organization ? [["Organización", lead.organization]] : []),
+      ...(lead.case_date ? [["Fecha del caso", lead.case_date]] : []),
+      ["Idioma", es ? "Español" : "Inglés"],
+    ];
     const body =
-      p(`<b>${esc(lead.full_name)}</b> envió una ${label.es} desde el sitio.`) +
-      p(`Folio: <b>${esc(lead.reference)}</b><br>Idioma: ${es ? "Español" : "Inglés"}${lead.zip ? `<br>ZIP: ${esc(lead.zip)}` : ""}${lead.organization ? `<br>Organización: ${esc(lead.organization)}` : ""}`) +
-      p(`<span style="font-size:13px;color:#5d6e6c">Los detalles (teléfono, productos, seguro) están solo en el portal.</span>`) +
+      p(`<b>${esc(lead.full_name)}</b> envió una ${esc(tm.es)} desde el sitio.`) +
+      `<table cellpadding="0" cellspacing="0" style="font-size:14px;line-height:1.8;margin:0 0 8px">${rows.map(([k, v]) => `<tr><td style="color:#8b7e72;padding-right:16px">${k}</td><td><b>${esc(v)}</b></td></tr>`).join("")}</table>` +
       btn(url, "Abrir en el portal");
-    out.push({ to: team, subject: `${title} · ${label.es}`, html: layout(title, body), text: `${title}: ${lead.full_name}, ${label.es}. ${url}` });
+    out.push({ to: team, subject: `${title} · ${area?.es ?? ""} · ${tm.es}`, html: layout(title, body), text: `${title}: ${lead.full_name}, ${tm.es}. ${url}` });
   }
   return out;
 }

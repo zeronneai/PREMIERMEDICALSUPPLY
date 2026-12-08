@@ -1,22 +1,17 @@
 import type { MetadataRoute } from "next";
-import { areas, categories, guides } from "@/lib/content";
+import { audiences, specialties } from "@/lib/content";
 import { absolute, href } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     { p: "/", priority: 1 },
-    { p: "/products", priority: 0.9 },
-    ...categories.map((c) => ({ p: `/products/${c.slug}`, priority: 0.9 })),
-    { p: "/request", priority: 0.8 },
-    { p: "/insurance", priority: 0.8 },
+    ...audiences.map((a) => ({ p: a.path, priority: 0.9 })),
+    { p: "/specialties", priority: 0.9 },
+    ...specialties.map((s) => ({ p: `/specialties/${s.slug}`, priority: 0.8 })),
+    { p: "/about", priority: 0.8 },
     { p: "/faq", priority: 0.7 },
-    { p: "/about", priority: 0.6 },
+    { p: "/careers", priority: 0.7 },
     { p: "/contact", priority: 0.7 },
-    { p: "/referrals", priority: 0.6 },
-    { p: "/guides", priority: 0.6 },
-    ...guides.map((g) => ({ p: `/guides/${g.slug}`, priority: 0.6 })),
-    { p: "/service-areas", priority: 0.7 },
-    ...areas.map((a) => ({ p: `/service-areas/${a.slug}`, priority: 0.7 })),
     { p: "/privacy", priority: 0.2 },
   ];
   const now = new Date();

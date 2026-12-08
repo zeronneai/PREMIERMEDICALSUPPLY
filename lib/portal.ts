@@ -1,30 +1,21 @@
 import "server-only";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { categories } from "@/lib/content";
+import { REQUEST_TYPES } from "@/lib/labels";
 
 export const STATUSES = [
   { key: "new", label: "New", hint: "Needs first contact", cls: "bg-heart-wash text-heart-deep ring-heart/20", dot: "bg-heart" },
-  { key: "contacted", label: "Contacted", hint: "Talked to the customer", cls: "bg-amber-50 text-amber-800 ring-amber-200", dot: "bg-amber-500" },
-  { key: "verifying", label: "Verifying", hint: "Coverage / Rx / documents", cls: "bg-violet-50 text-violet-800 ring-violet-200", dot: "bg-violet-500" },
-  { key: "ordered", label: "Ordered", hint: "Order placed / scheduled", cls: "bg-teal-wash text-teal-ink ring-teal/20", dot: "bg-teal" },
-  { key: "delivered", label: "Delivered", hint: "Won", cls: "bg-emerald-50 text-emerald-800 ring-emerald-200", dot: "bg-emerald-600" },
-  { key: "lost", label: "Lost", hint: "Closed without order", cls: "bg-stone-100 text-stone-600 ring-stone-200", dot: "bg-stone-400" },
+  { key: "contacted", label: "Contacted", hint: "First conversation done", cls: "bg-amber-50 text-amber-800 ring-amber-200", dot: "bg-amber-500" },
+  { key: "verifying", label: "In review", hint: "Documentation, value analysis, evaluation or interview", cls: "bg-violet-50 text-violet-800 ring-violet-200", dot: "bg-violet-500" },
+  { key: "ordered", label: "Approved", hint: "Approved / PO / case scheduled / offer", cls: "bg-teal-wash text-teal-ink ring-teal/30", dot: "bg-teal" },
+  { key: "delivered", label: "Won", hint: "Product in use, partner signed or hire made", cls: "bg-emerald-50 text-emerald-800 ring-emerald-200", dot: "bg-emerald-600" },
+  { key: "lost", label: "Closed", hint: "Closed without a result", cls: "bg-stone-100 text-stone-600 ring-stone-200", dot: "bg-stone-400" },
 ] as const;
 export type Status = (typeof STATUSES)[number]["key"];
 export const statusMeta = (k: string) => STATUSES.find((s) => s.key === k) ?? STATUSES[0];
 
-export const TYPES: Record<string, string> = {
-  supplies: "Supplies order",
-  equipment: "Equipment",
-  coverage: "Coverage check",
-  referral: "Provider referral",
-  contact: "Question",
-  phone: "Phone call",
-  walk_in: "Walk-in",
-};
-
-export const productName = (slug: string) => categories.find((c) => c.slug === slug)?.name.en ?? (slug === "other" ? "Other" : slug);
+export const TYPES: Record<string, string> = Object.fromEntries(REQUEST_TYPES.map((t) => [t.key, t.label]));
+export { AUDIENCE_LIST, audienceMeta, specialtyName, typeMeta } from "@/lib/labels";
 
 export type Lead = {
   id: string;
@@ -41,17 +32,19 @@ export type Lead = {
   tags: string[];
   lost_reason: string | null;
   full_name: string;
-  phone: string;
+  phone: string | null;
   email: string | null;
   preferred_contact: string | null;
   language: string | null;
-  zip: string | null;
-  for_whom: string | null;
-  products: string[];
-  payment_preference: string | null;
-  insurance_plan: string | null;
+  audience: string | null;
+  specialties: string[];
+  job_title: string | null;
+  product_interest: string | null;
+  case_date: string | null;
+  city: string | null;
+  linkedin_url: string | null;
+  experience: string | null;
   organization: string | null;
-  referrer_role: string | null;
   message: string | null;
   source: string;
   page_path: string | null;

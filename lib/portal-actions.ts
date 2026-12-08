@@ -2,6 +2,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireStaff, STATUSES } from "./portal";
+import { AUDIENCE_LIST, REQUEST_TYPES } from "./labels";
+import { specialties } from "./content";
 
 const statusKeys = STATUSES.map((s) => s.key) as string[];
 const clean = (v: FormDataEntryValue | null, max = 500) => {
@@ -63,30 +65,36 @@ export async function addActivity(id: string, form: FormData) {
 export async function createLead(form: FormData) {
   const { supabase, email } = await staffOrThrow();
   const full_name = clean(form.get("full_name"), 120);
+  if (!full_name) throw new Error("Name is required");
   const phone = clean(form.get("phone"), 30);
-  if (!full_name || !phone) throw new Error("Name and phone are required");
-  const products = form.getAll("products").filter((p): p is string => typeof p === "string").slice(0, 10);
+  const slugs = specialties.map((s) => s.slug);
+  const picked = form.getAll("specialties").filter((p): p is string => typeof p === "string" && slugs.includes(p));
+  const audience = clean(form.get("audience"), 20);
+  const type = clean(form.get("type"), 20);
+  const caseDate = clean(form.get("case_date"), 10);
   const { data, error } = await supabase
     .from("leads")
     .insert({
-      type: clean(form.get("type"), 20) ?? "phone",
+      type: type && REQUEST_TYPES.some((t) => t.key === type) ? type : "contact",
+      audience: audience && AUDIENCE_LIST.some((a) => a.key === audience) ? audience : null,
+      specialties: picked,
       source: clean(form.get("source"), 20) ?? "phone",
       full_name,
-      phone,
-      email: clean(form.get("email"), 160),
-      language: clean(form.get("language"), 2),
-      zip: clean(form.get("zip"), 5),
-      preferred_contact: clean(form.get("preferred_contact"), 10),
-      products,
-      insurance_plan: clean(form.get("insurance_plan"), 120),
+      phone: phone && phone.replace(/\D/g, "").length >= 7 ? phone : null,
+      email: clean(form.get("email"), 160)?.toLowerCase() ?? null,
+      job_title: clean(form.get("job_title"), 120),
       organization: clean(form.get("organization"), 160),
+      product_interest: clean(form.get("product_interest"), 300),
+      case_date: caseDate && /^\d{4}-\d{2}-\d{2}$/.test(caseDate) ? caseDate : null,
+      language: clean(form.get("language"), 2),
       message: clean(form.get("message"), 2000),
+      priority: type === "case_support" ? "high" : "normal",
       assigned_to: email,
       consent: true,
     })
     .select("id")
     .single();
-  if (error || !data) throw new Error(error?.message || "Could not create lead");
+  if (error || !data) throw new Error(error?.message || "Could not create request");
   revalidatePath("/portal", "layout");
   redirect(`/portal/leads/${data.id}`);
 }

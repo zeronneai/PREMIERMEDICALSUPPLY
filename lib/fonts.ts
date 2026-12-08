@@ -1,3 +1,3 @@
-import { Fraunces, Figtree } from "next/font/google";
-export const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", axes: ["SOFT", "opsz"], display: "swap" });
-export const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" });
+import { Cormorant_Garamond, Figtree } from "next/font/google";
+export const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-display-face", display: "swap" });
+export const sans = Figtree({ subsets: ["latin"], variable: "--font-sans-face", display: "swap" });

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { statusMeta, TYPES } from "@/lib/portal";
+import { statusMeta } from "@/lib/portal";
+import { audienceMeta, specialtyName, typeMeta } from "@/lib/labels";
 
 export function StatusBadge({ status }: { status: string }) {
   const m = statusMeta(status);
@@ -12,7 +13,29 @@ export function StatusBadge({ status }: { status: string }) {
 }
 
 export function TypeBadge({ type }: { type: string }) {
-  return <span className="rounded-md bg-cream px-2 py-0.5 text-xs font-medium text-ink-soft ring-1 ring-line">{TYPES[type] ?? type}</span>;
+  const m = typeMeta(type);
+  return <span className={`inline-block whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-medium ring-1 ${m.cls}`}>{m.label}</span>;
+}
+
+export function AudienceBadge({ audience, short }: { audience: string | null; short?: boolean }) {
+  const m = audienceMeta(audience);
+  if (!m) return <span className="text-xs text-muted">—</span>;
+  return (
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-ink-soft">
+      <span className={`h-2 w-2 rounded-full ${m.dot}`} />{short ? m.short : m.label}
+    </span>
+  );
+}
+
+export function SpecialtyTags({ list, max = 2 }: { list: string[] | null | undefined; max?: number }) {
+  const l = list ?? [];
+  if (!l.length) return null;
+  return (
+    <span className="inline-flex flex-wrap gap-1">
+      {l.slice(0, max).map((s) => <span key={s} className="rounded bg-[#f6eddf] px-1.5 py-0.5 text-[11px] font-medium text-[#5f4725]">{specialtyName(s)}</span>)}
+      {l.length > max && <span className="text-[11px] text-muted">+{l.length - max}</span>}
+    </span>
+  );
 }
 
 export function PageHead({ title, sub, actions }: { title: string; sub?: string; actions?: React.ReactNode }) {
@@ -30,7 +53,7 @@ export function PageHead({ title, sub, actions }: { title: string; sub?: string;
 /** Stat tile: one headline number with an optional comparison. */
 export function Kpi({ label, value, delta, hint, href }: { label: string; value: string | number; delta?: number | null; hint?: string; href?: string }) {
   const body = (
-    <div className="card h-full p-5 transition hover:border-teal/30">
+    <div className="card h-full p-5 transition hover:border-teal/50">
       <p className="text-sm font-medium text-ink-soft">{label}</p>
       <p className="mt-2 font-display text-4xl font-semibold tracking-tight text-ink">{value}</p>
       <p className="mt-2 flex items-center gap-2 text-xs text-muted">

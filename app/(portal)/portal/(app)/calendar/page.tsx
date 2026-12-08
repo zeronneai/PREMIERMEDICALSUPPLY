@@ -25,10 +25,10 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
   const gridEnd = addDays(gridStart, cells);
 
   const { supabase } = await requireStaff();
-  const [{ data: events }, { data: follow }, { data: refills }, { data: staff }, { data: upcoming }] = await Promise.all([
+  const [{ data: events }, { data: follow }, { data: cases }, { data: staff }, { data: upcoming }] = await Promise.all([
     supabase.from("events").select("*, leads(full_name, reference)").gte("starts_at", `${addDays(gridStart, -1)}T00:00:00Z`).lt("starts_at", `${addDays(gridEnd, 1)}T12:00:00Z`).order("starts_at"),
     supabase.from("leads").select("id, full_name, reference, next_follow_up").gte("next_follow_up", gridStart).lt("next_follow_up", gridEnd).not("status", "in", "(delivered,lost)"),
-    supabase.from("refill_plans").select("id, lead_id, next_date, leads(full_name, reference)").eq("active", true).gte("next_date", gridStart).lt("next_date", gridEnd),
+    supabase.from("leads").select("id, full_name, organization, case_date").gte("case_date", gridStart).lt("case_date", gridEnd).not("status", "in", "(lost)"),
     supabase.from("staff").select("email, full_name").eq("active", true).order("email"),
     supabase.from("events").select("*, leads(full_name, reference)").eq("status", "scheduled").gte("starts_at", `${today}T00:00:00Z`).lt("starts_at", `${addDays(today, 15)}T00:00:00Z`).order("starts_at").limit(30),
   ]);
@@ -39,8 +39,8 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
       href: e.lead_id ? `/portal/leads/${e.lead_id}` : undefined, muted: e.status !== "scheduled", time: e.all_day ? undefined : timeLabel(e.starts_at),
     })),
     ...(follow ?? []).map((l) => ({ key: `f${l.id}`, day: l.next_follow_up as string, label: `Follow up: ${l.full_name}`, dot: "bg-amber-500", href: `/portal/leads/${l.id}` })),
-    ...((refills ?? []) as unknown as { id: string; lead_id: string; next_date: string; leads: { full_name: string } | null }[]).map((r) => ({
-      key: `r${r.id}`, day: r.next_date, label: `Refill: ${r.leads?.full_name ?? ""}`, dot: "bg-emerald-600", href: `/portal/leads/${r.lead_id}`,
+    ...((cases ?? []) as { id: string; full_name: string; organization: string | null; case_date: string }[]).map((c) => ({
+      key: `c${c.id}`, day: c.case_date, label: `Case: ${c.organization || c.full_name}`, dot: "bg-rose-500", href: `/portal/leads/${c.id}`,
     })),
   ];
   const byDay = new Map<string, Item[]>();
@@ -51,7 +51,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
     <>
       <PageHead
         title="Calendar"
-        sub="Deliveries, pickups, follow-ups, refills and events in one place."
+        sub="Case dates, in-services, demos, follow-ups, interviews and education events in one place."
         actions={
           <>
             <Link href={`/portal/calendar?m=${prev}`} className="btn-ghost !py-2">←</Link>
@@ -64,9 +64,10 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
         <div className="flex items-center justify-between border-b border-line px-5 py-3">
           <p className="font-display text-xl font-semibold">{title}</p>
           <p className="hidden gap-4 text-xs text-muted sm:flex">
-            <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-teal" />Delivery</span>
+            <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-rose-500" />Case</span>
+            <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-violet-500" />In-service</span>
+            <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-teal" />Demo</span>
             <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-amber-500" />Follow-up</span>
-            <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-emerald-600" />Refill</span>
             <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-heart" />Event</span>
           </p>
         </div>

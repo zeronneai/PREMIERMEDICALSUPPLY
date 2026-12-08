@@ -1,75 +1,149 @@
+import Image from "next/image";
 import Link from "next/link";
-import { categoryIcon, IconArrow, IconPhone } from "./Icons";
+import { audienceIcon, IconArrow, IconLinkedIn, IconPlay, pillarIcon } from "./Icons";
 import { JsonLd } from "./JsonLd";
+import { Mark } from "./Logo";
 import { breadcrumbSchema } from "@/lib/seo";
-import { ui, type Category, type L } from "@/lib/content";
+import { audiences, pillars, portfolio, process, specialties, ui, type L, type Specialty } from "@/lib/content";
 import { href, site, type Lang } from "@/lib/site";
 
-export function PageHero({
-  lang,
-  eyebrow,
-  title,
-  lead,
-  crumbs,
-  children,
-}: {
-  lang: Lang;
-  eyebrow?: string;
-  title: string;
-  lead?: string;
-  crumbs: { name: string; path: string }[];
-  children?: React.ReactNode;
-}) {
-  const all = [{ name: ui.common.home[lang], path: "/" }, ...crumbs];
+const HOME: L = { en: "Home", es: "Inicio" };
+
+export function Eyebrow({ children, center }: { children: React.ReactNode; center?: boolean }) {
   return (
-    <section className="relative overflow-hidden border-b border-line">
+    <p className={`eyebrow ${center ? "justify-center" : ""}`}>
+      <span className="rule-gold" aria-hidden /> {children} {center && <span className="rule-gold rotate-180" aria-hidden />}
+    </p>
+  );
+}
+
+export function PageHero({
+  lang, eyebrow, title, lead, crumbs, children,
+}: { lang: Lang; eyebrow?: string; title: string; lead?: string; crumbs: { name: string; path: string }[]; children?: React.ReactNode }) {
+  const all = [{ name: HOME[lang], path: "/" }, ...crumbs];
+  return (
+    <section className="relative overflow-hidden border-b border-line bg-gradient-to-b from-surface to-cream">
       <JsonLd data={breadcrumbSchema(lang, all)} />
-      <div className="grain pointer-events-none absolute inset-0" />
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-teal/15 blur-[120px]" />
-      <svg className="pointer-events-none absolute inset-x-0 bottom-10 h-16 w-full opacity-40" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden>
-        <polyline points="0,40 520,40 550,40 566,8 584,56 600,22 612,40 1200,40" fill="none" stroke="rgba(42,185,187,.25)" strokeWidth="1.5" />
-        <polyline className="ecg-run" points="0,40 520,40 550,40 566,8 584,56 600,22 612,40 1200,40" fill="none" stroke="#2ab9bb" strokeWidth="2" />
-      </svg>
-      <div className="container-x relative pb-20 pt-36 text-center md:pb-28 md:pt-44">
-        <nav aria-label="Breadcrumb" className="mb-7 text-sm text-muted">
+      <div className="ivory-glow pointer-events-none absolute inset-0" />
+      <div className="container-x relative pb-16 pt-36 text-center md:pb-24 md:pt-44">
+        <nav aria-label="Breadcrumb" className="mb-7 text-[13px] text-muted">
           <ol className="flex flex-wrap items-center justify-center gap-1.5">
             {all.map((c, i) => (
               <li key={c.path} className="flex items-center gap-1.5">
-                {i > 0 && <span aria-hidden>/</span>}
-                {i === all.length - 1 ? (
-                  <span aria-current="page" className="text-ink-soft">{c.name}</span>
-                ) : (
-                  <Link href={href(lang, c.path)} className="hover:text-ink">{c.name}</Link>
-                )}
+                {i > 0 && <span aria-hidden className="text-gold">·</span>}
+                {i === all.length - 1 ? <span aria-current="page" className="text-ink-soft">{c.name}</span> : <Link href={href(lang, c.path)} className="hover:text-ink">{c.name}</Link>}
               </li>
             ))}
           </ol>
         </nav>
-        {eyebrow && <p className="eyebrow rise justify-center !text-teal">{eyebrow}</p>}
-        <h1 className="h-display rise rise-2 mx-auto mt-4 max-w-4xl text-4xl leading-[1.04] md:text-6xl lg:text-7xl">{title}</h1>
-        {lead && <p className="rise rise-3 mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft md:text-xl">{lead}</p>}
-        {children && <div className="rise rise-4 mt-9 flex justify-center">{children}</div>}
+        {eyebrow && <div className="rise"><Eyebrow center>{eyebrow}</Eyebrow></div>}
+        <h1 className="h-display rise rise-2 mx-auto mt-5 max-w-4xl text-[44px] leading-[1.02] md:text-7xl">{title}</h1>
+        {lead && <p className="rise rise-3 mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">{lead}</p>}
+        {children && <div className="rise rise-4 mt-9 flex flex-wrap justify-center gap-3">{children}</div>}
       </div>
     </section>
   );
 }
 
-export function CategoryCard({ c, lang }: { c: Category; lang: Lang }) {
-  const Icon = categoryIcon[c.icon];
+export function SectionTitle({ eyebrow, title, lead, center }: { eyebrow?: string; title: string; lead?: string; center?: boolean }) {
   return (
-    <Link
-      href={href(lang, `/products/${c.slug}`)}
-      className="card glow-card group flex flex-col p-6 transition hover:-translate-y-1 hover:border-teal/40"
-    >
-      <span className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-wash text-teal-deep transition group-hover:bg-teal group-hover:text-white">
-        <Icon className="h-6 w-6" />
-      </span>
-      <h3 className="font-display text-xl font-medium text-ink">{c.name[lang]}</h3>
-      <p className="mt-2 flex-1 text-[15px] leading-relaxed text-ink-soft">{c.short[lang]}</p>
+    <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
+      {eyebrow && <Eyebrow center={center}>{eyebrow}</Eyebrow>}
+      <h2 className="h-display mt-4 text-4xl leading-[1.05] md:text-[52px]">{title}</h2>
+      {lead && <p className="mt-5 text-lg leading-relaxed text-ink-soft">{lead}</p>}
+    </div>
+  );
+}
+
+/** Three doors: surgeons & practices, hospitals & ASCs, manufacturers. */
+export function AudienceDoors({ lang, exclude }: { lang: Lang; exclude?: string }) {
+  return (
+    <div className="grid gap-5 md:grid-cols-3">
+      {audiences.filter((a) => a.key !== exclude).map((a, i) => {
+        const Icon = audienceIcon[a.key];
+        return (
+          <Link key={a.key} href={href(lang, a.path)} className="reveal group relative flex flex-col overflow-hidden rounded-[1.5rem] border border-line bg-surface p-8 transition duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_30px_60px_-30px_rgba(140,106,58,.35)]" style={{ transitionDelay: `${i * 60}ms` }}>
+            <span className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-gold-soft via-gold to-gold-soft transition duration-500 group-hover:scale-x-100" />
+            <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-gold/40 bg-teal-wash text-teal-deep">
+              <Icon className="h-6 w-6" />
+            </span>
+            <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.24em] text-muted">{ui.cta.start[lang]}</p>
+            <h3 className="h-display mt-1 text-[30px] leading-tight">{a.name[lang]}</h3>
+            <p className="mt-3 flex-1 text-[15px] leading-relaxed text-ink-soft">{a.short[lang]}</p>
+            <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-teal-deep">
+              {lang === "es" ? "Ver cómo trabajamos" : "See where you fit"} <IconArrow className="h-4 w-4 transition group-hover:translate-x-1" />
+            </span>
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
+
+export function SpecialtyCard({ s, lang, index }: { s: Specialty; lang: Lang; index: number }) {
+  return (
+    <Link href={href(lang, `/specialties/${s.slug}`)} className="reveal group flex flex-col rounded-[1.25rem] border border-line bg-surface p-6 transition hover:-translate-y-0.5 hover:border-gold/60">
+      <span className="font-display text-sm italic text-gold">{String(index + 1).padStart(2, "0")}</span>
+      <h3 className="h-display mt-2 text-2xl leading-tight">{s.name[lang]}</h3>
+      <p className="mt-2 flex-1 text-[14px] leading-relaxed text-ink-soft">{s.short[lang]}</p>
+      <ul className="mt-4 flex flex-wrap gap-1.5">
+        {s.categories.map((c) => <li key={c} className="rounded-full bg-cream px-2.5 py-1 text-[11px] font-medium text-ink-soft ring-1 ring-line">{portfolio[c].name[lang]}</li>)}
+      </ul>
       <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-deep">
-        {ui.common.learnMore[lang]} <IconArrow className="h-4 w-4 transition group-hover:translate-x-1" />
+        {lang === "es" ? "Ver especialidad" : "Explore"} <IconArrow className="h-4 w-4 transition group-hover:translate-x-1" />
       </span>
     </Link>
+  );
+}
+
+export function SpecialtyGrid({ lang, exclude }: { lang: Lang; exclude?: string }) {
+  return (
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {specialties.filter((s) => s.slug !== exclude).map((s, i) => <SpecialtyCard key={s.slug} s={s} lang={lang} index={specialties.indexOf(s) ?? i} />)}
+      {!exclude && (
+        <Link href={href(lang, "/contact")} className="reveal group relative flex flex-col justify-between overflow-hidden rounded-[1.25rem] bg-ink p-6 text-cream sm:col-span-2 lg:col-span-2">
+          <div className="pointer-events-none absolute -bottom-10 -right-10 opacity-20"><Mark className="h-56 w-56" /></div>
+          <div className="relative">
+            <span className="font-display text-sm italic text-gold-soft">{lang === "es" ? "¿Otra especialidad?" : "Something else?"}</span>
+            <h3 className="mt-2 font-display text-3xl leading-tight">{lang === "es" ? "¿Busca un producto o una especialidad que no ve aquí?" : "Looking for a product or specialty you don't see here?"}</h3>
+            <p className="mt-2 max-w-md text-[14px] text-cream/70">{lang === "es" ? "Nuestro acceso directo a fabricantes va más allá de esta vitrina. Pregúntenos." : "Our direct manufacturer access goes beyond this showcase. Ask us."}</p>
+          </div>
+          <span className="relative mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-soft">{ui.nav.contact[lang]} <IconArrow className="h-4 w-4 transition group-hover:translate-x-1" /></span>
+        </Link>
+      )}
+    </div>
+  );
+}
+
+export function Pillars({ lang }: { lang: Lang }) {
+  return (
+    <div className="grid gap-px overflow-hidden rounded-[1.5rem] border border-line bg-line md:grid-cols-3">
+      {pillars.map((p) => {
+        const Icon = pillarIcon[p.key];
+        return (
+          <div key={p.key} className="reveal bg-surface p-8 md:p-10">
+            <Icon className="h-8 w-8 text-gold" />
+            <h3 className="h-display mt-5 text-4xl">{p.name[lang]}</h3>
+            <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{p.body[lang]}</p>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+export function ProcessSteps({ lang }: { lang: Lang }) {
+  return (
+    <ol className="relative grid gap-6 md:grid-cols-3 lg:grid-cols-6">
+      <span aria-hidden className="absolute left-0 right-0 top-[22px] hidden h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent lg:block" />
+      {process.map((p, i) => (
+        <li key={i} className="reveal relative" style={{ transitionDelay: `${i * 50}ms` }}>
+          <span className="relative z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/50 bg-cream font-display text-lg text-teal-deep">{i + 1}</span>
+          <h3 className="mt-4 font-display text-xl font-semibold text-ink">{p.title[lang]}</h3>
+          <p className="mt-1.5 text-[14px] leading-relaxed text-ink-soft">{p.body[lang]}</p>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -78,10 +152,10 @@ export function FaqList({ items, lang }: { items: { q: L; a: L }[]; lang: Lang }
     <div className="divide-y divide-line rounded-[var(--radius-xl2)] border border-line bg-surface">
       {items.map((f) => (
         <details key={f.q.en} className="group px-6 py-5 [&_summary::-webkit-details-marker]:hidden">
-          <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-[17px] font-semibold text-ink">
+          <summary className="flex cursor-pointer list-none items-start justify-between gap-6 font-display text-[21px] font-semibold text-ink">
             {f.q[lang]}
-            <span className="mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-wash text-teal-deep transition group-open:rotate-45">
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M12 5v14M5 12h14" /></svg>
+            <span className="mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-gold/50 text-teal-deep transition group-open:rotate-45">
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 5v14M5 12h14" /></svg>
             </span>
           </summary>
           <p className="mt-3 max-w-3xl leading-relaxed text-ink-soft">{f.a[lang]}</p>
@@ -91,36 +165,67 @@ export function FaqList({ items, lang }: { items: { q: L; a: L }[]; lang: Lang }
   );
 }
 
-export function CtaBand({ lang }: { lang: Lang }) {
+/** The "Discover Premier" video. Placeholder until the client sends the final cut. */
+export function DiscoverVideo({ lang }: { lang: Lang }) {
+  const url = site.discoverVideo;
+  const embed = /youtube\.com|youtu\.be|vimeo\.com/.test(url);
   return (
-    <section className="container-x py-16">
-      <div className="reveal relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#0b3a3b] via-[#082424] to-[#060b0b] px-8 py-12 text-white md:px-14 md:py-16">
-        <svg className="pointer-events-none absolute inset-x-0 bottom-6 h-24 w-full opacity-20" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden>
-          <polyline className="pulse-line" points="0,40 230,40 250,40 262,10 276,55 290,25 300,40 600,40" fill="none" stroke="white" strokeWidth="2" />
-        </svg>
-        <div className="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+    <div id="discover" className="relative scroll-mt-28 overflow-hidden rounded-[1.75rem] border border-gold/30 bg-ink shadow-[0_40px_80px_-40px_rgba(42,36,32,.6)]">
+      <div className="relative aspect-video">
+        {url && embed ? (
+          <iframe src={url} title="Discover Premier" className="absolute inset-0 h-full w-full" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
+        ) : url ? (
+          <video src={url} controls playsInline poster={site.owner.portrait} className="absolute inset-0 h-full w-full object-cover" />
+        ) : (
+          <>
+            <Image src={site.owner.portrait} alt="" fill sizes="(min-width: 1024px) 900px, 100vw" className="object-cover object-top opacity-40 blur-[2px] scale-105" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/20" />
+            <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+              <span className="relative inline-flex h-20 w-20 items-center justify-center rounded-full border border-gold-soft/60 bg-cream/10 text-gold-soft backdrop-blur">
+                <span className="absolute inset-0 animate-ping rounded-full border border-gold-soft/30" />
+                <IconPlay className="ml-1 h-8 w-8" />
+              </span>
+              <p className="mt-6 font-display text-3xl text-cream md:text-4xl">{lang === "es" ? "Descubra Premier" : "Discover Premier"}</p>
+              <p className="mt-2 max-w-md text-sm text-cream/70">
+                {lang === "es" ? "Savanna Gutierrez cuenta su historia, por qué fundó Premier y cómo piensa en productos, alianzas y crecimiento." : "Savanna Gutierrez on her background, why she built Premier, and how she thinks about products, partnerships and growth."}
+              </p>
+              <p className="mt-4 rounded-full border border-cream/20 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-cream/60">{lang === "es" ? "Video próximamente" : "Video coming soon"}</p>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function LinkedInButton({ lang, className = "btn-ghost" }: { lang: Lang; className?: string }) {
+  return (
+    <a href={site.owner.linkedin} target="_blank" rel="noopener" className={className}>
+      <IconLinkedIn className="h-4 w-4 text-[#0a66c2]" /> {ui.cta.linkedin[lang]}
+    </a>
+  );
+}
+
+/** Closing band: Connect With Us + Join Our Team. */
+export function CtaBand({ lang }: { lang: Lang }) {
+  const es = lang === "es";
+  return (
+    <section className="container-x py-20">
+      <div className="reveal relative overflow-hidden rounded-[2rem] border border-gold/30 bg-gradient-to-br from-[#f3e7d6] via-[#f8f1e6] to-surface px-8 py-14 md:px-16 md:py-16">
+        <div className="pointer-events-none absolute -right-16 -top-16 opacity-[.08]"><Mark className="h-80 w-80" /></div>
+        <div className="relative grid gap-10 md:grid-cols-[1.4fr_1fr] md:items-end">
           <div>
-            <h2 className="font-display text-3xl font-medium md:text-4xl">{ui.home.ctaBandTitle[lang]}</h2>
-            <p className="mt-3 text-lg text-white/80">{ui.home.ctaBandLead[lang]}</p>
+            <Eyebrow>{es ? "Lo que sigue" : "What's next"}</Eyebrow>
+            <h2 className="h-display mt-4 text-4xl leading-[1.05] md:text-[54px]">{es ? "Vea lo que Premier hará después." : "See what Premier does next."}</h2>
+            <p className="mt-4 max-w-xl text-lg text-ink-soft">{es ? "Escuche a Savanna, siga su trabajo en LinkedIn o escríbanos directamente." : "Hear from Savanna, follow her work on LinkedIn, or reach the right person directly."}</p>
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <a href={site.phoneHref} className="btn bg-white text-[#073f42] hover:bg-white/90">
-              <IconPhone className="h-5 w-5" /> {site.phoneDisplay}
-            </a>
-            <Link href={href(lang, "/request")} className="btn-primary">{ui.nav.request[lang]}</Link>
+          <div className="flex flex-col gap-3">
+            <Link href={href(lang, "/contact")} className="btn-primary">{ui.nav.contact[lang]}</Link>
+            <Link href={href(lang, "/careers")} className="btn-ghost">{ui.nav.careers[lang]}</Link>
+            <LinkedInButton lang={lang} />
           </div>
         </div>
       </div>
     </section>
-  );
-}
-
-export function SectionTitle({ eyebrow, title, lead, center }: { eyebrow?: string; title: string; lead?: string; center?: boolean }) {
-  return (
-    <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h2 className="h-display mt-3 text-3xl leading-tight md:text-[44px]">{title}</h2>
-      {lead && <p className="mt-4 text-lg leading-relaxed text-ink-soft">{lead}</p>}
-    </div>
   );
 }

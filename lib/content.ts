@@ -1,557 +1,284 @@
-import type { Lang } from "./site";
-
+/**
+ * All public copy, in English and Spanish.
+ * Source: Lucy Mendoza's answers to the website questionnaire (Dec 2026).
+ * Product categories are a showcase by specialty, not a catalog. No pricing, no named clients.
+ */
 export type L = { en: string; es: string };
-export const t = (v: L, lang: Lang) => v[lang];
+const t = (en: string, es: string): L => ({ en, es });
 
 /* ------------------------------------------------------------------ */
-/* Product categories                                                  */
-/* PLACEHOLDER: the catalogue is a starting point built from what the  */
-/* business advertises (incontinence + home medical equipment).        */
-/* Confirm exact products/brands with the client.                      */
+/* Audiences: each one has its own entry point and form preset         */
 /* ------------------------------------------------------------------ */
+export type AudienceKey = "surgeon_practice" | "hospital_asc" | "manufacturer";
+export type Audience = {
+  key: AudienceKey;
+  path: string;
+  name: L;
+  short: L;
+  hero: L;
+  intro: L;
+  needs: { title: L; body: L }[];
+  steps: L[];
+  formTitle: L;
+};
 
-export type Category = {
+export const audiences: Audience[] = [
+  {
+    key: "surgeon_practice",
+    path: "/surgeons-practices",
+    name: t("Surgeons & Practices", "Cirujanos y consultorios"),
+    short: t("When a surgeon says “I want to use this,” we take it from there.", "Cuando un cirujano dice “quiero usar esto”, nosotros nos encargamos."),
+    hero: t("Your product, ready for your case.", "Su producto, listo para su caso."),
+    intro: t(
+      "Many of our conversations start in a physician's office. Tell us what you want to use and where you operate. We confirm availability, gather the documentation, work with the facility's review process and keep your office and OR team informed.",
+      "Muchas de nuestras conversaciones empiezan en el consultorio. Díganos qué quiere usar y dónde opera. Confirmamos disponibilidad, reunimos la documentación, acompañamos el proceso de revisión del hospital y mantenemos informados a su consultorio y a su equipo de quirófano."
+    ),
+    needs: [
+      { title: t("Ask about a product", "Preguntar por un producto"), body: t("Sizes, configurations, literature and whether it is already approved where you operate.", "Tamaños, configuraciones, literatura y si ya está aprobado donde opera.") },
+      { title: t("Support for an upcoming case", "Apoyo para un caso próximo"), body: t("Share the case date. We confirm availability before the case and coordinate coverage.", "Comparta la fecha del caso. Confirmamos disponibilidad antes y coordinamos la cobertura.") },
+      { title: t("Evaluations & in-services", "Evaluaciones e in-services"), body: t("Demos, staff in-services and no-charge evaluations when the manufacturer offers them.", "Demostraciones, in-services para su equipo y evaluaciones sin costo cuando el fabricante las ofrece.") },
+      { title: t("Grow the practice", "Hacer crecer el consultorio"), body: t("Introductions to physicians with shared interests, community engagement and new service ideas.", "Presentaciones con médicos afines, presencia en la comunidad médica e ideas para nuevos servicios.") },
+    ],
+    steps: [
+      t("You tell us the product and the facility.", "Usted nos dice el producto y el hospital."),
+      t("We gather literature and documentation for the facility's review.", "Reunimos literatura y documentación para la revisión del hospital."),
+      t("We confirm availability and sizes before the case.", "Confirmamos disponibilidad y tamaños antes del caso."),
+      t("We follow up with purchasing afterward.", "Damos seguimiento con compras después."),
+    ],
+    formTitle: t("Tell us what you need", "Cuéntenos qué necesita"),
+  },
+  {
+    key: "hospital_asc",
+    path: "/hospitals-surgery-centers",
+    name: t("Hospitals & Surgery Centers", "Hospitales y centros quirúrgicos"),
+    short: t("A distributor that follows through with supply chain, value analysis and the OR.", "Un distribuidor que da seguimiento con compras, comités de evaluación y quirófano."),
+    hero: t("Organized, on time, and easy to work with.", "Organizados, puntuales y fáciles de trabajar."),
+    intro: t(
+      "Supply chain, materials management and value analysis teams work with Premier because we arrive prepared. We bring the documentation a new product request needs, answer questions about cost, inventory and ordering, and stay involved if a request stalls.",
+      "Los equipos de compras, materiales y comités de evaluación trabajan con Premier porque llegamos preparados. Traemos la documentación que requiere una solicitud de producto nuevo, resolvemos dudas de costo, inventario y pedidos, y seguimos presentes si una solicitud se detiene."
+    ),
+    needs: [
+      { title: t("New product requests", "Solicitudes de producto nuevo"), body: t("Complete packets for value analysis or committee review, coordinated with the requesting surgeon.", "Expedientes completos para comité o evaluación de valor, coordinados con el cirujano solicitante.") },
+      { title: t("Availability & case coverage", "Disponibilidad y cobertura de casos"), body: t("Confirmed availability before the case and a rep who keeps the OR team informed.", "Disponibilidad confirmada antes del caso y un representante que mantiene informado al quirófano.") },
+      { title: t("Pricing through the manufacturer", "Precios a través del fabricante"), body: t("We negotiate directly with our manufacturing partners. Quotes follow your contract terms.", "Negociamos directamente con nuestros fabricantes. Las cotizaciones siguen sus términos de contrato.") },
+      { title: t("Staff education", "Capacitación del personal"), body: t("In-services for nursing and OR staff, and resident education events.", "In-services para enfermería y quirófano, y eventos educativos para residentes.") },
+    ],
+    steps: [
+      t("A surgeon requests or champions a product.", "Un cirujano solicita o impulsa un producto."),
+      t("We assemble documentation for supply chain and value analysis.", "Armamos la documentación para compras y el comité."),
+      t("We coordinate pricing with the manufacturer and confirm inventory.", "Coordinamos precio con el fabricante y confirmamos inventario."),
+      t("We support the case and close the loop with purchasing.", "Apoyamos el caso y cerramos el ciclo con compras."),
+    ],
+    formTitle: t("Reach the right person at Premier", "Contacte a la persona indicada en Premier"),
+  },
+  {
+    key: "manufacturer",
+    path: "/manufacturing-partners",
+    name: t("Manufacturing Partners", "Fabricantes aliados"),
+    short: t("Direct relationships with the surgeons and facilities of our region.", "Relaciones directas con los cirujanos y hospitales de nuestra región."),
+    hero: t("Put your portfolio in the right hands.", "Ponga su portafolio en las manos correctas."),
+    intro: t(
+      "Premier works as a regional and master distributor. Our team pairs medical backgrounds with business strategy, marketing and distribution experience, so new products reach the right surgeons, get through facility review and stay in use.",
+      "Premier trabaja como distribuidor regional y master distributor. Nuestro equipo combina formación médica con estrategia de negocio, marketing y distribución, para que los productos nuevos lleguen a los cirujanos indicados, pasen la revisión del hospital y se sigan usando."
+    ),
+    needs: [
+      { title: t("Market introduction", "Introducción al mercado"), body: t("Launch support with demos, in-services and early surgeon engagement.", "Apoyo de lanzamiento con demos, in-services y acercamiento temprano con cirujanos.") },
+      { title: t("Facility access", "Acceso a hospitales"), body: t("Experience with supply chain, value analysis and committee review across hospitals and ASCs.", "Experiencia con compras, evaluación de valor y comités en hospitales y centros quirúrgicos.") },
+      { title: t("Specialty coverage", "Cobertura por especialidad"), body: t("Seven surgical specialties, from OB/GYN and urology to spine and plastic surgery.", "Siete especialidades quirúrgicas, desde ginecología y urología hasta columna y cirugía plástica.") },
+      { title: t("Reporting you can use", "Reportes útiles"), body: t("Clear communication on placements, evaluations and what the field is telling us.", "Comunicación clara sobre colocaciones, evaluaciones y lo que nos dice el mercado.") },
+    ],
+    steps: [
+      t("Introduce your portfolio and target specialties.", "Presente su portafolio y especialidades objetivo."),
+      t("We map surgeons and facilities that fit.", "Identificamos cirujanos y hospitales afines."),
+      t("We arrange demos, in-services and evaluations.", "Organizamos demos, in-services y evaluaciones."),
+      t("We support adoption and report back.", "Acompañamos la adopción y le reportamos."),
+    ],
+    formTitle: t("Start a partnership conversation", "Iniciar una conversación de alianza"),
+  },
+];
+export const audienceByKey = (k: string) => audiences.find((a) => a.key === k);
+
+/* ------------------------------------------------------------------ */
+/* Portfolio categories and specialties                                */
+/* ------------------------------------------------------------------ */
+export type CategoryKey = "amniotic" | "soft_tissue" | "adm" | "spine" | "wound";
+export const portfolio: Record<CategoryKey, { name: L; desc: L }> = {
+  amniotic: { name: t("Amniotic tissue allografts", "Aloinjertos de tejido amniótico"), desc: t("Placental-derived allografts used across a range of surgical procedures.", "Aloinjertos de origen placentario utilizados en diversos procedimientos quirúrgicos.") },
+  soft_tissue: { name: t("Soft-tissue protection", "Protección de tejidos blandos"), desc: t("Products designed to protect and support soft tissue during and after surgery.", "Productos diseñados para proteger y apoyar los tejidos blandos durante y después de la cirugía.") },
+  adm: { name: t("Acellular dermal matrices", "Matrices dérmicas acelulares"), desc: t("Biologic matrices for reconstruction and soft-tissue reinforcement.", "Matrices biológicas para reconstrucción y refuerzo de tejidos blandos.") },
+  spine: { name: t("Spine implants & instrumentation", "Implantes e instrumental de columna"), desc: t("Implant systems and instrumentation for spine procedures.", "Sistemas de implantes e instrumental para procedimientos de columna.") },
+  wound: { name: t("Wound care grafts", "Injertos para manejo de heridas"), desc: t("Grafts for surgical and chronic wound management.", "Injertos para el manejo de heridas quirúrgicas y crónicas.") },
+};
+
+export type Specialty = {
   slug: string;
-  icon: "drop" | "wheelchair" | "shower" | "bed" | "hand";
   name: L;
   short: L;
   intro: L;
-  items: { name: L; note: L }[];
-  forWho: L;
-  faqs: { q: L; a: L }[];
-  keywords: L;
+  categories: CategoryKey[];
+  focus: L[];
 };
 
-export const categories: Category[] = [
+export const specialties: Specialty[] = [
   {
-    slug: "incontinence-supplies",
-    icon: "drop",
-    keywords: {
-      en: "incontinence supplies El Paso, adult briefs, protective underwear, Presto incontinence products, underpads",
-      es: "productos para incontinencia El Paso, pañales para adulto, ropa interior protectora, Presto, protectores de cama",
-    },
-    name: { en: "Incontinence Supplies", es: "Productos para Incontinencia" },
-    short: {
-      en: "Premium briefs, protective underwear, pads and underpads — delivered discreetly.",
-      es: "Pañales premium, ropa interior protectora, toallas y protectores de cama, entregados con discreción.",
-    },
-    intro: {
-      en: "Incontinence care is our specialty. We carry premium absorbent products, including the Presto® line, and help you find the right style, size and absorbency so your loved one stays dry, comfortable and confident. Orders can be set up as a recurring monthly delivery so you never run out.",
-      es: "La incontinencia es nuestra especialidad. Manejamos productos absorbentes premium, incluida la línea Presto®, y le ayudamos a elegir el estilo, la talla y la absorción correctos para que su ser querido se mantenga seco, cómodo y con confianza. Puede programar una entrega mensual para no quedarse sin producto.",
-    },
-    items: [
-      { name: { en: "Adult briefs (tab-style)", es: "Pañales para adulto (con cintas)" }, note: { en: "For moderate to heavy needs and caregiver-assisted changes.", es: "Para necesidades moderadas a altas y cambios con ayuda del cuidador." } },
-      { name: { en: "Protective underwear (pull-ups)", es: "Ropa interior protectora (tipo calzón)" }, note: { en: "Feels like regular underwear for active users.", es: "Se siente como ropa interior normal para personas activas." } },
-      { name: { en: "Bladder pads & liners", es: "Toallas y protectores para vejiga" }, note: { en: "Light protection worn inside your own underwear.", es: "Protección ligera que se usa dentro de su ropa interior." } },
-      { name: { en: "Underpads (chux)", es: "Protectores de cama (chux)" }, note: { en: "Disposable or washable pads for beds and chairs.", es: "Desechables o lavables para camas y sillas." } },
-      { name: { en: "Wipes & skin care", es: "Toallitas y cuidado de la piel" }, note: { en: "Cleansing wipes, washcloths and barrier creams.", es: "Toallitas limpiadoras, paños y cremas protectoras." } },
-      { name: { en: "Booster pads", es: "Refuerzos absorbentes" }, note: { en: "Add capacity to briefs for overnight use.", es: "Aumentan la capacidad del pañal para la noche." } },
-    ],
-    forWho: {
-      en: "Seniors, people living with disabilities, post-surgery recovery, and the family caregivers who support them.",
-      es: "Adultos mayores, personas con discapacidad, recuperación después de cirugía y los familiares que los cuidan.",
-    },
-    faqs: [
-      {
-        q: { en: "How do I know which size to order?", es: "¿Cómo sé qué talla pedir?" },
-        a: { en: "Measure around the widest part of the hips and the waist and use the larger number. Call or message us with the measurement and we'll match it to the right size — we can also send samples when available.", es: "Mida la parte más ancha de la cadera y la cintura y use la medida mayor. Llámenos o escríbanos con la medida y le indicamos la talla correcta; también podemos enviar muestras cuando haya disponibles." },
-      },
-      {
-        q: { en: "Can I set up a monthly delivery?", es: "¿Puedo programar una entrega mensual?" },
-        a: { en: "Yes. Tell us the products and quantities you use each month and we'll schedule recurring deliveries and remind you before each one.", es: "Sí. Díganos qué productos y cantidades usa al mes y programamos entregas recurrentes con un recordatorio antes de cada una." },
-      },
-    ],
+    slug: "obgyn-pelvic",
+    name: t("OB/GYN + Pelvic Surgery", "Ginecología y obstetricia + cirugía pélvica"),
+    short: t("Products for gynecologic, obstetric and pelvic floor procedures.", "Productos para procedimientos ginecológicos, obstétricos y de piso pélvico."),
+    intro: t("We support OB/GYN surgeons and the facilities they operate in with a focused portfolio for gynecologic, obstetric and pelvic reconstruction procedures.", "Apoyamos a cirujanos gineco-obstetras y a sus hospitales con un portafolio enfocado en procedimientos ginecológicos, obstétricos y de reconstrucción pélvica."),
+    categories: ["amniotic", "soft_tissue", "adm"],
+    focus: [t("Cesarean and gynecologic procedures", "Cesáreas y procedimientos ginecológicos"), t("Pelvic floor reconstruction", "Reconstrucción de piso pélvico"), t("Minimally invasive gynecologic surgery", "Cirugía ginecológica de mínima invasión")],
   },
   {
-    slug: "mobility-aids",
-    icon: "wheelchair",
-    keywords: {
-      en: "wheelchairs El Paso, walkers, rollators, transport chair, canes, mobility equipment El Paso TX",
-      es: "sillas de ruedas El Paso, andaderas, caminadoras con asiento, bastones, equipo de movilidad",
-    },
-    name: { en: "Wheelchairs & Mobility", es: "Sillas de Ruedas y Movilidad" },
-    short: {
-      en: "Wheelchairs, transport chairs, rollators, walkers and canes, fitted to the user.",
-      es: "Sillas de ruedas, sillas de transporte, andaderas con asiento y bastones, ajustados a cada persona.",
-    },
-    intro: {
-      en: "The right mobility aid helps people move around home and town more safely and independently. We'll help you compare options by weight capacity, seat width, folding size for the car, and how the equipment will be used day-to-day.",
-      es: "El equipo de movilidad correcto ayuda a moverse en casa y en la ciudad con más seguridad e independencia. Le ayudamos a comparar opciones por capacidad de peso, ancho del asiento, tamaño plegado para el carro y cómo se usará cada día.",
-    },
-    items: [
-      { name: { en: "Standard & lightweight wheelchairs", es: "Sillas de ruedas estándar y ligeras" }, note: { en: "Multiple seat widths and leg-rest options.", es: "Varios anchos de asiento y opciones de reposapiés." } },
-      { name: { en: "Transport chairs", es: "Sillas de transporte" }, note: { en: "Compact chairs pushed by a caregiver — easy to load in a car.", es: "Compactas, las empuja el cuidador; fáciles de subir al carro." } },
-      { name: { en: "Rollators (walkers with seat)", es: "Andaderas con asiento (rollators)" }, note: { en: "Hand brakes, a seat to rest and a storage basket.", es: "Con frenos de mano, asiento para descansar y canasta." } },
-      { name: { en: "Standard & wheeled walkers", es: "Andaderas estándar y con ruedas" }, note: { en: "Folding, adjustable-height frames.", es: "Plegables y de altura ajustable." } },
-      { name: { en: "Canes & crutches", es: "Bastones y muletas" }, note: { en: "Single-point, quad canes and adjustable crutches.", es: "Bastón sencillo, de cuatro puntas y muletas ajustables." } },
-    ],
-    forWho: {
-      en: "Anyone recovering from surgery or an injury, older adults, and people with long-term mobility needs.",
-      es: "Personas en recuperación de cirugía o lesión, adultos mayores y quienes tienen necesidades de movilidad a largo plazo.",
-    },
-    faqs: [
-      {
-        q: { en: "What's the difference between a wheelchair and a transport chair?", es: "¿Cuál es la diferencia entre silla de ruedas y silla de transporte?" },
-        a: { en: "A wheelchair has large rear wheels so the user can propel themselves. A transport chair has small wheels, is lighter, and is pushed by a companion.", es: "La silla de ruedas tiene ruedas traseras grandes para que la persona se impulse sola. La silla de transporte tiene ruedas pequeñas, es más ligera y la empuja un acompañante." },
-      },
-      {
-        q: { en: "Do you deliver and set up the equipment?", es: "¿Entregan y arman el equipo?" },
-        a: { en: "Yes, we deliver locally and show you how to adjust and use the equipment safely.", es: "Sí, entregamos localmente y le mostramos cómo ajustar y usar el equipo de forma segura." },
-      },
-    ],
+    slug: "urology",
+    name: t("Urology", "Urología"),
+    short: t("Support for urologic surgery, from the office to the OR.", "Apoyo para cirugía urológica, del consultorio al quirófano."),
+    intro: t("Urology practices and the facilities they work with count on Premier for product questions, availability before the case and follow-through with purchasing.", "Los urólogos y sus hospitales cuentan con Premier para dudas de producto, disponibilidad antes del caso y seguimiento con compras."),
+    categories: ["amniotic", "soft_tissue", "adm"],
+    focus: [t("Prostate and pelvic procedures", "Procedimientos de próstata y pélvicos"), t("Reconstructive urology", "Urología reconstructiva"), t("Office-based procedures", "Procedimientos en consultorio")],
   },
   {
-    slug: "bathroom-safety",
-    icon: "shower",
-    keywords: {
-      en: "shower chair El Paso, bedside commode, raised toilet seat, grab bars, transfer bench",
-      es: "silla para regadera El Paso, cómodo, asiento elevado para inodoro, barras de apoyo, banco de transferencia",
-    },
-    name: { en: "Bathroom Safety", es: "Seguridad en el Baño" },
-    short: {
-      en: "Shower chairs, transfer benches, commodes, raised toilet seats and grab bars.",
-      es: "Sillas para regadera, bancos de transferencia, cómodos, asientos elevados y barras de apoyo.",
-    },
-    intro: {
-      en: "The bathroom is where many falls at home happen. A few simple pieces of equipment can make bathing and toileting easier for the user and the caregiver. We'll help you choose what fits your bathroom layout.",
-      es: "El baño es donde ocurren muchas caídas en casa. Unos cuantos equipos sencillos pueden hacer que bañarse y usar el inodoro sea más fácil para la persona y su cuidador. Le ayudamos a elegir lo que se adapta a su baño.",
-    },
-    items: [
-      { name: { en: "Shower chairs & stools", es: "Sillas y bancos para regadera" }, note: { en: "With or without back, adjustable height.", es: "Con o sin respaldo, altura ajustable." } },
-      { name: { en: "Tub transfer benches", es: "Bancos de transferencia para tina" }, note: { en: "Slide over the tub wall while seated.", es: "Permiten pasar sobre la tina estando sentado." } },
-      { name: { en: "Bedside commodes (3-in-1)", es: "Cómodos junto a la cama (3 en 1)" }, note: { en: "Use bedside, over the toilet or as a raised seat.", es: "Se usan junto a la cama, sobre el inodoro o como asiento elevado." } },
-      { name: { en: "Raised toilet seats", es: "Asientos elevados para inodoro" }, note: { en: "With or without arms.", es: "Con o sin descansabrazos." } },
-      { name: { en: "Grab bars & hand-held showers", es: "Barras de apoyo y regaderas de mano" }, note: { en: "Ask us about installation options.", es: "Pregúntenos por opciones de instalación." } },
-    ],
-    forWho: {
-      en: "Older adults, people recovering from hip or knee surgery, and families preparing a home for a loved one.",
-      es: "Adultos mayores, personas en recuperación de cirugía de cadera o rodilla y familias que preparan su casa para un ser querido.",
-    },
-    faqs: [
-      {
-        q: { en: "Which shower chair fits my tub?", es: "¿Qué silla para regadera cabe en mi tina?" },
-        a: { en: "Measure the inside width of the tub or shower and the height of the tub wall, then send us the numbers. We'll recommend a chair or transfer bench that fits.", es: "Mida el ancho interior de la tina o regadera y la altura de la pared de la tina y envíenos las medidas. Le recomendamos una silla o banco que quepa." },
-      },
-    ],
+    slug: "colorectal-bariatric",
+    name: t("Colorectal + Bariatric", "Colorrectal + bariátrica"),
+    short: t("Products for colorectal, bariatric and abdominal wall procedures.", "Productos para procedimientos colorrectales, bariátricos y de pared abdominal."),
+    intro: t("For colorectal and bariatric programs, we bring soft-tissue and reconstruction options and coordinate the facility review a new product needs.", "Para programas colorrectales y bariátricos, ofrecemos opciones de tejidos blandos y reconstrucción, y coordinamos la revisión que requiere un producto nuevo."),
+    categories: ["soft_tissue", "adm", "wound"],
+    focus: [t("Abdominal wall reconstruction", "Reconstrucción de pared abdominal"), t("Colorectal procedures", "Procedimientos colorrectales"), t("Bariatric programs", "Programas bariátricos")],
   },
   {
-    slug: "hospital-beds",
-    icon: "bed",
-    keywords: {
-      en: "hospital bed for home El Paso, semi-electric hospital bed, patient lift, pressure mattress, overbed table",
-      es: "cama de hospital para casa El Paso, cama semi eléctrica, grúa para paciente, colchón de presión, mesa para cama",
-    },
-    name: { en: "Hospital Beds & Bedroom", es: "Camas de Hospital y Recámara" },
-    short: {
-      en: "Home hospital beds, mattresses, rails, overbed tables and patient lifts.",
-      es: "Camas de hospital para casa, colchones, barandales, mesas para cama y grúas para paciente.",
-    },
-    intro: {
-      en: "Caring for someone at home is easier with the right bed setup. We offer semi-electric and full-electric home hospital beds plus the accessories that go with them, and we deliver and assemble them in the room you choose.",
-      es: "Cuidar a alguien en casa es más fácil con la cama adecuada. Ofrecemos camas de hospital semi eléctricas y eléctricas para el hogar, con sus accesorios, y las entregamos y armamos en el cuarto que usted elija.",
-    },
-    items: [
-      { name: { en: "Semi-electric & full-electric beds", es: "Camas semi eléctricas y eléctricas" }, note: { en: "Adjustable head, feet and height.", es: "Cabecera, pies y altura ajustables." } },
-      { name: { en: "Mattresses & overlays", es: "Colchones y sobrecolchones" }, note: { en: "Foam and alternating-pressure options.", es: "Opciones de espuma y de presión alterna." } },
-      { name: { en: "Bed rails & assist handles", es: "Barandales y asas de apoyo" }, note: { en: "Half and full-length options.", es: "Opciones de medio y largo completo." } },
-      { name: { en: "Overbed tables", es: "Mesas para cama" }, note: { en: "Height-adjustable tables for meals and reading.", es: "Mesas de altura ajustable para comer y leer." } },
-      { name: { en: "Patient lifts & slings", es: "Grúas para paciente y arneses" }, note: { en: "Help caregivers with safe transfers.", es: "Ayudan al cuidador con traslados seguros." } },
-    ],
-    forWho: {
-      en: "Families caring for a loved one at home, hospice and home-health patients, and people coming home from the hospital.",
-      es: "Familias que cuidan a un ser querido en casa, pacientes de hospicio y salud en el hogar, y personas que salen del hospital.",
-    },
-    faqs: [
-      {
-        q: { en: "How fast can you deliver a hospital bed?", es: "¿Qué tan rápido entregan una cama de hospital?" },
-        a: { en: "In many cases we can deliver within a few business days, depending on stock and paperwork. Send a request and we'll confirm a delivery window.", es: "En muchos casos podemos entregar en pocos días hábiles, según inventario y papeleo. Envíe su solicitud y le confirmamos el horario de entrega." },
-      },
-    ],
+    slug: "hand-upper-extremity",
+    name: t("Hand + Upper Extremity", "Mano + extremidad superior"),
+    short: t("Options for tendon, nerve and soft-tissue procedures of the hand and arm.", "Opciones para procedimientos de tendón, nervio y tejido blando de mano y brazo."),
+    intro: t("Hand and upper extremity surgeons work with Premier for soft-tissue products, case coverage and in-services for their OR teams.", "Los cirujanos de mano y extremidad superior trabajan con Premier para productos de tejido blando, cobertura de casos e in-services para su equipo."),
+    categories: ["amniotic", "soft_tissue", "wound"],
+    focus: [t("Tendon and nerve procedures", "Procedimientos de tendón y nervio"), t("Soft-tissue repair", "Reparación de tejidos blandos"), t("Trauma and reconstruction", "Trauma y reconstrucción")],
   },
   {
-    slug: "daily-living",
-    icon: "hand",
-    keywords: {
-      en: "daily living aids El Paso, reachers, dressing aids, home medical supplies El Paso",
-      es: "ayudas para la vida diaria El Paso, pinzas alcanzadoras, ayudas para vestirse, suministros médicos",
-    },
-    name: { en: "Daily Living Aids", es: "Ayudas para la Vida Diaria" },
-    short: {
-      en: "Reachers, dressing aids, cushions and everyday supplies for independence at home.",
-      es: "Pinzas alcanzadoras, ayudas para vestirse, cojines y suministros para la independencia en casa.",
-    },
-    intro: {
-      en: "Small tools can make a big difference in everyday independence. Ask us about aids for reaching, dressing, sitting comfortably and staying organized at home.",
-      es: "Las herramientas pequeñas pueden hacer una gran diferencia en la independencia diaria. Pregúntenos por ayudas para alcanzar, vestirse, sentarse cómodamente y organizarse en casa.",
-    },
-    items: [
-      { name: { en: "Reachers & grabbers", es: "Pinzas alcanzadoras" }, note: { en: "Pick things up without bending.", es: "Recoja objetos sin agacharse." } },
-      { name: { en: "Dressing aids", es: "Ayudas para vestirse" }, note: { en: "Sock aids, long shoehorns, button hooks.", es: "Ponedor de calcetines, calzador largo, abotonador." } },
-      { name: { en: "Seat & wheelchair cushions", es: "Cojines para asiento y silla de ruedas" }, note: { en: "Foam and gel options.", es: "Opciones de espuma y gel." } },
-      { name: { en: "Gloves & disposable supplies", es: "Guantes y desechables" }, note: { en: "Exam gloves and caregiver supplies.", es: "Guantes de examen y suministros para el cuidador." } },
-    ],
-    forWho: {
-      en: "Anyone who wants to keep doing everyday tasks independently, and the caregivers who help them.",
-      es: "Cualquier persona que quiera seguir haciendo sus tareas diarias de forma independiente, y quienes le ayudan.",
-    },
-    faqs: [],
+    slug: "foot-lower-extremity",
+    name: t("Foot + Lower Extremity", "Pie + extremidad inferior"),
+    short: t("Grafts and soft-tissue options for foot, ankle and lower extremity care.", "Injertos y opciones de tejido blando para pie, tobillo y extremidad inferior."),
+    intro: t("Podiatric and orthopedic surgeons rely on Premier for wound care grafts, soft-tissue options and clear answers about ordering and availability.", "Podólogos y ortopedistas confían en Premier para injertos de heridas, opciones de tejido blando y respuestas claras sobre pedidos y disponibilidad."),
+    categories: ["wound", "amniotic", "adm"],
+    focus: [t("Foot and ankle reconstruction", "Reconstrucción de pie y tobillo"), t("Surgical wound management", "Manejo de heridas quirúrgicas"), t("Limb salvage programs", "Programas de salvamento de extremidades")],
   },
+  {
+    slug: "spine-neural",
+    name: t("Spine + Neural", "Columna + neural"),
+    short: t("Spine implants, instrumentation and soft-tissue protection.", "Implantes de columna, instrumental y protección de tejidos blandos."),
+    intro: t("Our spine portfolio combines implants and instrumentation with soft-tissue protection, supported by case coverage and direct access to manufacturers.", "Nuestro portafolio de columna combina implantes e instrumental con protección de tejidos blandos, respaldado por cobertura de casos y acceso directo a fabricantes."),
+    categories: ["spine", "soft_tissue", "amniotic"],
+    focus: [t("Spinal fusion and instrumentation", "Fusión e instrumentación de columna"), t("Neural and dural protection", "Protección neural y dural"), t("Revision procedures", "Procedimientos de revisión")],
+  },
+  {
+    slug: "plastic-reconstructive",
+    name: t("Plastic + Reconstructive", "Plástica + reconstructiva"),
+    short: t("Dermal matrices and grafts for reconstructive procedures.", "Matrices dérmicas e injertos para procedimientos reconstructivos."),
+    intro: t("Plastic and reconstructive surgeons work with Premier for acellular dermal matrices, grafts and the coordination a new product request needs.", "Los cirujanos plásticos y reconstructivos trabajan con Premier para matrices dérmicas acelulares, injertos y la coordinación que requiere un producto nuevo."),
+    categories: ["adm", "wound", "soft_tissue"],
+    focus: [t("Breast reconstruction", "Reconstrucción mamaria"), t("Complex wound reconstruction", "Reconstrucción de heridas complejas"), t("Aesthetic and revision procedures", "Procedimientos estéticos y de revisión")],
+  },
+];
+export const specialtyBySlug = (s: string) => specialties.find((x) => x.slug === s);
+
+/* ------------------------------------------------------------------ */
+/* Products | Partnerships | Performance                               */
+/* ------------------------------------------------------------------ */
+export const pillars = [
+  { key: "products", name: t("Products", "Productos"), body: t("A selective portfolio by specialty, with direct access to the manufacturers behind it: pricing negotiated at the source, demos, in-services, evaluations and an early look at what's new.", "Un portafolio selecto por especialidad, con acceso directo a los fabricantes: precios negociados en origen, demos, in-services, evaluaciones y acceso temprano a lo nuevo.") },
+  { key: "partnerships", name: t("Partnerships", "Alianzas"), body: t("We learn what each team wants to build. That can mean a marketing initiative, introductions to physicians with shared interests, or a new service line.", "Conocemos lo que cada equipo quiere construir. Puede ser una iniciativa de marketing, presentaciones con médicos afines o una nueva línea de servicio.") },
+  { key: "performance", name: t("Performance", "Resultados"), body: t("Availability confirmed before the case, the OR team kept informed, purchasing followed up afterward. If a request stalls, we stay with it.", "Disponibilidad confirmada antes del caso, el quirófano informado, seguimiento con compras después. Si una solicitud se detiene, seguimos con ella.") },
+] as const;
+
+/** What happens after a surgeon says "I want to use this." */
+export const process = [
+  { title: t("“I want to use this.”", "“Quiero usar esto.”"), body: t("A surgeon requests a product for a case or champions it for broader use.", "Un cirujano pide un producto para un caso o lo impulsa para uso más amplio.") },
+  { title: t("Documentation", "Documentación"), body: t("We gather literature and everything the facility's review needs.", "Reunimos la literatura y todo lo que necesita la revisión del hospital.") },
+  { title: t("Facility review", "Revisión del hospital"), body: t("We work with supply chain, value analysis or the practice's buyer.", "Trabajamos con compras, el comité de evaluación o el comprador del consultorio.") },
+  { title: t("Cost, inventory, ordering", "Costo, inventario, pedido"), body: t("Pricing goes through the manufacturer and your contract terms.", "El precio pasa por el fabricante y sus términos de contrato.") },
+  { title: t("Case day", "Día del caso"), body: t("Availability confirmed, the office and OR team informed.", "Disponibilidad confirmada, consultorio y quirófano informados.") },
+  { title: t("Follow-through", "Seguimiento"), body: t("We follow up with purchasing and stay involved if anything stalls.", "Damos seguimiento con compras y seguimos presentes si algo se detiene.") },
+];
+
+/** Anonymized examples (no physician or facility names at launch). */
+export const examples = [
+  { kicker: t("Product introduction", "Introducción de producto"), title: t("From a surgeon's request to an approved product", "De la petición de un cirujano a un producto aprobado"), need: t("A surgeon wanted to use a new soft-tissue product at a hospital where it wasn't on contract.", "Un cirujano quería usar un producto de tejido blando nuevo en un hospital donde no estaba en contrato."), did: t("Premier assembled the literature and documentation, coordinated the new product request with value analysis and confirmed availability for the first case.", "Premier reunió la literatura y documentación, coordinó la solicitud con el comité de evaluación y confirmó disponibilidad para el primer caso.") },
+  { kicker: t("Staff in-service", "In-service para el personal"), title: t("An OR team ready on day one", "Un quirófano listo desde el primer día"), need: t("A surgery center adding a new procedure needed its nursing and OR staff comfortable with the products.", "Un centro quirúrgico que agregaba un procedimiento necesitaba que enfermería y quirófano conocieran los productos."), did: t("Premier arranged a manufacturer-led in-service, shared reference materials and covered the first cases.", "Premier organizó un in-service con el fabricante, compartió materiales de referencia y cubrió los primeros casos.") },
+  { kicker: t("Resident education", "Educación para residentes"), title: t("Hands-on learning for the next generation", "Aprendizaje práctico para la siguiente generación"), need: t("A residency program wanted practical exposure to current surgical products.", "Un programa de residencia buscaba exposición práctica a productos quirúrgicos actuales."), did: t("Premier coordinated an education event with manufacturing partners, products and specialists.", "Premier coordinó un evento educativo con fabricantes aliados, productos y especialistas.") },
 ];
 
 /* ------------------------------------------------------------------ */
-/* Service areas — local landing pages for SEO                         */
-/* PLACEHOLDER: confirm the delivery radius with the client.           */
+/* FAQ: the questions buyers ask most often                            */
 /* ------------------------------------------------------------------ */
-
-export type Area = { slug: string; name: string; state: string; zips: string[]; blurb: L };
-
-export const areas: Area[] = [
-  {
-    slug: "el-paso",
-    name: "El Paso",
-    state: "TX",
-    zips: ["79901", "79902", "79903", "79904", "79905", "79907", "79912", "79915", "79924", "79925", "79930", "79932", "79934", "79935", "79936", "79938"],
-    blurb: {
-      en: "Our office is on Goodyear Dr in East El Paso, so we can reach the Eastside, Northeast, Westside, Central, the Lower Valley and Mission Valley quickly. Families across the city call us for incontinence products delivered to the door and for home medical equipment set up the same week.",
-      es: "Nuestra oficina está en Goodyear Dr, en el Este de El Paso, así que llegamos rápido al Eastside, Noreste, Westside, Centro, Lower Valley y Mission Valley. Familias de toda la ciudad nos llaman para recibir productos para incontinencia en su puerta y equipo médico instalado en la misma semana.",
-    },
-  },
-  {
-    slug: "horizon-city",
-    name: "Horizon City",
-    state: "TX",
-    zips: ["79928"],
-    blurb: {
-      en: "Horizon City is just minutes from our East El Paso office. We deliver incontinence supplies on a monthly schedule and bring mobility and bathroom-safety equipment right to your home.",
-      es: "Horizon City está a minutos de nuestra oficina en el Este de El Paso. Entregamos productos para incontinencia cada mes y llevamos equipo de movilidad y seguridad para el baño directamente a su casa.",
-    },
-  },
-  {
-    slug: "socorro",
-    name: "Socorro",
-    state: "TX",
-    zips: ["79927"],
-    blurb: {
-      en: "Socorro families can order by phone, text or online and get supplies delivered without a trip into the city. We speak Spanish and English.",
-      es: "Las familias de Socorro pueden pedir por teléfono, mensaje o en línea y recibir sus productos sin tener que ir a la ciudad. Hablamos español e inglés.",
-    },
-  },
-  {
-    slug: "san-elizario",
-    name: "San Elizario",
-    state: "TX",
-    zips: ["79849"],
-    blurb: {
-      en: "We serve San Elizario and the Mission Valley with home delivery of incontinence products, wheelchairs, walkers and home hospital beds.",
-      es: "Atendemos San Elizario y el Mission Valley con entrega a domicilio de productos para incontinencia, sillas de ruedas, andaderas y camas de hospital.",
-    },
-  },
-  {
-    slug: "canutillo",
-    name: "Canutillo",
-    state: "TX",
-    zips: ["79835"],
-    blurb: {
-      en: "From the Westside to Canutillo, we bring home medical equipment and supplies to your door and help you set everything up.",
-      es: "Del Westside a Canutillo, llevamos equipo médico y suministros hasta su puerta y le ayudamos a instalar todo.",
-    },
-  },
-  {
-    slug: "sunland-park",
-    name: "Sunland Park",
-    state: "NM",
-    zips: ["88063"],
-    blurb: {
-      en: "Sunland Park and Santa Teresa are part of our neighborhood. Ask us about delivery to your address in New Mexico.",
-      es: "Sunland Park y Santa Teresa son parte de nuestra comunidad. Pregúntenos por la entrega a su domicilio en Nuevo México.",
-    },
-  },
+export const faqs: { q: L; a: L }[] = [
+  { q: t("Is this product available, and is it already approved at my facility?", "¿Este producto está disponible y ya está aprobado en mi hospital?"), a: t("Tell us the product and where you operate. We check availability and whether it is already on contract or approved there. If it isn't, we can help with a new product request.", "Díganos el producto y dónde opera. Revisamos disponibilidad y si ya está en contrato o aprobado ahí. Si no lo está, le ayudamos con una solicitud de producto nuevo.") },
+  { q: t("What sizes and configurations are available?", "¿Qué tamaños y configuraciones hay?"), a: t("It depends on the product and manufacturer. Send an inquiry with the product or category and we'll share sizes, configurations and literature.", "Depende del producto y del fabricante. Envíe una consulta con el producto o la categoría y le compartimos tamaños, configuraciones y literatura.") },
+  { q: t("How do we order, and can you confirm availability for an upcoming case?", "¿Cómo hacemos el pedido y pueden confirmar disponibilidad para un caso próximo?"), a: t("Existing customers can contact their Premier rep directly. For a new request, use the form and include the case date. We confirm availability before the case and keep the office and OR team informed.", "Los clientes actuales pueden contactar directamente a su representante. Para una solicitud nueva, use el formulario e incluya la fecha del caso. Confirmamos disponibilidad antes y mantenemos informados al consultorio y al quirófano.") },
+  { q: t("Can Premier help with a new product request or evaluation?", "¿Premier puede ayudar con una solicitud de producto nuevo o una evaluación?"), a: t("Yes. We gather documentation, coordinate with the facility through value analysis or committee review, and explore no-charge evaluations when the manufacturer offers them.", "Sí. Reunimos la documentación, coordinamos con el hospital durante el comité o la evaluación de valor, y exploramos evaluaciones sin costo cuando el fabricante las ofrece.") },
+  { q: t("Can you provide product literature, arrange an in-service, or coordinate case coverage?", "¿Pueden enviar literatura, organizar un in-service o coordinar cobertura de casos?"), a: t("Yes, all three. Tell us what you need in the form and the right person on our team will follow up.", "Sí, las tres cosas. Indíquelo en el formulario y la persona indicada de nuestro equipo le dará seguimiento.") },
+  { q: t("Why don't you list prices?", "¿Por qué no publican precios?"), a: t("Pricing is set by the manufacturer and negotiated with each facility. The product, purchasing arrangement and contract terms determine the quote.", "El precio lo fija el fabricante y se negocia con cada hospital. El producto, el acuerdo de compra y los términos de contrato determinan la cotización.") },
+  { q: t("Where do you work?", "¿Dónde trabajan?"), a: t("Premier MedSource is based in El Paso and San Antonio, Texas, and works with hospitals, surgery centers and practices across the region.", "Premier MedSource tiene base en El Paso y San Antonio, Texas, y trabaja con hospitales, centros quirúrgicos y consultorios de la región.") },
+  { q: t("I'm a manufacturer. How do we start working together?", "Soy fabricante. ¿Cómo empezamos a trabajar juntos?"), a: t("Use the partnership form with your portfolio and target specialties. We'll set up a conversation.", "Use el formulario de alianzas con su portafolio y especialidades de interés. Agendaremos una conversación.") },
 ];
 
 /* ------------------------------------------------------------------ */
-/* FAQ                                                                 */
+/* About: Savanna                                                       */
 /* ------------------------------------------------------------------ */
-
-export const faqs: { q: L; a: L; group: "ordering" | "insurance" | "delivery" | "products" }[] = [
-  {
-    group: "ordering",
-    q: { en: "How do I place an order?", es: "¿Cómo hago un pedido?" },
-    a: { en: "Call us at (915) 594-3333, send a text, or fill out the request form on this site. A team member will confirm the products, quantities and delivery details with you.", es: "Llámenos al (915) 594-3333, envíenos un mensaje o llene el formulario de solicitud en este sitio. Alguien del equipo confirmará con usted los productos, cantidades y detalles de entrega." },
-  },
-  {
-    group: "ordering",
-    q: { en: "Do you speak Spanish?", es: "¿Hablan español?" },
-    a: { en: "Sí. Our team serves families in Spanish and English.", es: "Sí. Nuestro equipo atiende a las familias en español e inglés." },
-  },
-  {
-    group: "ordering",
-    q: { en: "Can a family member or caregiver order for someone else?", es: "¿Un familiar o cuidador puede pedir por otra persona?" },
-    a: { en: "Yes. Many of our orders are placed by sons, daughters, spouses and caregivers. Some insurance-billed orders need the patient's authorization; we'll explain exactly what's needed.", es: "Sí. Muchos de nuestros pedidos los hacen hijos, hijas, esposos y cuidadores. Algunos pedidos que se cobran al seguro requieren la autorización del paciente; le explicamos exactamente qué se necesita." },
-  },
-  {
-    group: "insurance",
-    q: { en: "Do you accept insurance?", es: "¿Aceptan seguro médico?" },
-    a: { en: "Coverage depends on your plan and the product. Send us your plan name with your request and we'll tell you what can be billed and what your private-pay options are before anything is ordered.", es: "La cobertura depende de su plan y del producto. Envíenos el nombre de su plan con su solicitud y le diremos qué se puede cobrar al seguro y cuáles son las opciones de pago particular antes de hacer el pedido." },
-  },
-  {
-    group: "insurance",
-    q: { en: "Do I need a prescription?", es: "¿Necesito receta médica?" },
-    a: { en: "You don't need a prescription to buy most products with private pay. Insurance plans usually require a prescription and supporting documents from your doctor — we can coordinate with your doctor's office for you.", es: "No necesita receta para comprar la mayoría de los productos con pago particular. Los seguros normalmente piden receta y documentos de su médico; nosotros podemos coordinar con el consultorio por usted." },
-  },
-  {
-    group: "insurance",
-    q: { en: "Can I pay out of pocket?", es: "¿Puedo pagar sin seguro?" },
-    a: { en: "Yes. Private pay is available for all products. Ask us for a quote.", es: "Sí. Todos los productos están disponibles con pago particular. Pídanos una cotización." },
-  },
-  {
-    group: "delivery",
-    q: { en: "Do you deliver?", es: "¿Hacen entregas a domicilio?" },
-    a: { en: "Yes. We deliver across El Paso and nearby communities including Horizon City, Socorro, San Elizario, Canutillo and Sunland Park. Large equipment is delivered and set up in your home.", es: "Sí. Entregamos en todo El Paso y comunidades cercanas como Horizon City, Socorro, San Elizario, Canutillo y Sunland Park. El equipo grande se entrega e instala en su casa." },
-  },
-  {
-    group: "delivery",
-    q: { en: "Is delivery discreet?", es: "¿La entrega es discreta?" },
-    a: { en: "Yes. Incontinence products are delivered in plain packaging.", es: "Sí. Los productos para incontinencia se entregan en empaque discreto." },
-  },
-  {
-    group: "delivery",
-    q: { en: "Can I get a recurring monthly delivery?", es: "¿Puedo recibir entregas cada mes?" },
-    a: { en: "Yes. We set up a monthly schedule for incontinence and personal care supplies and contact you before each delivery to confirm quantities.", es: "Sí. Programamos entregas mensuales de productos para incontinencia y cuidado personal y le contactamos antes de cada entrega para confirmar cantidades." },
-  },
-  {
-    group: "products",
-    q: { en: "What brands do you carry?", es: "¿Qué marcas manejan?" },
-    a: { en: "We carry premium incontinence products including the Presto® line, plus trusted brands of wheelchairs, walkers, beds and bathroom safety equipment. If you need a specific brand, ask us.", es: "Manejamos productos premium para incontinencia, incluida la línea Presto®, además de marcas confiables de sillas de ruedas, andaderas, camas y equipo para el baño. Si necesita una marca específica, pregúntenos." },
-  },
-  {
-    group: "products",
-    q: { en: "Can you help me choose the right product?", es: "¿Me pueden ayudar a elegir el producto correcto?" },
-    a: { en: "Absolutely — that's what we're here for. Tell us about the person's needs, size and routine and we'll recommend options. For medical questions, always check with the person's doctor.", es: "Claro, para eso estamos. Cuéntenos sobre las necesidades, la talla y la rutina de la persona y le recomendamos opciones. Para preguntas médicas, consulte siempre con su doctor." },
-  },
-  {
-    group: "products",
-    q: { en: "Do you work with doctors, hospitals and case managers?", es: "¿Trabajan con doctores, hospitales y coordinadores de casos?" },
-    a: { en: "Yes. Providers can send referrals through our referral page and we'll keep them updated on the order status.", es: "Sí. Los proveedores pueden enviar referencias desde nuestra página de referencias y les mantenemos informados del estado del pedido." },
-  },
-];
-
-export const faqGroups: Record<(typeof faqs)[number]["group"], L> = {
-  ordering: { en: "Ordering", es: "Pedidos" },
-  insurance: { en: "Insurance & payment", es: "Seguro y pago" },
-  delivery: { en: "Delivery", es: "Entregas" },
-  products: { en: "Products", es: "Productos" },
+export const about = {
+  eyebrow: t("Founder & CEO", "Fundadora y CEO"),
+  title: t("Savanna Gutierrez", "Savanna Gutierrez"),
+  lead: t(
+    "Savanna built Premier MedSource on a simple idea: surgeons and facilities deserve a distributor who knows the hardware, knows the manufacturers and stays with the work until it's done.",
+    "Savanna fundó Premier MedSource con una idea simple: cirujanos y hospitales merecen un distribuidor que conozca el producto, conozca a los fabricantes y se quede con el trabajo hasta terminarlo."
+  ),
+  story: [
+    t("Her career began in manufacturing, where she learned how surgical products are designed, made and brought to market. That background gave her a working knowledge of surgical hardware that most distributors never get.", "Su carrera empezó en manufactura, donde aprendió cómo se diseñan, fabrican y lanzan los productos quirúrgicos. Esa experiencia le dio un conocimiento práctico del instrumental quirúrgico que pocos distribuidores tienen."),
+    t("As a master distributor, she built relationships on both sides of the table: with the manufacturers who make the products and with the surgeons, supply chain teams and administrators who use and buy them.", "Como master distributor, construyó relaciones en ambos lados de la mesa: con los fabricantes que hacen los productos y con los cirujanos, equipos de compras y administradores que los usan y compran."),
+    t("Premier brings those relationships together with a team that has medical backgrounds and experience in business strategy, marketing and distribution, with the structure of an established regional distributor and the attention of a boutique firm.", "Premier une esas relaciones con un equipo de formación médica y experiencia en estrategia, marketing y distribución, con la estructura de un distribuidor regional establecido y la atención de una firma boutique."),
+  ],
+  quote: t("When a surgeon says “I want to use this,” that's where our work starts, not where it ends.", "Cuando un cirujano dice “quiero usar esto”, ahí empieza nuestro trabajo, no ahí termina."),
+  pending: t("Copy draft based on the client brief. Final bio and portraits from the founder session are pending approval.", "Texto preliminar basado en el brief. La biografía final y los retratos de la sesión con la fundadora están pendientes de aprobación."),
 };
 
 /* ------------------------------------------------------------------ */
-/* Guides — evergreen articles for search                              */
-/* General information only; not medical advice.                       */
+/* Careers                                                              */
 /* ------------------------------------------------------------------ */
-
-export type Guide = {
-  slug: string;
-  title: L;
-  description: L;
-  minutes: number;
-  sections: { h: L; p: L[] }[];
+export const careers = {
+  title: t("Join our team", "Únase a nuestro equipo"),
+  lead: t("We're looking for reps who want to grow with Premier: people who earn trust in the OR, follow through with purchasing and care about the surgeons and facilities they serve.", "Buscamos representantes que quieran crecer con Premier: personas que se ganan la confianza en el quirófano, dan seguimiento con compras y se preocupan por los cirujanos y hospitales que atienden."),
+  why: [
+    { title: t("Direct manufacturer access", "Acceso directo a fabricantes"), body: t("Represent products you can learn deeply, with partners who support you in the field.", "Represente productos que puede conocer a fondo, con fabricantes que lo respaldan en campo.") },
+    { title: t("A team with range", "Un equipo completo"), body: t("Work alongside people with medical, strategy, marketing and distribution backgrounds.", "Trabaje con personas de formación médica, estrategia, marketing y distribución.") },
+    { title: t("Room to build", "Espacio para crecer"), body: t("A growing regional distributor across El Paso and San Antonio, with new specialties and territories ahead.", "Un distribuidor regional en crecimiento en El Paso y San Antonio, con nuevas especialidades y territorios por delante.") },
+  ],
+  roles: [t("Surgical sales representative", "Representante de ventas quirúrgicas"), t("Associate sales representative", "Representante asociado"), t("Clinical / case coverage specialist", "Especialista clínico / cobertura de casos")],
 };
 
-export const guides: Guide[] = [
-  {
-    slug: "choosing-adult-incontinence-products",
-    minutes: 5,
-    title: { en: "How to choose adult incontinence products: briefs, underwear or pads?", es: "Cómo elegir productos para incontinencia: ¿pañal, ropa interior o toalla?" },
-    description: {
-      en: "A plain-language guide for families and caregivers on choosing the right style, absorbency and size of incontinence product.",
-      es: "Guía sencilla para familias y cuidadores sobre cómo elegir el estilo, la absorción y la talla del producto para incontinencia.",
-    },
-    sections: [
-      {
-        h: { en: "Start with the person's routine", es: "Empiece por la rutina de la persona" },
-        p: [
-          { en: "Is the person mostly active and able to use the bathroom with some help, or do they spend most of the day in a bed or chair? Active users usually prefer protective underwear that pulls on like regular underwear. People who need help changing often do better with tab-style briefs, which can be changed while lying down.", es: "¿La persona es activa y puede ir al baño con algo de ayuda, o pasa la mayor parte del día en cama o en silla? Las personas activas suelen preferir ropa interior protectora que se pone como ropa interior normal. Quienes necesitan ayuda para cambiarse suelen estar mejor con pañales de cintas, que se cambian acostados." },
-        ],
-      },
-      {
-        h: { en: "Match the absorbency to the need", es: "Elija la absorción según la necesidad" },
-        p: [
-          { en: "Light leaks can often be handled with pads or liners worn inside regular underwear. Moderate to heavy needs call for briefs or protective underwear rated for higher absorbency. For overnight, many families add a booster pad and an underpad on the bed.", es: "Las fugas ligeras muchas veces se manejan con toallas o protectores dentro de la ropa interior. Las necesidades moderadas a altas requieren pañales o ropa interior de mayor absorción. Para la noche, muchas familias agregan un refuerzo absorbente y un protector de cama." },
-        ],
-      },
-      {
-        h: { en: "Get the size right", es: "Acierte con la talla" },
-        p: [
-          { en: "Most leaks come from the wrong size, not the wrong product. Measure the waist and the widest part of the hips, and use the larger number with the brand's size chart. A product that's too big leaves gaps; one that's too small can be uncomfortable.", es: "La mayoría de las fugas se deben a una talla incorrecta, no al producto. Mida la cintura y la parte más ancha de la cadera y use la medida mayor con la tabla de tallas de la marca. Un producto muy grande deja huecos; uno muy chico puede ser incómodo." },
-        ],
-      },
-      {
-        h: { en: "Protect the skin", es: "Proteja la piel" },
-        p: [
-          { en: "Change products promptly, cleanse gently with no-rinse wipes or washcloths, and ask the person's doctor or nurse about barrier creams. If you notice redness or skin breakdown, contact their healthcare provider.", es: "Cambie el producto a tiempo, limpie suavemente con toallitas o paños y pregunte al doctor o enfermera sobre cremas protectoras. Si nota enrojecimiento o lesiones en la piel, comuníquese con su proveedor de salud." },
-        ],
-      },
-      {
-        h: { en: "We can help", es: "Le podemos ayudar" },
-        p: [
-          { en: "Call (915) 594-3333 or send a request and tell us about the person's routine and size. We'll recommend options and can set up a monthly delivery.", es: "Llame al (915) 594-3333 o envíe una solicitud y cuéntenos la rutina y la talla de la persona. Le recomendamos opciones y podemos programar entregas mensuales." },
-        ],
-      },
-    ],
-  },
-  {
-    slug: "home-safety-checklist",
-    minutes: 4,
-    title: { en: "Home safety checklist for older adults and caregivers", es: "Lista de seguridad en casa para adultos mayores y cuidadores" },
-    description: {
-      en: "Room-by-room ideas to make a home safer for an older adult or someone returning from the hospital.",
-      es: "Ideas cuarto por cuarto para que la casa sea más segura para un adulto mayor o alguien que regresa del hospital.",
-    },
-    sections: [
-      {
-        h: { en: "Bathroom", es: "Baño" },
-        p: [
-          { en: "Consider a shower chair or transfer bench, a hand-held shower, a raised toilet seat or 3-in-1 commode, non-slip mats, and grab bars installed into the wall studs (towel racks are not grab bars).", es: "Considere una silla para regadera o banco de transferencia, regadera de mano, asiento elevado o cómodo 3 en 1, tapetes antiderrapantes y barras de apoyo fijadas a la pared (los toalleros no son barras de apoyo)." },
-        ],
-      },
-      {
-        h: { en: "Bedroom", es: "Recámara" },
-        p: [
-          { en: "Keep a clear path from bed to bathroom, add night lights, and keep a phone within reach of the bed. For someone who spends a lot of time in bed, an adjustable home hospital bed makes care easier and safer for the caregiver.", es: "Deje un camino despejado de la cama al baño, ponga luces de noche y tenga un teléfono al alcance de la cama. Para alguien que pasa mucho tiempo en cama, una cama de hospital ajustable facilita y hace más seguro el cuidado." },
-        ],
-      },
-      {
-        h: { en: "Living areas", es: "Áreas comunes" },
-        p: [
-          { en: "Remove loose rugs and cords, make sure chairs are a comfortable height to stand up from, and keep frequently used items between waist and shoulder height. A reacher helps avoid bending and climbing.", es: "Quite tapetes sueltos y cables, asegúrese de que las sillas tengan una altura cómoda para levantarse y mantenga los objetos de uso frecuente entre la cintura y los hombros. Una pinza alcanzadora ayuda a no agacharse ni subirse a nada." },
-        ],
-      },
-      {
-        h: { en: "Getting around", es: "Para moverse" },
-        p: [
-          { en: "Ask the person's doctor or therapist which mobility aid fits them best — a cane, walker, rollator or wheelchair — and have it adjusted to the right height.", es: "Pregunte al doctor o terapeuta qué equipo de movilidad le conviene más (bastón, andadera, andadera con asiento o silla de ruedas) y ajústelo a la altura correcta." },
-        ],
-      },
-    ],
-  },
-  {
-    slug: "insurance-and-home-medical-equipment",
-    minutes: 4,
-    title: { en: "How insurance works for home medical equipment and supplies", es: "Cómo funciona el seguro para equipo médico y suministros en casa" },
-    description: {
-      en: "What to expect when you want your plan to help pay for incontinence supplies or medical equipment, and what we need from you.",
-      es: "Qué esperar cuando quiere que su seguro ayude a pagar productos para incontinencia o equipo médico, y qué necesitamos de usted.",
-    },
-    sections: [
-      {
-        h: { en: "Every plan is different", es: "Cada plan es diferente" },
-        p: [
-          { en: "Medicare, Medicaid, managed-care and private plans each have their own rules about which products are covered, how many per month, and which suppliers they work with. The only way to know for sure is to check your specific plan — which we can do for you.", es: "Medicare, Medicaid, los planes administrados y los seguros privados tienen sus propias reglas sobre qué productos cubren, cuántos al mes y con qué proveedores trabajan. La única forma de saberlo con certeza es revisar su plan específico, y nosotros podemos hacerlo por usted." },
-        ],
-      },
-      {
-        h: { en: "What's usually required", es: "Lo que normalmente se requiere" },
-        p: [
-          { en: "Most plans ask for a prescription or order from the doctor, notes that explain why the item is needed, and sometimes a prior authorization. We coordinate with the doctor's office to collect these documents.", es: "La mayoría de los planes piden una receta u orden del médico, notas que expliquen por qué se necesita el producto y a veces una autorización previa. Nosotros coordinamos con el consultorio para reunir estos documentos." },
-        ],
-      },
-      {
-        h: { en: "How we help", es: "Cómo le ayudamos" },
-        p: [
-          { en: "Send a coverage request with the plan name and the products you need. We'll tell you what's possible, what documents are missing, and what a private-pay option would cost — before anything is ordered. Please don't send medical records through the website form; we'll arrange a secure way to receive documents.", es: "Envíe una solicitud de cobertura con el nombre del plan y los productos que necesita. Le diremos qué es posible, qué documentos faltan y cuánto costaría con pago particular, antes de hacer cualquier pedido. Por favor no envíe expedientes médicos por el formulario del sitio; le indicaremos una forma segura de recibir documentos." },
-        ],
-      },
-    ],
-  },
-];
-
 /* ------------------------------------------------------------------ */
-/* UI strings                                                          */
+/* UI strings                                                           */
 /* ------------------------------------------------------------------ */
-
 export const ui = {
   nav: {
-    products: { en: "Products", es: "Productos" },
-    insurance: { en: "Insurance", es: "Seguro" },
-    about: { en: "About", es: "Nosotros" },
-    faq: { en: "FAQ", es: "Preguntas" },
-    guides: { en: "Guides", es: "Guías" },
-    areas: { en: "Service Areas", es: "Zonas de Servicio" },
-    referrals: { en: "For Providers", es: "Para Proveedores" },
-    contact: { en: "Contact", es: "Contacto" },
-    request: { en: "Request supplies", es: "Solicitar productos" },
-    call: { en: "Call", es: "Llamar" },
+    specialties: t("Specialties", "Especialidades"),
+    surgeons: t("Surgeons & Practices", "Cirujanos y consultorios"),
+    facilities: t("Hospitals & ASCs", "Hospitales y centros"),
+    partners: t("Manufacturers", "Fabricantes"),
+    about: t("About", "Nosotros"),
+    faq: t("FAQ", "Preguntas"),
+    careers: t("Join Our Team", "Únase al equipo"),
+    contact: t("Connect With Us", "Contáctenos"),
+    discover: t("Discover Premier", "Descubra Premier"),
+    whoFor: t("Who we serve", "A quién servimos"),
   },
-  home: {
-    eyebrow: { en: "El Paso's home medical equipment partner", es: "Su aliado en equipo médico para el hogar en El Paso" },
-    h1a: { en: "Care at home,", es: "Cuidado en casa," },
-    h1b: { en: "delivered with heart.", es: "entregado con el corazón." },
-    lead: {
-      en: "Premium incontinence supplies and home medical equipment for El Paso families — chosen with you, delivered to your door, and supported in English and Spanish.",
-      es: "Productos premium para incontinencia y equipo médico para el hogar para las familias de El Paso: los elegimos con usted, los llevamos a su puerta y le atendemos en español e inglés.",
-    },
-    ctaPrimary: { en: "Request supplies", es: "Solicitar productos" },
-    ctaSecondary: { en: "Check my coverage", es: "Revisar mi cobertura" },
-    trust1: { en: "Serving El Paso since 2011", es: "Atendiendo a El Paso desde 2011" },
-    trust2: { en: "Bilingual team", es: "Equipo bilingüe" },
-    trust3: { en: "Discreet home delivery", es: "Entrega discreta a domicilio" },
-    catsTitle: { en: "Everything you need to care for someone at home", es: "Todo lo que necesita para cuidar a alguien en casa" },
-    catsLead: { en: "From monthly incontinence supplies to a hospital bed set up in the bedroom.", es: "Desde productos para incontinencia cada mes hasta una cama de hospital instalada en la recámara." },
-    howTitle: { en: "How it works", es: "Cómo funciona" },
-    steps: [
-      { h: { en: "Tell us what you need", es: "Díganos qué necesita" }, p: { en: "Call, text or send a request online — it takes two minutes.", es: "Llame, escriba o envíe su solicitud en línea; toma dos minutos." } },
-      { h: { en: "We check options & coverage", es: "Revisamos opciones y cobertura" }, p: { en: "We confirm sizes, quantities, your plan and private-pay pricing.", es: "Confirmamos tallas, cantidades, su plan y precios de pago particular." } },
-      { h: { en: "Delivered to your door", es: "Entregado en su puerta" }, p: { en: "Discreet delivery, equipment set up, and refills on schedule.", es: "Entrega discreta, equipo instalado y resurtido a tiempo." } },
-    ],
-    incTitle: { en: "Premium incontinence care, on autopilot", es: "Cuidado premium para la incontinencia, sin preocupaciones" },
-    incLead: {
-      en: "We specialize in premium absorbent products like the Presto® line. Get the right fit the first time and a monthly delivery that shows up before you run out.",
-      es: "Nos especializamos en productos absorbentes premium como la línea Presto®. Acierte con la talla desde el inicio y reciba una entrega mensual antes de que se le acabe.",
-    },
-    incBullets: [
-      { en: "Fitting help by phone, in English or Spanish", es: "Ayuda con la talla por teléfono, en español o inglés" },
-      { en: "Briefs, pull-ups, pads, underpads and wipes", es: "Pañales, calzones, toallas, protectores de cama y toallitas" },
-      { en: "Recurring monthly delivery in plain packaging", es: "Entrega mensual en empaque discreto" },
-    ],
-    providersTitle: { en: "Doctors, hospitals & case managers", es: "Doctores, hospitales y coordinadores de casos" },
-    providersLead: {
-      en: "Send referrals in seconds and get status updates. We coordinate documents and keep your patient informed in their language.",
-      es: "Envíe referencias en segundos y reciba actualizaciones. Coordinamos documentos y mantenemos informado a su paciente en su idioma.",
-    },
-    providersCta: { en: "Send a referral", es: "Enviar una referencia" },
-    ownerTitle: { en: "Locally owned. Personally led.", es: "Empresa local, dirigida personalmente." },
-    faqTitle: { en: "Common questions", es: "Preguntas frecuentes" },
-    faqAll: { en: "See all questions", es: "Ver todas las preguntas" },
-    areasTitle: { en: "Delivering across the Borderland", es: "Entregamos en toda la región fronteriza" },
-    ctaBandTitle: { en: "Need supplies this week?", es: "¿Necesita productos esta semana?" },
-    ctaBandLead: { en: "Talk to a real person in El Paso — en español o en inglés.", es: "Hable con una persona real en El Paso, en español o en inglés." },
-  },
-  common: {
-    learnMore: { en: "Learn more", es: "Ver más" },
-    whatWeCarry: { en: "What we carry", es: "Lo que manejamos" },
-    whoFor: { en: "Who it's for", es: "Para quién es" },
-    related: { en: "Questions about this", es: "Preguntas sobre esto" },
-    readGuide: { en: "Read guide", es: "Leer guía" },
-    minRead: { en: "min read", es: "min de lectura" },
-    hours: { en: "Hours", es: "Horario" },
-    address: { en: "Address", es: "Dirección" },
-    phone: { en: "Phone", es: "Teléfono" },
-    directions: { en: "Get directions", es: "Cómo llegar" },
-    home: { en: "Home", es: "Inicio" },
-    notAdvice: {
-      en: "This guide is general information, not medical advice. Always follow the guidance of the person's doctor or healthcare provider.",
-      es: "Esta guía es información general, no consejo médico. Siga siempre las indicaciones del médico o proveedor de salud de la persona.",
-    },
-    zips: { en: "ZIP codes we serve", es: "Códigos postales que atendemos" },
+  cta: {
+    linkedin: t("Follow Savanna on LinkedIn", "Siga a Savanna en LinkedIn"),
+    inquire: t("Send an inquiry", "Enviar consulta"),
+    explore: t("Explore specialties", "Ver especialidades"),
+    start: t("Start here", "Empiece aquí"),
   },
   footer: {
-    blurb: {
-      en: "Premium incontinence products and home medical equipment for El Paso families. Locally owned and bilingual.",
-      es: "Productos premium para incontinencia y equipo médico para el hogar para las familias de El Paso. Empresa local y bilingüe.",
-    },
-    privacy: { en: "Privacy", es: "Privacidad" },
-    rights: { en: "All rights reserved.", es: "Todos los derechos reservados." },
-    disclaimer: {
-      en: "Information on this site is general and is not medical advice. Insurance coverage varies by plan.",
-      es: "La información de este sitio es general y no es consejo médico. La cobertura varía según el plan.",
-    },
+    blurb: t("A regional surgical distributor for hospitals, surgery centers and physician practices. Products, partnerships and performance.", "Distribuidor quirúrgico regional para hospitales, centros quirúrgicos y consultorios. Productos, alianzas y resultados."),
+    rights: t("All rights reserved.", "Todos los derechos reservados."),
+    privacy: t("Privacy", "Privacidad"),
+    pending: t("Public phone, e-mail and address coming soon.", "Teléfono, correo y dirección públicos muy pronto."),
+    noPhi: t("Please don't send patient information through this website.", "Por favor no envíe información de pacientes a través de este sitio."),
   },
-} as const;
+};

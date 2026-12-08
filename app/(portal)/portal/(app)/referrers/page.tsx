@@ -4,7 +4,7 @@ import { createReferrer } from "@/lib/crm-actions";
 import { REFERRER_KINDS, type Referrer } from "@/lib/crm";
 import { requireStaff } from "@/lib/portal";
 
-export const metadata = { title: "Referrers" };
+export const metadata = { title: "Accounts" };
 
 export default async function ReferrersPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const sp = await searchParams;
@@ -23,7 +23,7 @@ export default async function ReferrersPage({ searchParams }: { searchParams: Pr
 
   return (
     <>
-      <PageHead title="Referrers" sub="Doctors, clinics, hospitals, home health and case managers who send you customers." />
+      <PageHead title="Accounts" sub="Hospitals, surgery centers, practices and manufacturers. Link requests to an account to see its history." />
       <div className="grid gap-5 xl:grid-cols-[1.5fr_1fr]">
         <div>
           <form className="mb-3"><input name="q" defaultValue={q} placeholder="Search by name…" className="field" /></form>
@@ -38,21 +38,21 @@ export default async function ReferrersPage({ searchParams }: { searchParams: Pr
                   </div>
                   <div className="shrink-0 text-right">
                     <p className="font-display text-xl font-semibold">{s?.total ?? 0}</p>
-                    <p className="text-[11px] text-muted">{s?.won ?? 0} delivered</p>
+                    <p className="text-[11px] text-muted">{s?.won ?? 0} won</p>
                   </div>
                 </Link>
               );
             })}
-            {rows.length === 0 && <p className="p-6 text-sm text-muted">No referrers yet. Add the first one →</p>}
+            {rows.length === 0 && <p className="p-6 text-sm text-muted">No accounts yet. Add the first one →</p>}
           </div>
         </div>
         <form action={createReferrer} className="card h-fit space-y-3 p-5">
-          <p className="font-semibold">Add a referrer</p>
-          <input name="name" required placeholder="Clinic or doctor name" className="field !py-2" />
-          <select name="kind" defaultValue="clinic" className="field !py-2">
+          <p className="font-semibold">Add an account</p>
+          <input name="name" required placeholder="Hospital, ASC, practice or manufacturer" className="field !py-2" />
+          <select name="kind" defaultValue="hospital" className="field !py-2">
             {Object.entries(REFERRER_KINDS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </select>
-          <input name="contact_name" placeholder="Contact person (front desk, nurse…)" className="field !py-2" />
+          <input name="contact_name" placeholder="Contact person (buyer, OR director, rep…)" className="field !py-2" />
           <div className="grid grid-cols-2 gap-3">
             <input name="phone" placeholder="Phone" className="field !py-2" />
             <input name="fax" placeholder="Fax" className="field !py-2" />

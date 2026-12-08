@@ -5,7 +5,7 @@ import { updateReferrer } from "@/lib/crm-actions";
 import { REFERRER_KINDS, type Referrer } from "@/lib/crm";
 import { requireStaff, timeAgo } from "@/lib/portal";
 
-export const metadata = { title: "Referrer" };
+export const metadata = { title: "Account" };
 
 export default async function ReferrerPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -22,9 +22,9 @@ export default async function ReferrerPage({ params }: { params: Promise<{ id: s
 
   return (
     <>
-      <Link href="/portal/referrers" className="text-sm font-semibold text-ink-soft hover:text-ink">← Referrers</Link>
+      <Link href="/portal/referrers" className="text-sm font-semibold text-ink-soft hover:text-ink">← Accounts</Link>
       <h1 className="h-display mt-3 text-3xl">{r.name}</h1>
-      <p className="mt-1 text-ink-soft">{REFERRER_KINDS[r.kind]} · {list.length} referrals · {won} delivered{list.length ? ` (${Math.round((won / list.length) * 100)}%)` : ""}</p>
+      <p className="mt-1 text-ink-soft">{REFERRER_KINDS[r.kind]} · {list.length} requests · {won} won{list.length ? ` (${Math.round((won / list.length) * 100)}%)` : ""}</p>
       <div className="mt-6 grid gap-5 xl:grid-cols-[1.4fr_1fr]">
         <div className="card divide-y divide-line">
           {list.map((l) => (

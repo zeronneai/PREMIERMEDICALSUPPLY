@@ -2,12 +2,13 @@
 export const TZ = "America/Denver"; // El Paso
 
 export const EVENT_KINDS = [
-  { key: "delivery", label: "Delivery", cls: "bg-teal-wash text-teal-ink", dot: "bg-teal" },
-  { key: "pickup", label: "Pickup", cls: "bg-sky-50 text-sky-800", dot: "bg-sky-500" },
+  { key: "case_coverage", label: "Case coverage", cls: "bg-rose-50 text-rose-800", dot: "bg-rose-500" },
+  { key: "inservice", label: "In-service", cls: "bg-violet-50 text-violet-800", dot: "bg-violet-500" },
+  { key: "demo", label: "Demo / evaluation", cls: "bg-teal-wash text-teal-ink", dot: "bg-teal" },
+  { key: "meeting", label: "Meeting", cls: "bg-sky-50 text-sky-800", dot: "bg-sky-500" },
   { key: "follow_up", label: "Follow-up", cls: "bg-amber-50 text-amber-800", dot: "bg-amber-500" },
-  { key: "appointment", label: "Appointment", cls: "bg-violet-50 text-violet-800", dot: "bg-violet-500" },
-  { key: "refill", label: "Refill", cls: "bg-emerald-50 text-emerald-800", dot: "bg-emerald-600" },
-  { key: "event", label: "Event / fair", cls: "bg-heart-wash text-heart-deep", dot: "bg-heart" },
+  { key: "interview", label: "Interview", cls: "bg-emerald-50 text-emerald-800", dot: "bg-emerald-600" },
+  { key: "event", label: "Education event", cls: "bg-heart-wash text-heart-deep", dot: "bg-heart" },
   { key: "other", label: "Other", cls: "bg-stone-100 text-stone-700", dot: "bg-stone-400" },
 ] as const;
 export const eventKind = (k: string) => EVENT_KINDS.find((e) => e.key === k) ?? EVENT_KINDS[EVENT_KINDS.length - 1];
@@ -20,15 +21,15 @@ export const DOC_STATUSES = [
 ] as const;
 
 export const REFERRER_KINDS: Record<string, string> = {
+  hospital: "Hospital",
+  asc: "Surgery center (ASC)",
+  practice: "Physician practice",
+  manufacturer: "Manufacturer",
+  gpo: "GPO / IDN",
   physician: "Physician",
   clinic: "Clinic",
-  hospital: "Hospital",
-  home_health: "Home health",
-  hospice: "Hospice",
-  case_manager: "Case manager",
   other: "Other",
 };
-
 export type CalEvent = {
   id: string; title: string; kind: string; starts_at: string; ends_at: string | null; all_day: boolean;
   status: string; lead_id: string | null; assigned_to: string | null; location: string | null; notes: string | null;

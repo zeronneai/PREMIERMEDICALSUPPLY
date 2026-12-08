@@ -1,7 +1,7 @@
 import { PageHero } from "@/components/Blocks";
 import { ui } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
-import { site, type Lang } from "@/lib/site";
+import type { Lang } from "@/lib/site";
 
 type P = { params: Promise<{ lang: Lang }> };
 
@@ -14,22 +14,21 @@ export default async function Privacy({ params }: P) {
   const { lang } = await params;
   const es = lang === "es";
   // PLACEHOLDER — have counsel review. Covered entities also need a HIPAA Notice of Privacy Practices.
+  // PLACEHOLDER: have counsel review before launch.
   const body = es
     ? [
-        ["Qué información recopilamos", "Cuando envía un formulario recopilamos su nombre, teléfono, correo (opcional), código postal, idioma y los productos que le interesan, además de lo que usted escriba. No pida ni envíe diagnósticos, expedientes médicos ni números de seguro por el sitio."],
-        ["Para qué la usamos", "Solo para responder su solicitud, darle seguimiento y coordinar su pedido. No vendemos ni rentamos su información."],
-        ["Estadísticas del sitio", "Medimos visitas de forma anónima (página vista, fuente de la visita, tipo de dispositivo y ciudad aproximada) sin cookies de publicidad y sin guardar su dirección IP. Respetamos la señal “Do Not Track” / Global Privacy Control."],
-        ["Mensajes y llamadas", "Al enviar un formulario acepta que le contactemos sobre su solicitud por teléfono, mensaje de texto o correo. Puede pedirnos que dejemos de contactarle en cualquier momento."],
-        ["Su información de salud", "La información de salud protegida que nos comparta como cliente se maneja conforme a la ley HIPAA y a nuestro Aviso de Prácticas de Privacidad, disponible a solicitud."],
-        ["Contacto", `Para preguntas sobre privacidad llame al ${site.phoneDisplay}.`],
+        ["Qué información recopilamos", "Cuando envía un formulario recopilamos su nombre, correo, teléfono (opcional), organización, puesto, especialidad y lo que usted escriba. Este sitio no está diseñado para recibir información de pacientes: por favor no la envíe."],
+        ["Para qué la usamos", "Solo para responder su consulta, darle seguimiento o evaluar su solicitud de empleo o alianza. No vendemos ni rentamos su información."],
+        ["Estadísticas del sitio", "Medimos visitas de forma anónima (página vista, fuente de la visita, tipo de dispositivo y ciudad aproximada) sin cookies de publicidad y sin guardar su dirección IP. Respetamos Do Not Track / Global Privacy Control."],
+        ["Comunicación", "Al enviar un formulario acepta que Premier MedSource le contacte sobre su solicitud. Puede pedirnos que dejemos de contactarle en cualquier momento."],
+        ["Contacto", "Para preguntas sobre privacidad use el formulario de contacto."],
       ]
     : [
-        ["What we collect", "When you submit a form we collect your name, phone, email (optional), ZIP code, language and the products you're interested in, plus anything you type. Please don't send diagnoses, medical records or insurance ID numbers through the website."],
-        ["How we use it", "Only to answer your request, follow up and coordinate your order. We never sell or rent your information."],
+        ["What we collect", "When you submit a form we collect your name, e-mail, phone (optional), organization, title, specialty and anything you type. This website is not designed to receive patient information: please don't send it."],
+        ["How we use it", "Only to answer your inquiry, follow up, or review your job or partnership application. We never sell or rent your information."],
         ["Website statistics", "We measure visits anonymously (page viewed, traffic source, device type and approximate city) without advertising cookies and without storing your IP address. We honor Do Not Track / Global Privacy Control signals."],
-        ["Calls & texts", "By submitting a form you agree that we may contact you about your request by phone, text message or email. You can ask us to stop at any time."],
-        ["Your health information", "Protected health information you share with us as a customer is handled under HIPAA and our Notice of Privacy Practices, available on request."],
-        ["Contact", `For privacy questions call ${site.phoneDisplay}.`],
+        ["Communication", "By submitting a form you agree that Premier MedSource may contact you about your request. You can ask us to stop at any time."],
+        ["Contact", "For privacy questions, use the contact form."],
       ];
   return (
     <>

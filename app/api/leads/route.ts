@@ -50,6 +50,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: "db_error" }, { status: 500 });
   }
 
-  after(() => sendMail(leadEmails({ reference: data.reference, type: row.type, language: row.language, zip: row.zip, full_name: row.full_name, email: row.email, phone: row.phone, organization: row.organization })));
+  after(() => sendMail(leadEmails({ reference: data.reference, type: row.type, audience: row.audience, specialties: row.specialties, language: row.language, full_name: row.full_name, email: row.email, organization: row.organization, case_date: row.case_date })));
   return NextResponse.json({ ok: true, reference: data.reference });
 }

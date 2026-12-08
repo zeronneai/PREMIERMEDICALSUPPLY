@@ -1,11 +1,11 @@
-import { HeartMark } from "@/components/Logo";
+import { Mark } from "@/components/Logo";
 
 /** Shown instantly while any portal page loads its data. */
 export default function Loading() {
   return (
     <div aria-busy="true" aria-live="polite">
       <div className="mb-6 flex items-center gap-3">
-        <HeartMark className="h-7 w-7 animate-pulse" />
+        <span className="animate-pulse"><Mark className="h-7 w-7" /></span>
         <p className="text-sm font-semibold text-ink-soft">Loading…</p>
       </div>
       <div className="skeleton h-9 w-64" />

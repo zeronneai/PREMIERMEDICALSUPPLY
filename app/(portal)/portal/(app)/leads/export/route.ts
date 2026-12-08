@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { requireStaff, STATUSES, TYPES } from "@/lib/portal";
+import { AUDIENCE_LIST, requireStaff, STATUSES, TYPES } from "@/lib/portal";
 
-const COLS = ["reference", "created_at", "type", "status", "priority", "full_name", "phone", "email", "preferred_contact", "language", "zip", "products", "payment_preference", "insurance_plan", "organization", "assigned_to", "next_follow_up", "estimated_value", "source", "utm_source", "utm_medium", "utm_campaign", "referrer", "landing_page"];
+const COLS = ["reference", "created_at", "audience", "type", "specialties", "status", "priority", "full_name", "job_title", "organization", "email", "phone", "product_interest", "case_date", "city", "experience", "linkedin_url", "language", "assigned_to", "next_follow_up", "estimated_value", "source", "utm_source", "utm_medium", "utm_campaign", "referrer", "landing_page"];
 
 const esc = (v: unknown) => {
   if (v == null) return "";
@@ -19,13 +19,17 @@ export async function GET(req: NextRequest) {
   const type = sp.get("type");
   if (status && STATUSES.some((s) => s.key === status)) q = q.eq("status", status);
   if (type && TYPES[type]) q = q.eq("type", type);
+  const audience = sp.get("audience");
+  const specialty = sp.get("specialty");
+  if (audience && AUDIENCE_LIST.some((a) => a.key === audience)) q = q.eq("audience", audience);
+  if (specialty && /^[a-z-]{2,40}$/.test(specialty)) q = q.contains("specialties", [specialty]);
   const { data, error } = await q;
   if (error) return new NextResponse(error.message, { status: 500 });
   const csv = [COLS.join(","), ...((data ?? []) as unknown as Record<string, unknown>[]).map((r) => COLS.map((c) => esc(r[c])).join(","))].join("\n");
   return new NextResponse(csv, {
     headers: {
       "content-type": "text/csv; charset=utf-8",
-      "content-disposition": `attachment; filename="pms-leads-${new Date().toISOString().slice(0, 10)}.csv"`,
+      "content-disposition": `attachment; filename="premier-requests-${new Date().toISOString().slice(0, 10)}.csv"`,
       "cache-control": "no-store",
     },
   });
